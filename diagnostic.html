@@ -1,0 +1,432 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TerraConnect - Diagnostic</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/sante.css">
+    <script src="../js/theme.js"></script>
+</head>
+<body>
+<aside class="sidebar">
+        <a class="logo" href="plantes.html"><img src="../logo.png" alt="Logo TerraConnect"><span>TerraConnect</span></a>
+        <nav>
+            <a class="lien actif" href="plantes.html"><i class="fa-solid fa-virus"></i> Déclarer une plante malade</a>
+            <a class="lien" href="suivi.html"><i class="fa-solid fa-calendar-check"></i> Suivi du traitement</a>
+            <a class="lien" href="plantations.html"><i class="fa-solid fa-seedling"></i> Plantations</a>
+            <a class="lien" href="conseils.html"><i class="fa-solid fa-lightbulb"></i> Conseils</a>
+            <a class="lien" href="dechets.php"><i class="fa-solid fa-recycle"></i> Déchets</a>
+            <a class="lien" href="naissances.html"><i class="fa-solid fa-paw"></i> Naissances</a>
+            <a class="lien" href="profil.html"><i class="fa-solid fa-user"></i> Mon profil</a>
+            <a class="lien" href="../php/index.php?action=parametres"><i class="fa-solid fa-gear"></i> Paramètres</a>
+        </nav>
+        <div class="deconnexion">
+            <a class="lien" href="../backoffice/declarations.html"><i class="fa-solid fa-user-shield"></i> Administration</a>
+            <a class="lien" href="connexion.html"><i class="fa-solid fa-right-from-bracket"></i> Déconnexion</a></div>
+    </aside>
+    <div class="contenu">
+    <header class="topbar">
+        <form class="recherche" action="plantes.html" method="get"><i class="fa-solid fa-magnifying-glass"></i><input type="search" name="q" placeholder="Rechercher une plante, une maladie..." aria-label="Rechercher"></form>
+        <div class="topbar-droite">
+            <a class="ico-btn" href="suivi.html" title="Alertes"><i class="fa-regular fa-bell"></i><b>3</b></a>
+            <a class="ico-btn" href="conseils.html" title="Messages"><i class="fa-regular fa-envelope"></i><b>1</b></a>
+            <a class="profil-mini" href="profil.html"><span class="avatar c1">AB</span><span>Mon profil</span></a>
+        </div>
+    </header>
+
+<main>
+<div class="sante">
+<section class="s-hero">
+    <div>
+        <a class="retour-lien" href="plantes.html"><i class="fa-solid fa-arrow-left"></i> Retour à la déclaration</a>
+        <h1>Quelle photo ressemble à ta plante ?</h1>
+        <p>Voici les maladies les plus fréquentes de la plante que tu as choisie. Clique sur la photo la plus proche pour obtenir le traitement.</p>
+    </div>
+</section>
+
+<ol class="parcours" aria-label="Étapes du parcours">
+    <li class="fait">Déclarer</li><li class="on">Diagnostic</li><li>Traitement</li><li>Suivi</li>
+</ol>
+<div class="cats">
+<section class="carte cat" id="olivier">
+        <div class="chips-cat"><a class="chip-cat on" href="#olivier">🫒 Olivier</a><a class="chip-cat" href="#tomate">🍅 Tomate</a><a class="chip-cat" href="#pomme-de-terre">🥔 Pomme de terre</a><a class="chip-cat" href="#fraisier">🍓 Fraisier</a><a class="chip-cat" href="#concombre">🥒 Concombre / Courgette</a><a class="chip-cat" href="#vigne">🍇 Vigne</a><a class="chip-cat" href="#pommier">🍎 Pommier / Poirier</a><a class="chip-cat" href="#ble">🌾 Blé / Céréales</a><a class="chip-cat" href="#agrumes">🍊 Agrumes</a><a class="chip-cat" href="#palmier">🌴 Palmier dattier</a><a class="chip-cat" href="#pecher">🍑 Pêcher / Abricotier</a><a class="chip-cat" href="#poivron">🌶️ Poivron / Piment</a><a class="chip-cat" href="#aubergine">🍆 Aubergine</a><a class="chip-cat" href="#melon">🍉 Pastèque / Melon</a><a class="chip-cat" href="#amandier">🌰 Amandier</a><a class="chip-cat" href="#figuier">🫐 Figuier / Grenadier</a><a class="chip-cat" href="#autre">🌱 Autre plante</a></div>
+        <h2>🫒 Maladies de : Olivier</h2>
+        <div class="choix">
+            <a class="mal" href="../php/index.php?action=diagnostic_choix&amp;maladie=Verticilliose&amp;slug=olivier-verticiliose">
+                <img src="../images/verticiliose.jpg" alt="Photo : Verticilliose">
+                <div class="txt"><span class="badge">Champignon</span><h3>Verticilliose</h3><p>Flétrissement et jaunissement progressif.</p><span class="choisir">C'est ma plante <i class="fa-solid fa-arrow-right"></i></span></div>
+            </a>
+            <a class="mal" href="../php/index.php?action=diagnostic_choix&amp;maladie=Anthracnose&amp;slug=olivier-anthracnose">
+                <img src="../images/anthracnose.jpg" alt="Photo : Anthracnose">
+                <div class="txt"><span class="badge">Champignon</span><h3>Anthracnose</h3><p>Taches noires ou brunes sur feuilles et fruits.</p><span class="choisir">C'est ma plante <i class="fa-solid fa-arrow-right"></i></span></div>
+            </a>
+            <a class="mal" href="../php/index.php?action=diagnostic_choix&amp;maladie=Acariens&amp;slug=olivier-acariens">
+                <img src="../images/acariens.jpg" alt="Photo : Acariens">
+                <div class="txt"><span class="badge">Parasite</span><h3>Acariens</h3><p>Petits points jaunes sur les feuilles.</p><span class="choisir">C'est ma plante <i class="fa-solid fa-arrow-right"></i></span></div>
+            </a>
+            <a class="mal" href="../php/index.php?action=diagnostic_choix&amp;maladie=Aleurodes&amp;slug=olivier-aleurodes">
+                <img src="../images/aleurodes.jpg" alt="Photo : Aleurodes">
+                <div class="txt"><span class="badge">Parasite</span><h3>Aleurodes</h3><p>Petits insectes blancs sous les feuilles.</p><span class="choisir">C'est ma plante <i class="fa-solid fa-arrow-right"></i></span></div>
+            </a>
+        </div>
+    </section>
+<section class="carte cat" id="tomate">
+        <div class="chips-cat"><a class="chip-cat" href="#olivier">🫒 Olivier</a><a class="chip-cat on" href="#tomate">🍅 Tomate</a><a class="chip-cat" href="#pomme-de-terre">🥔 Pomme de terre</a><a class="chip-cat" href="#fraisier">🍓 Fraisier</a><a class="chip-cat" href="#concombre">🥒 Concombre / Courgette</a><a class="chip-cat" href="#vigne">🍇 Vigne</a><a class="chip-cat" href="#pommier">🍎 Pommier / Poirier</a><a class="chip-cat" href="#ble">🌾 Blé / Céréales</a><a class="chip-cat" href="#agrumes">🍊 Agrumes</a><a class="chip-cat" href="#palmier">🌴 Palmier dattier</a><a class="chip-cat" href="#pecher">🍑 Pêcher / Abricotier</a><a class="chip-cat" href="#poivron">🌶️ Poivron / Piment</a><a class="chip-cat" href="#aubergine">🍆 Aubergine</a><a class="chip-cat" href="#melon">🍉 Pastèque / Melon</a><a class="chip-cat" href="#amandier">🌰 Amandier</a><a class="chip-cat" href="#figuier">🫐 Figuier / Grenadier</a><a class="chip-cat" href="#autre">🌱 Autre plante</a></div>
+        <h2>🍅 Maladies de : Tomate</h2>
+        <div class="choix">
+            <a class="mal" href="../php/index.php?action=diagnostic_choix&amp;maladie=Mildiou&amp;slug=tomate-mildiou">
+                <img src="../images/mildiou.jpg" alt="Photo : Mildiou">
+                <div class="txt"><span class="badge">Champignon</span><h3>Mildiou</h3><p>Taches brunes ou jaunes, feuilles qui sèchent.</p><span class="choisir">C'est ma plante <i class="fa-solid fa-arrow-right"></i></span></div>
+            </a>
+            <a class="mal" href="../php/index.php?action=diagnostic_choix&amp;maladie=Alternariose&amp;slug=tomate-alternariose">
+                <img src="../images/alternariose.jpg" alt="Photo : Alternariose">
+                <div class="txt"><span class="badge">Champignon</span><h3>Alternariose</h3><p>Taches brunes avec cercles concentriques.</p><span class="choisir">C'est ma plante <i class="fa-solid fa-arrow-right"></i></span></div>
+            </a>
+            <a class="mal" href="../php/index.php?action=diagnostic_choix&amp;maladie=Tache%20bact%C3%A9rienne&amp;slug=tomate-tache-bacterienne">
+                <img src="../images/tache-bacterienne.jpg" alt="Photo : Tache bactérienne">
+                <div class="txt"><span class="badge">Bactérie</span><h3>Tache bactérienne</h3><p>Petites taches sombres sur les feuilles.</p><span class="choisir">C'est ma plante <i class="fa-solid fa-arrow-right"></i></span></div>
+            </a>
+            <a class="mal" href="../php/index.php?action=diagnostic_choix&amp;maladie=Maladie%20bronz%C3%A9e&amp;slug=tomate-bronzee-tomate">
+                <img src="../images/bronzee-tomate.jpg" alt="Photo : Maladie bronzée">
+                <div class="txt"><span class="badge">Virus</span><h3>Maladie bronzée</h3><p>Taches en anneaux, feuilles bronze.</p><span class="choisir">C'est ma plante <i class="fa-solid fa-arrow-right"></i></span></div>
+            </a>
+        </div>
+    </section>
+<section class="carte cat" id="pomme-de-terre">
+        <div class="chips-cat"><a class="chip-cat" href="#olivier">🫒 Olivier</a><a class="chip-cat" href="#tomate">🍅 Tomate</a><a class="chip-cat on" href="#pomme-de-terre">🥔 Pomme de terre</a><a class="chip-cat" href="#fraisier">🍓 Fraisier</a><a class="chip-cat" href="#concombre">🥒 Concombre / Courgette</a><a class="chip-cat" href="#vigne">🍇 Vigne</a><a class="chip-cat" href="#pommier">🍎 Pommier / Poirier</a><a class="chip-cat" href="#ble">🌾 Blé / Céréales</a><a class="chip-cat" href="#agrumes">🍊 Agrumes</a><a class="chip-cat" href="#palmier">🌴 Palmier dattier</a><a class="chip-cat" href="#pecher">🍑 Pêcher / Abricotier</a><a class="chip-cat" href="#poivron">🌶️ Poivron / Piment</a><a class="chip-cat" href="#aubergine">🍆 Aubergine</a><a class="chip-cat" href="#melon">🍉 Pastèque / Melon</a><a class="chip-cat" href="#amandier">🌰 Amandier</a><a class="chip-cat" href="#figuier">🫐 Figuier / Grenadier</a><a class="chip-cat" href="#autre">🌱 Autre plante</a></div>
+        <h2>🥔 Maladies de : Pomme de terre</h2>
+        <div class="choix">
+            <a class="mal" href="../php/index.php?action=diagnostic_choix&amp;maladie=Mildiou&amp;slug=pomme-de-terre-mildiou">
+                <img src="../images/mildiou.jpg" alt="Photo : Mildiou">
+                <div class="txt"><span class="badge">Champignon</span><h3>Mildiou</h3><p>Taches brunes ou jaunes, feuilles qui sèchent.</p><span class="choisir">C'est ma plante <i class="fa-solid fa-arrow-right"></i></span></div>
+            </a>
+            <a class="mal" href="../php/index.php?action=diagnostic_choix&amp;maladie=Alternariose&amp;slug=pomme-de-terre-alternariose">
+                <img src="../images/alternariose.jpg" alt="Photo : Alternariose">
+                <div class="txt"><span class="badge">Champignon</span><h3>Alternariose</h3><p>Taches brunes avec cercles concentriques.</p><span class="choisir">C'est ma plante <i class="fa-solid fa-arrow-right"></i></span></div>
+            </a>
+            <a class="mal" href="../php/index.php?action=diagnostic_choix&amp;maladie=Pourriture%20molle&amp;slug=pomme-de-terre-pourriture-molle">
+                <img src="../images/pourriture-molle.jpg" alt="Photo : Pourriture molle">
+                <div class="txt"><span class="badge">Bactérie</span><h3>Pourriture molle</h3><p>Tissus mous et pourris.</p><span class="choisir">C'est ma plante <i class="fa-solid fa-arrow-right"></i></span></div>
+            </a>
+            <a class="mal" href="../php/index.php?action=diagnostic_choix&amp;maladie=Rhizoctoniose&amp;slug=pomme-de-terre-rhizoctoniose">
+                <img src="../images/rhizoctoniose.jpg" alt="Photo : Rhizoctoniose">
+                <div class="txt"><span class="badge">Champignon</span><h3>Rhizoctoniose</h3><p>Pourriture des racines et de la base de la tige.</p><span class="choisir">C'est ma plante <i class="fa-solid fa-arrow-right"></i></span></div>
+            </a>
+        </div>
+    </section>
+<section class="carte cat" id="fraisier">
+        <div class="chips-cat"><a class="chip-cat" href="#olivier">🫒 Olivier</a><a class="chip-cat" href="#tomate">🍅 Tomate</a><a class="chip-cat" href="#pomme-de-terre">🥔 Pomme de terre</a><a class="chip-cat on" href="#fraisier">🍓 Fraisier</a><a class="chip-cat" href="#concombre">🥒 Concombre / Courgette</a><a class="chip-cat" href="#vigne">🍇 Vigne</a><a class="chip-cat" href="#pommier">🍎 Pommier / Poirier</a><a class="chip-cat" href="#ble">🌾 Blé / Céréales</a><a class="chip-cat" href="#agrumes">🍊 Agrumes</a><a class="chip-cat" href="#palmier">🌴 Palmier dattier</a><a class="chip-cat" href="#pecher">🍑 Pêcher / Abricotier</a><a class="chip-cat" href="#poivron">🌶️ Poivron / Piment</a><a class="chip-cat" href="#aubergine">🍆 Aubergine</a><a class="chip-cat" href="#melon">🍉 Pastèque / Melon</a><a class="chip-cat" href="#amandier">🌰 Amandier</a><a class="chip-cat" href="#figuier">🫐 Figuier / Grenadier</a><a class="chip-cat" href="#autre">🌱 Autre plante</a></div>
+        <h2>🍓 Maladies de : Fraisier</h2>
+        <div class="choix">
+            <a class="mal" href="../php/index.php?action=diagnostic_choix&amp;maladie=Pourriture%20grise&amp;slug=fraisier-pourriture-grise">
+                <img src="../images/pourriture-grise.jpg" alt="Photo : Pourriture grise">
+                <div class="txt"><span class="badge">Champignon</span><h3>Pourriture grise</h3><p>Moisissure grise sur fruits et feuilles.</p><span class="choisir">C'est ma plante <i class="fa-solid fa-arrow-right"></i></span></div>
+            </a>
+            <a class="mal" href="../php/index.php?action=diagnostic_choix&amp;maladie=O%C3%AFdium&amp;slug=fraisier-oidium">
+                <img src="../images/oidium.jpg" alt="Photo : Oïdium">
+                <div class="txt"><span class="badge">Champignon</span><h3>Oïdium</h3><p>Poudre blanche sur les feuilles.</p><span class="choisir">C'est ma plante <i class="fa-solid fa-arrow-right"></i></span></div>
+            </a>
+            <a class="mal" href="../php/index.php?action=diagnostic_choix&amp;maladie=Acariens&amp;slug=fraisier-acariens">
+                <img src="../images/acariens.jpg" alt="Photo : Acariens">
+                <div class="txt"><span class="badge">Parasite</span><h3>Acariens</h3><p>Petits points jaunes sur les feuilles.</p><span class="choisir">C'est ma plante <i class="fa-solid fa-arrow-right"></i></span></div>
+            </a>
+            <a class="mal" href="../php/index.php?action=diagnostic_choix&amp;maladie=Verticilliose&amp;slug=fraisier-verticiliose">
+                <img src="../images/verticiliose.jpg" alt="Photo : Verticilliose">
+                <div class="txt"><span class="badge">Champignon</span><h3>Verticilliose</h3><p>Flétrissement et jaunissement progressif.</p><span class="choisir">C'est ma plante <i class="fa-solid fa-arrow-right"></i></span></div>
+            </a>
+        </div>
+    </section>
+<section class="carte cat" id="concombre">
+        <div class="chips-cat"><a class="chip-cat" href="#olivier">🫒 Olivier</a><a class="chip-cat" href="#tomate">🍅 Tomate</a><a class="chip-cat" href="#pomme-de-terre">🥔 Pomme de terre</a><a class="chip-cat" href="#fraisier">🍓 Fraisier</a><a class="chip-cat on" href="#concombre">🥒 Concombre / Courgette</a><a class="chip-cat" href="#vigne">🍇 Vigne</a><a class="chip-cat" href="#pommier">🍎 Pommier / Poirier</a><a class="chip-cat" href="#ble">🌾 Blé / Céréales</a><a class="chip-cat" href="#agrumes">🍊 Agrumes</a><a class="chip-cat" href="#palmier">🌴 Palmier dattier</a><a class="chip-cat" href="#pecher">🍑 Pêcher / Abricotier</a><a class="chip-cat" href="#poivron">🌶️ Poivron / Piment</a><a class="chip-cat" href="#aubergine">🍆 Aubergine</a><a class="chip-cat" href="#melon">🍉 Pastèque / Melon</a><a class="chip-cat" href="#amandier">🌰 Amandier</a><a class="chip-cat" href="#figuier">🫐 Figuier / Grenadier</a><a class="chip-cat" href="#autre">🌱 Autre plante</a></div>
+        <h2>🥒 Maladies de : Concombre / Courgette</h2>
+        <div class="choix">
+            <a class="mal" href="../php/index.php?action=diagnostic_choix&amp;maladie=Mosa%C3%AFque%20du%20concombre&amp;slug=concombre-mosaique-concombre">
+                <img src="../images/mosaique-concombre.jpg" alt="Photo : Mosaïque du concombre">
+                <div class="txt"><span class="badge">Virus</span><h3>Mosaïque du concombre</h3><p>Feuilles déformées, taches vert clair et foncé.</p><span class="choisir">C'est ma plante <i class="fa-solid fa-arrow-right"></i></span></div>
+            </a>
+            <a class="mal" href="../php/index.php?action=diagnostic_choix&amp;maladie=O%C3%AFdium&amp;slug=concombre-oidium">
+                <img src="../images/oidium.jpg" alt="Photo : Oïdium">
+                <div class="txt"><span class="badge">Champignon</span><h3>Oïdium</h3><p>Poudre blanche sur les feuilles.</p><span class="choisir">C'est ma plante <i class="fa-solid fa-arrow-right"></i></span></div>
+            </a>
+            <a class="mal" href="../php/index.php?action=diagnostic_choix&amp;maladie=Aleurodes&amp;slug=concombre-aleurodes">
+                <img src="../images/aleurodes.jpg" alt="Photo : Aleurodes">
+                <div class="txt"><span class="badge">Parasite</span><h3>Aleurodes</h3><p>Petits insectes blancs sous les feuilles.</p><span class="choisir">C'est ma plante <i class="fa-solid fa-arrow-right"></i></span></div>
+            </a>
+            <a class="mal" href="../php/index.php?action=diagnostic_choix&amp;maladie=Pucerons&amp;slug=concombre-pucerons">
+                <img src="../images/pucerons.jpg" alt="Photo : Pucerons">
+                <div class="txt"><span class="badge">Parasite</span><h3>Pucerons</h3><p>Petits insectes qui aspirent la sève.</p><span class="choisir">C'est ma plante <i class="fa-solid fa-arrow-right"></i></span></div>
+            </a>
+        </div>
+    </section>
+<section class="carte cat" id="vigne">
+        <div class="chips-cat"><a class="chip-cat" href="#olivier">🫒 Olivier</a><a class="chip-cat" href="#tomate">🍅 Tomate</a><a class="chip-cat" href="#pomme-de-terre">🥔 Pomme de terre</a><a class="chip-cat" href="#fraisier">🍓 Fraisier</a><a class="chip-cat" href="#concombre">🥒 Concombre / Courgette</a><a class="chip-cat on" href="#vigne">🍇 Vigne</a><a class="chip-cat" href="#pommier">🍎 Pommier / Poirier</a><a class="chip-cat" href="#ble">🌾 Blé / Céréales</a><a class="chip-cat" href="#agrumes">🍊 Agrumes</a><a class="chip-cat" href="#palmier">🌴 Palmier dattier</a><a class="chip-cat" href="#pecher">🍑 Pêcher / Abricotier</a><a class="chip-cat" href="#poivron">🌶️ Poivron / Piment</a><a class="chip-cat" href="#aubergine">🍆 Aubergine</a><a class="chip-cat" href="#melon">🍉 Pastèque / Melon</a><a class="chip-cat" href="#amandier">🌰 Amandier</a><a class="chip-cat" href="#figuier">🫐 Figuier / Grenadier</a><a class="chip-cat" href="#autre">🌱 Autre plante</a></div>
+        <h2>🍇 Maladies de : Vigne</h2>
+        <div class="choix">
+            <a class="mal" href="../php/index.php?action=diagnostic_choix&amp;maladie=Mildiou&amp;slug=vigne-mildiou">
+                <img src="../images/mildiou.jpg" alt="Photo : Mildiou">
+                <div class="txt"><span class="badge">Champignon</span><h3>Mildiou</h3><p>Taches brunes ou jaunes, feuilles qui sèchent.</p><span class="choisir">C'est ma plante <i class="fa-solid fa-arrow-right"></i></span></div>
+            </a>
+            <a class="mal" href="../php/index.php?action=diagnostic_choix&amp;maladie=O%C3%AFdium&amp;slug=vigne-oidium">
+                <img src="../images/oidium.jpg" alt="Photo : Oïdium">
+                <div class="txt"><span class="badge">Champignon</span><h3>Oïdium</h3><p>Poudre blanche sur les feuilles.</p><span class="choisir">C'est ma plante <i class="fa-solid fa-arrow-right"></i></span></div>
+            </a>
+            <a class="mal" href="../php/index.php?action=diagnostic_choix&amp;maladie=Pourriture%20grise&amp;slug=vigne-pourriture-grise">
+                <img src="../images/pourriture-grise.jpg" alt="Photo : Pourriture grise">
+                <div class="txt"><span class="badge">Champignon</span><h3>Pourriture grise</h3><p>Moisissure grise sur fruits et feuilles.</p><span class="choisir">C'est ma plante <i class="fa-solid fa-arrow-right"></i></span></div>
+            </a>
+            <a class="mal" href="../php/index.php?action=diagnostic_choix&amp;maladie=Acariens&amp;slug=vigne-acariens">
+                <img src="../images/acariens.jpg" alt="Photo : Acariens">
+                <div class="txt"><span class="badge">Parasite</span><h3>Acariens</h3><p>Petits points jaunes sur les feuilles.</p><span class="choisir">C'est ma plante <i class="fa-solid fa-arrow-right"></i></span></div>
+            </a>
+        </div>
+    </section>
+<section class="carte cat" id="pommier">
+        <div class="chips-cat"><a class="chip-cat" href="#olivier">🫒 Olivier</a><a class="chip-cat" href="#tomate">🍅 Tomate</a><a class="chip-cat" href="#pomme-de-terre">🥔 Pomme de terre</a><a class="chip-cat" href="#fraisier">🍓 Fraisier</a><a class="chip-cat" href="#concombre">🥒 Concombre / Courgette</a><a class="chip-cat" href="#vigne">🍇 Vigne</a><a class="chip-cat on" href="#pommier">🍎 Pommier / Poirier</a><a class="chip-cat" href="#ble">🌾 Blé / Céréales</a><a class="chip-cat" href="#agrumes">🍊 Agrumes</a><a class="chip-cat" href="#palmier">🌴 Palmier dattier</a><a class="chip-cat" href="#pecher">🍑 Pêcher / Abricotier</a><a class="chip-cat" href="#poivron">🌶️ Poivron / Piment</a><a class="chip-cat" href="#aubergine">🍆 Aubergine</a><a class="chip-cat" href="#melon">🍉 Pastèque / Melon</a><a class="chip-cat" href="#amandier">🌰 Amandier</a><a class="chip-cat" href="#figuier">🫐 Figuier / Grenadier</a><a class="chip-cat" href="#autre">🌱 Autre plante</a></div>
+        <h2>🍎 Maladies de : Pommier / Poirier</h2>
+        <div class="choix">
+            <a class="mal" href="../php/index.php?action=diagnostic_choix&amp;maladie=Feu%20bact%C3%A9rien&amp;slug=pommier-feu-bacterien">
+                <img src="../images/feu-bacterien.jpg" alt="Photo : Feu bactérien">
+                <div class="txt"><span class="badge">Bactérie</span><h3>Feu bactérien</h3><p>Fleurs et branches qui noircissent.</p><span class="choisir">C'est ma plante <i class="fa-solid fa-arrow-right"></i></span></div>
+            </a>
+            <a class="mal" href="../php/index.php?action=diagnostic_choix&amp;maladie=Galle%20du%20collet&amp;slug=pommier-galle-collet">
+                <img src="../images/galle-collet.jpg" alt="Photo : Galle du collet">
+                <div class="txt"><span class="badge">Bactérie</span><h3>Galle du collet</h3><p>Grosses tumeurs sur racines ou tige.</p><span class="choisir">C'est ma plante <i class="fa-solid fa-arrow-right"></i></span></div>
+            </a>
+            <a class="mal" href="../php/index.php?action=diagnostic_choix&amp;maladie=Pucerons&amp;slug=pommier-pucerons">
+                <img src="../images/pucerons.jpg" alt="Photo : Pucerons">
+                <div class="txt"><span class="badge">Parasite</span><h3>Pucerons</h3><p>Petits insectes qui aspirent la sève.</p><span class="choisir">C'est ma plante <i class="fa-solid fa-arrow-right"></i></span></div>
+            </a>
+            <a class="mal" href="../php/index.php?action=diagnostic_choix&amp;maladie=O%C3%AFdium&amp;slug=pommier-oidium">
+                <img src="../images/oidium.jpg" alt="Photo : Oïdium">
+                <div class="txt"><span class="badge">Champignon</span><h3>Oïdium</h3><p>Poudre blanche sur les feuilles.</p><span class="choisir">C'est ma plante <i class="fa-solid fa-arrow-right"></i></span></div>
+            </a>
+        </div>
+    </section>
+<section class="carte cat" id="ble">
+        <div class="chips-cat"><a class="chip-cat" href="#olivier">🫒 Olivier</a><a class="chip-cat" href="#tomate">🍅 Tomate</a><a class="chip-cat" href="#pomme-de-terre">🥔 Pomme de terre</a><a class="chip-cat" href="#fraisier">🍓 Fraisier</a><a class="chip-cat" href="#concombre">🥒 Concombre / Courgette</a><a class="chip-cat" href="#vigne">🍇 Vigne</a><a class="chip-cat" href="#pommier">🍎 Pommier / Poirier</a><a class="chip-cat on" href="#ble">🌾 Blé / Céréales</a><a class="chip-cat" href="#agrumes">🍊 Agrumes</a><a class="chip-cat" href="#palmier">🌴 Palmier dattier</a><a class="chip-cat" href="#pecher">🍑 Pêcher / Abricotier</a><a class="chip-cat" href="#poivron">🌶️ Poivron / Piment</a><a class="chip-cat" href="#aubergine">🍆 Aubergine</a><a class="chip-cat" href="#melon">🍉 Pastèque / Melon</a><a class="chip-cat" href="#amandier">🌰 Amandier</a><a class="chip-cat" href="#figuier">🫐 Figuier / Grenadier</a><a class="chip-cat" href="#autre">🌱 Autre plante</a></div>
+        <h2>🌾 Maladies de : Blé / Céréales</h2>
+        <div class="choix">
+            <a class="mal" href="../php/index.php?action=diagnostic_choix&amp;maladie=Rouille&amp;slug=ble-rouille">
+                <img src="../images/rouille.jpg" alt="Photo : Rouille">
+                <div class="txt"><span class="badge">Champignon</span><h3>Rouille</h3><p>Petites taches orange ou brunes.</p><span class="choisir">C'est ma plante <i class="fa-solid fa-arrow-right"></i></span></div>
+            </a>
+            <a class="mal" href="../php/index.php?action=diagnostic_choix&amp;maladie=Septoriose&amp;slug=ble-septoriose">
+                <img src="../images/septoriose.jpg" alt="Photo : Septoriose">
+                <div class="txt"><span class="badge">Champignon</span><h3>Septoriose</h3><p>Petites taches circulaires brunes.</p><span class="choisir">C'est ma plante <i class="fa-solid fa-arrow-right"></i></span></div>
+            </a>
+            <a class="mal" href="../php/index.php?action=diagnostic_choix&amp;maladie=Fusariose&amp;slug=ble-fusariose">
+                <img src="../images/fusariose.jpg" alt="Photo : Fusariose">
+                <div class="txt"><span class="badge">Champignon</span><h3>Fusariose</h3><p>Jaunissement des feuilles et flétrissement.</p><span class="choisir">C'est ma plante <i class="fa-solid fa-arrow-right"></i></span></div>
+            </a>
+            <a class="mal" href="../php/index.php?action=diagnostic_choix&amp;maladie=Pucerons&amp;slug=ble-pucerons">
+                <img src="../images/pucerons.jpg" alt="Photo : Pucerons">
+                <div class="txt"><span class="badge">Parasite</span><h3>Pucerons</h3><p>Petits insectes qui aspirent la sève.</p><span class="choisir">C'est ma plante <i class="fa-solid fa-arrow-right"></i></span></div>
+            </a>
+        </div>
+    </section>
+<section class="carte cat" id="agrumes">
+        <div class="chips-cat"><a class="chip-cat" href="#olivier">🫒 Olivier</a><a class="chip-cat" href="#tomate">🍅 Tomate</a><a class="chip-cat" href="#pomme-de-terre">🥔 Pomme de terre</a><a class="chip-cat" href="#fraisier">🍓 Fraisier</a><a class="chip-cat" href="#concombre">🥒 Concombre / Courgette</a><a class="chip-cat" href="#vigne">🍇 Vigne</a><a class="chip-cat" href="#pommier">🍎 Pommier / Poirier</a><a class="chip-cat" href="#ble">🌾 Blé / Céréales</a><a class="chip-cat on" href="#agrumes">🍊 Agrumes</a><a class="chip-cat" href="#palmier">🌴 Palmier dattier</a><a class="chip-cat" href="#pecher">🍑 Pêcher / Abricotier</a><a class="chip-cat" href="#poivron">🌶️ Poivron / Piment</a><a class="chip-cat" href="#aubergine">🍆 Aubergine</a><a class="chip-cat" href="#melon">🍉 Pastèque / Melon</a><a class="chip-cat" href="#amandier">🌰 Amandier</a><a class="chip-cat" href="#figuier">🫐 Figuier / Grenadier</a><a class="chip-cat" href="#autre">🌱 Autre plante</a></div>
+        <h2>🍊 Maladies de : Agrumes (oranger, citronnier)</h2>
+        <div class="choix">
+            <a class="mal" href="../php/index.php?action=diagnostic_choix&amp;maladie=Aleurodes&amp;slug=agrumes-aleurodes">
+                <img src="../images/aleurodes.jpg" alt="Photo : Aleurodes">
+                <div class="txt"><span class="badge">Parasite</span><h3>Aleurodes</h3><p>Petits insectes blancs sous les feuilles.</p><span class="choisir">C'est ma plante <i class="fa-solid fa-arrow-right"></i></span></div>
+            </a>
+            <a class="mal" href="../php/index.php?action=diagnostic_choix&amp;maladie=Pucerons&amp;slug=agrumes-pucerons">
+                <img src="../images/pucerons.jpg" alt="Photo : Pucerons">
+                <div class="txt"><span class="badge">Parasite</span><h3>Pucerons</h3><p>Petits insectes qui aspirent la sève.</p><span class="choisir">C'est ma plante <i class="fa-solid fa-arrow-right"></i></span></div>
+            </a>
+            <a class="mal" href="../php/index.php?action=diagnostic_choix&amp;maladie=Acariens&amp;slug=agrumes-acariens">
+                <img src="../images/acariens.jpg" alt="Photo : Acariens">
+                <div class="txt"><span class="badge">Parasite</span><h3>Acariens</h3><p>Petits points jaunes sur les feuilles.</p><span class="choisir">C'est ma plante <i class="fa-solid fa-arrow-right"></i></span></div>
+            </a>
+            <a class="mal" href="../php/index.php?action=diagnostic_choix&amp;maladie=Anthracnose&amp;slug=agrumes-anthracnose">
+                <img src="../images/anthracnose.jpg" alt="Photo : Anthracnose">
+                <div class="txt"><span class="badge">Champignon</span><h3>Anthracnose</h3><p>Taches noires ou brunes sur feuilles et fruits.</p><span class="choisir">C'est ma plante <i class="fa-solid fa-arrow-right"></i></span></div>
+            </a>
+        </div>
+    </section>
+<section class="carte cat" id="palmier">
+        <div class="chips-cat"><a class="chip-cat" href="#olivier">🫒 Olivier</a><a class="chip-cat" href="#tomate">🍅 Tomate</a><a class="chip-cat" href="#pomme-de-terre">🥔 Pomme de terre</a><a class="chip-cat" href="#fraisier">🍓 Fraisier</a><a class="chip-cat" href="#concombre">🥒 Concombre / Courgette</a><a class="chip-cat" href="#vigne">🍇 Vigne</a><a class="chip-cat" href="#pommier">🍎 Pommier / Poirier</a><a class="chip-cat" href="#ble">🌾 Blé / Céréales</a><a class="chip-cat" href="#agrumes">🍊 Agrumes</a><a class="chip-cat on" href="#palmier">🌴 Palmier dattier</a><a class="chip-cat" href="#pecher">🍑 Pêcher / Abricotier</a><a class="chip-cat" href="#poivron">🌶️ Poivron / Piment</a><a class="chip-cat" href="#aubergine">🍆 Aubergine</a><a class="chip-cat" href="#melon">🍉 Pastèque / Melon</a><a class="chip-cat" href="#amandier">🌰 Amandier</a><a class="chip-cat" href="#figuier">🫐 Figuier / Grenadier</a><a class="chip-cat" href="#autre">🌱 Autre plante</a></div>
+        <h2>🌴 Maladies de : Palmier dattier</h2>
+        <div class="choix">
+            <a class="mal" href="../php/index.php?action=diagnostic_choix&amp;maladie=Fusariose&amp;slug=palmier-fusariose">
+                <img src="../images/fusariose.jpg" alt="Photo : Fusariose">
+                <div class="txt"><span class="badge">Champignon</span><h3>Fusariose</h3><p>Jaunissement des feuilles et flétrissement.</p><span class="choisir">C'est ma plante <i class="fa-solid fa-arrow-right"></i></span></div>
+            </a>
+            <a class="mal" href="../php/index.php?action=diagnostic_choix&amp;maladie=Acariens&amp;slug=palmier-acariens">
+                <img src="../images/acariens.jpg" alt="Photo : Acariens">
+                <div class="txt"><span class="badge">Parasite</span><h3>Acariens</h3><p>Petits points jaunes sur les feuilles.</p><span class="choisir">C'est ma plante <i class="fa-solid fa-arrow-right"></i></span></div>
+            </a>
+            <a class="mal" href="../php/index.php?action=diagnostic_choix&amp;maladie=Anthracnose&amp;slug=palmier-anthracnose">
+                <img src="../images/anthracnose.jpg" alt="Photo : Anthracnose">
+                <div class="txt"><span class="badge">Champignon</span><h3>Anthracnose</h3><p>Taches noires ou brunes sur feuilles et fruits.</p><span class="choisir">C'est ma plante <i class="fa-solid fa-arrow-right"></i></span></div>
+            </a>
+        </div>
+    </section>
+<section class="carte cat" id="pecher">
+        <div class="chips-cat"><a class="chip-cat" href="#olivier">🫒 Olivier</a><a class="chip-cat" href="#tomate">🍅 Tomate</a><a class="chip-cat" href="#pomme-de-terre">🥔 Pomme de terre</a><a class="chip-cat" href="#fraisier">🍓 Fraisier</a><a class="chip-cat" href="#concombre">🥒 Concombre / Courgette</a><a class="chip-cat" href="#vigne">🍇 Vigne</a><a class="chip-cat" href="#pommier">🍎 Pommier / Poirier</a><a class="chip-cat" href="#ble">🌾 Blé / Céréales</a><a class="chip-cat" href="#agrumes">🍊 Agrumes</a><a class="chip-cat" href="#palmier">🌴 Palmier dattier</a><a class="chip-cat on" href="#pecher">🍑 Pêcher / Abricotier</a><a class="chip-cat" href="#poivron">🌶️ Poivron / Piment</a><a class="chip-cat" href="#aubergine">🍆 Aubergine</a><a class="chip-cat" href="#melon">🍉 Pastèque / Melon</a><a class="chip-cat" href="#amandier">🌰 Amandier</a><a class="chip-cat" href="#figuier">🫐 Figuier / Grenadier</a><a class="chip-cat" href="#autre">🌱 Autre plante</a></div>
+        <h2>🍑 Maladies de : Pêcher / Abricotier</h2>
+        <div class="choix">
+            <a class="mal" href="../php/index.php?action=diagnostic_choix&amp;maladie=O%C3%AFdium&amp;slug=pecher-oidium">
+                <img src="../images/oidium.jpg" alt="Photo : Oïdium">
+                <div class="txt"><span class="badge">Champignon</span><h3>Oïdium</h3><p>Poudre blanche sur les feuilles.</p><span class="choisir">C'est ma plante <i class="fa-solid fa-arrow-right"></i></span></div>
+            </a>
+            <a class="mal" href="../php/index.php?action=diagnostic_choix&amp;maladie=Pucerons&amp;slug=pecher-pucerons">
+                <img src="../images/pucerons.jpg" alt="Photo : Pucerons">
+                <div class="txt"><span class="badge">Parasite</span><h3>Pucerons</h3><p>Petits insectes qui aspirent la sève.</p><span class="choisir">C'est ma plante <i class="fa-solid fa-arrow-right"></i></span></div>
+            </a>
+            <a class="mal" href="../php/index.php?action=diagnostic_choix&amp;maladie=Galle%20du%20collet&amp;slug=pecher-galle-collet">
+                <img src="../images/galle-collet.jpg" alt="Photo : Galle du collet">
+                <div class="txt"><span class="badge">Bactérie</span><h3>Galle du collet</h3><p>Grosses tumeurs sur racines ou tige.</p><span class="choisir">C'est ma plante <i class="fa-solid fa-arrow-right"></i></span></div>
+            </a>
+            <a class="mal" href="../php/index.php?action=diagnostic_choix&amp;maladie=Pourriture%20grise&amp;slug=pecher-pourriture-grise">
+                <img src="../images/pourriture-grise.jpg" alt="Photo : Pourriture grise">
+                <div class="txt"><span class="badge">Champignon</span><h3>Pourriture grise</h3><p>Moisissure grise sur fruits et feuilles.</p><span class="choisir">C'est ma plante <i class="fa-solid fa-arrow-right"></i></span></div>
+            </a>
+        </div>
+    </section>
+<section class="carte cat" id="poivron">
+        <div class="chips-cat"><a class="chip-cat" href="#olivier">🫒 Olivier</a><a class="chip-cat" href="#tomate">🍅 Tomate</a><a class="chip-cat" href="#pomme-de-terre">🥔 Pomme de terre</a><a class="chip-cat" href="#fraisier">🍓 Fraisier</a><a class="chip-cat" href="#concombre">🥒 Concombre / Courgette</a><a class="chip-cat" href="#vigne">🍇 Vigne</a><a class="chip-cat" href="#pommier">🍎 Pommier / Poirier</a><a class="chip-cat" href="#ble">🌾 Blé / Céréales</a><a class="chip-cat" href="#agrumes">🍊 Agrumes</a><a class="chip-cat" href="#palmier">🌴 Palmier dattier</a><a class="chip-cat" href="#pecher">🍑 Pêcher / Abricotier</a><a class="chip-cat on" href="#poivron">🌶️ Poivron / Piment</a><a class="chip-cat" href="#aubergine">🍆 Aubergine</a><a class="chip-cat" href="#melon">🍉 Pastèque / Melon</a><a class="chip-cat" href="#amandier">🌰 Amandier</a><a class="chip-cat" href="#figuier">🫐 Figuier / Grenadier</a><a class="chip-cat" href="#autre">🌱 Autre plante</a></div>
+        <h2>🌶️ Maladies de : Poivron / Piment</h2>
+        <div class="choix">
+            <a class="mal" href="../php/index.php?action=diagnostic_choix&amp;maladie=Tache%20bact%C3%A9rienne&amp;slug=poivron-tache-bacterienne">
+                <img src="../images/tache-bacterienne.jpg" alt="Photo : Tache bactérienne">
+                <div class="txt"><span class="badge">Bactérie</span><h3>Tache bactérienne</h3><p>Petites taches sombres sur les feuilles.</p><span class="choisir">C'est ma plante <i class="fa-solid fa-arrow-right"></i></span></div>
+            </a>
+            <a class="mal" href="../php/index.php?action=diagnostic_choix&amp;maladie=Pucerons&amp;slug=poivron-pucerons">
+                <img src="../images/pucerons.jpg" alt="Photo : Pucerons">
+                <div class="txt"><span class="badge">Parasite</span><h3>Pucerons</h3><p>Petits insectes qui aspirent la sève.</p><span class="choisir">C'est ma plante <i class="fa-solid fa-arrow-right"></i></span></div>
+            </a>
+            <a class="mal" href="../php/index.php?action=diagnostic_choix&amp;maladie=Aleurodes&amp;slug=poivron-aleurodes">
+                <img src="../images/aleurodes.jpg" alt="Photo : Aleurodes">
+                <div class="txt"><span class="badge">Parasite</span><h3>Aleurodes</h3><p>Petits insectes blancs sous les feuilles.</p><span class="choisir">C'est ma plante <i class="fa-solid fa-arrow-right"></i></span></div>
+            </a>
+            <a class="mal" href="../php/index.php?action=diagnostic_choix&amp;maladie=Acariens&amp;slug=poivron-acariens">
+                <img src="../images/acariens.jpg" alt="Photo : Acariens">
+                <div class="txt"><span class="badge">Parasite</span><h3>Acariens</h3><p>Petits points jaunes sur les feuilles.</p><span class="choisir">C'est ma plante <i class="fa-solid fa-arrow-right"></i></span></div>
+            </a>
+        </div>
+    </section>
+<section class="carte cat" id="aubergine">
+        <div class="chips-cat"><a class="chip-cat" href="#olivier">🫒 Olivier</a><a class="chip-cat" href="#tomate">🍅 Tomate</a><a class="chip-cat" href="#pomme-de-terre">🥔 Pomme de terre</a><a class="chip-cat" href="#fraisier">🍓 Fraisier</a><a class="chip-cat" href="#concombre">🥒 Concombre / Courgette</a><a class="chip-cat" href="#vigne">🍇 Vigne</a><a class="chip-cat" href="#pommier">🍎 Pommier / Poirier</a><a class="chip-cat" href="#ble">🌾 Blé / Céréales</a><a class="chip-cat" href="#agrumes">🍊 Agrumes</a><a class="chip-cat" href="#palmier">🌴 Palmier dattier</a><a class="chip-cat" href="#pecher">🍑 Pêcher / Abricotier</a><a class="chip-cat" href="#poivron">🌶️ Poivron / Piment</a><a class="chip-cat on" href="#aubergine">🍆 Aubergine</a><a class="chip-cat" href="#melon">🍉 Pastèque / Melon</a><a class="chip-cat" href="#amandier">🌰 Amandier</a><a class="chip-cat" href="#figuier">🫐 Figuier / Grenadier</a><a class="chip-cat" href="#autre">🌱 Autre plante</a></div>
+        <h2>🍆 Maladies de : Aubergine</h2>
+        <div class="choix">
+            <a class="mal" href="../php/index.php?action=diagnostic_choix&amp;maladie=Verticilliose&amp;slug=aubergine-verticiliose">
+                <img src="../images/verticiliose.jpg" alt="Photo : Verticilliose">
+                <div class="txt"><span class="badge">Champignon</span><h3>Verticilliose</h3><p>Flétrissement et jaunissement progressif.</p><span class="choisir">C'est ma plante <i class="fa-solid fa-arrow-right"></i></span></div>
+            </a>
+            <a class="mal" href="../php/index.php?action=diagnostic_choix&amp;maladie=Aleurodes&amp;slug=aubergine-aleurodes">
+                <img src="../images/aleurodes.jpg" alt="Photo : Aleurodes">
+                <div class="txt"><span class="badge">Parasite</span><h3>Aleurodes</h3><p>Petits insectes blancs sous les feuilles.</p><span class="choisir">C'est ma plante <i class="fa-solid fa-arrow-right"></i></span></div>
+            </a>
+            <a class="mal" href="../php/index.php?action=diagnostic_choix&amp;maladie=Acariens&amp;slug=aubergine-acariens">
+                <img src="../images/acariens.jpg" alt="Photo : Acariens">
+                <div class="txt"><span class="badge">Parasite</span><h3>Acariens</h3><p>Petits points jaunes sur les feuilles.</p><span class="choisir">C'est ma plante <i class="fa-solid fa-arrow-right"></i></span></div>
+            </a>
+            <a class="mal" href="../php/index.php?action=diagnostic_choix&amp;maladie=O%C3%AFdium&amp;slug=aubergine-oidium">
+                <img src="../images/oidium.jpg" alt="Photo : Oïdium">
+                <div class="txt"><span class="badge">Champignon</span><h3>Oïdium</h3><p>Poudre blanche sur les feuilles.</p><span class="choisir">C'est ma plante <i class="fa-solid fa-arrow-right"></i></span></div>
+            </a>
+        </div>
+    </section>
+<section class="carte cat" id="melon">
+        <div class="chips-cat"><a class="chip-cat" href="#olivier">🫒 Olivier</a><a class="chip-cat" href="#tomate">🍅 Tomate</a><a class="chip-cat" href="#pomme-de-terre">🥔 Pomme de terre</a><a class="chip-cat" href="#fraisier">🍓 Fraisier</a><a class="chip-cat" href="#concombre">🥒 Concombre / Courgette</a><a class="chip-cat" href="#vigne">🍇 Vigne</a><a class="chip-cat" href="#pommier">🍎 Pommier / Poirier</a><a class="chip-cat" href="#ble">🌾 Blé / Céréales</a><a class="chip-cat" href="#agrumes">🍊 Agrumes</a><a class="chip-cat" href="#palmier">🌴 Palmier dattier</a><a class="chip-cat" href="#pecher">🍑 Pêcher / Abricotier</a><a class="chip-cat" href="#poivron">🌶️ Poivron / Piment</a><a class="chip-cat" href="#aubergine">🍆 Aubergine</a><a class="chip-cat on" href="#melon">🍉 Pastèque / Melon</a><a class="chip-cat" href="#amandier">🌰 Amandier</a><a class="chip-cat" href="#figuier">🫐 Figuier / Grenadier</a><a class="chip-cat" href="#autre">🌱 Autre plante</a></div>
+        <h2>🍉 Maladies de : Pastèque / Melon</h2>
+        <div class="choix">
+            <a class="mal" href="../php/index.php?action=diagnostic_choix&amp;maladie=O%C3%AFdium&amp;slug=melon-oidium">
+                <img src="../images/oidium.jpg" alt="Photo : Oïdium">
+                <div class="txt"><span class="badge">Champignon</span><h3>Oïdium</h3><p>Poudre blanche sur les feuilles.</p><span class="choisir">C'est ma plante <i class="fa-solid fa-arrow-right"></i></span></div>
+            </a>
+            <a class="mal" href="../php/index.php?action=diagnostic_choix&amp;maladie=Mosa%C3%AFque%20du%20concombre&amp;slug=melon-mosaique-concombre">
+                <img src="../images/mosaique-concombre.jpg" alt="Photo : Mosaïque du concombre">
+                <div class="txt"><span class="badge">Virus</span><h3>Mosaïque du concombre</h3><p>Feuilles déformées, taches vert clair et foncé.</p><span class="choisir">C'est ma plante <i class="fa-solid fa-arrow-right"></i></span></div>
+            </a>
+            <a class="mal" href="../php/index.php?action=diagnostic_choix&amp;maladie=Fusariose&amp;slug=melon-fusariose">
+                <img src="../images/fusariose.jpg" alt="Photo : Fusariose">
+                <div class="txt"><span class="badge">Champignon</span><h3>Fusariose</h3><p>Jaunissement des feuilles et flétrissement.</p><span class="choisir">C'est ma plante <i class="fa-solid fa-arrow-right"></i></span></div>
+            </a>
+            <a class="mal" href="../php/index.php?action=diagnostic_choix&amp;maladie=Pucerons&amp;slug=melon-pucerons">
+                <img src="../images/pucerons.jpg" alt="Photo : Pucerons">
+                <div class="txt"><span class="badge">Parasite</span><h3>Pucerons</h3><p>Petits insectes qui aspirent la sève.</p><span class="choisir">C'est ma plante <i class="fa-solid fa-arrow-right"></i></span></div>
+            </a>
+        </div>
+    </section>
+<section class="carte cat" id="amandier">
+        <div class="chips-cat"><a class="chip-cat" href="#olivier">🫒 Olivier</a><a class="chip-cat" href="#tomate">🍅 Tomate</a><a class="chip-cat" href="#pomme-de-terre">🥔 Pomme de terre</a><a class="chip-cat" href="#fraisier">🍓 Fraisier</a><a class="chip-cat" href="#concombre">🥒 Concombre / Courgette</a><a class="chip-cat" href="#vigne">🍇 Vigne</a><a class="chip-cat" href="#pommier">🍎 Pommier / Poirier</a><a class="chip-cat" href="#ble">🌾 Blé / Céréales</a><a class="chip-cat" href="#agrumes">🍊 Agrumes</a><a class="chip-cat" href="#palmier">🌴 Palmier dattier</a><a class="chip-cat" href="#pecher">🍑 Pêcher / Abricotier</a><a class="chip-cat" href="#poivron">🌶️ Poivron / Piment</a><a class="chip-cat" href="#aubergine">🍆 Aubergine</a><a class="chip-cat" href="#melon">🍉 Pastèque / Melon</a><a class="chip-cat on" href="#amandier">🌰 Amandier</a><a class="chip-cat" href="#figuier">🫐 Figuier / Grenadier</a><a class="chip-cat" href="#autre">🌱 Autre plante</a></div>
+        <h2>🌰 Maladies de : Amandier</h2>
+        <div class="choix">
+            <a class="mal" href="../php/index.php?action=diagnostic_choix&amp;maladie=Rouille&amp;slug=amandier-rouille">
+                <img src="../images/rouille.jpg" alt="Photo : Rouille">
+                <div class="txt"><span class="badge">Champignon</span><h3>Rouille</h3><p>Petites taches orange ou brunes.</p><span class="choisir">C'est ma plante <i class="fa-solid fa-arrow-right"></i></span></div>
+            </a>
+            <a class="mal" href="../php/index.php?action=diagnostic_choix&amp;maladie=Pucerons&amp;slug=amandier-pucerons">
+                <img src="../images/pucerons.jpg" alt="Photo : Pucerons">
+                <div class="txt"><span class="badge">Parasite</span><h3>Pucerons</h3><p>Petits insectes qui aspirent la sève.</p><span class="choisir">C'est ma plante <i class="fa-solid fa-arrow-right"></i></span></div>
+            </a>
+            <a class="mal" href="../php/index.php?action=diagnostic_choix&amp;maladie=Galle%20du%20collet&amp;slug=amandier-galle-collet">
+                <img src="../images/galle-collet.jpg" alt="Photo : Galle du collet">
+                <div class="txt"><span class="badge">Bactérie</span><h3>Galle du collet</h3><p>Grosses tumeurs sur racines ou tige.</p><span class="choisir">C'est ma plante <i class="fa-solid fa-arrow-right"></i></span></div>
+            </a>
+            <a class="mal" href="../php/index.php?action=diagnostic_choix&amp;maladie=Acariens&amp;slug=amandier-acariens">
+                <img src="../images/acariens.jpg" alt="Photo : Acariens">
+                <div class="txt"><span class="badge">Parasite</span><h3>Acariens</h3><p>Petits points jaunes sur les feuilles.</p><span class="choisir">C'est ma plante <i class="fa-solid fa-arrow-right"></i></span></div>
+            </a>
+        </div>
+    </section>
+<section class="carte cat" id="figuier">
+        <div class="chips-cat"><a class="chip-cat" href="#olivier">🫒 Olivier</a><a class="chip-cat" href="#tomate">🍅 Tomate</a><a class="chip-cat" href="#pomme-de-terre">🥔 Pomme de terre</a><a class="chip-cat" href="#fraisier">🍓 Fraisier</a><a class="chip-cat" href="#concombre">🥒 Concombre / Courgette</a><a class="chip-cat" href="#vigne">🍇 Vigne</a><a class="chip-cat" href="#pommier">🍎 Pommier / Poirier</a><a class="chip-cat" href="#ble">🌾 Blé / Céréales</a><a class="chip-cat" href="#agrumes">🍊 Agrumes</a><a class="chip-cat" href="#palmier">🌴 Palmier dattier</a><a class="chip-cat" href="#pecher">🍑 Pêcher / Abricotier</a><a class="chip-cat" href="#poivron">🌶️ Poivron / Piment</a><a class="chip-cat" href="#aubergine">🍆 Aubergine</a><a class="chip-cat" href="#melon">🍉 Pastèque / Melon</a><a class="chip-cat" href="#amandier">🌰 Amandier</a><a class="chip-cat on" href="#figuier">🫐 Figuier / Grenadier</a><a class="chip-cat" href="#autre">🌱 Autre plante</a></div>
+        <h2>🫐 Maladies de : Figuier / Grenadier</h2>
+        <div class="choix">
+            <a class="mal" href="../php/index.php?action=diagnostic_choix&amp;maladie=Rouille&amp;slug=figuier-rouille">
+                <img src="../images/rouille.jpg" alt="Photo : Rouille">
+                <div class="txt"><span class="badge">Champignon</span><h3>Rouille</h3><p>Petites taches orange ou brunes.</p><span class="choisir">C'est ma plante <i class="fa-solid fa-arrow-right"></i></span></div>
+            </a>
+            <a class="mal" href="../php/index.php?action=diagnostic_choix&amp;maladie=Pourriture%20grise&amp;slug=figuier-pourriture-grise">
+                <img src="../images/pourriture-grise.jpg" alt="Photo : Pourriture grise">
+                <div class="txt"><span class="badge">Champignon</span><h3>Pourriture grise</h3><p>Moisissure grise sur fruits et feuilles.</p><span class="choisir">C'est ma plante <i class="fa-solid fa-arrow-right"></i></span></div>
+            </a>
+            <a class="mal" href="../php/index.php?action=diagnostic_choix&amp;maladie=Acariens&amp;slug=figuier-acariens">
+                <img src="../images/acariens.jpg" alt="Photo : Acariens">
+                <div class="txt"><span class="badge">Parasite</span><h3>Acariens</h3><p>Petits points jaunes sur les feuilles.</p><span class="choisir">C'est ma plante <i class="fa-solid fa-arrow-right"></i></span></div>
+            </a>
+            <a class="mal" href="../php/index.php?action=diagnostic_choix&amp;maladie=Aleurodes&amp;slug=figuier-aleurodes">
+                <img src="../images/aleurodes.jpg" alt="Photo : Aleurodes">
+                <div class="txt"><span class="badge">Parasite</span><h3>Aleurodes</h3><p>Petits insectes blancs sous les feuilles.</p><span class="choisir">C'est ma plante <i class="fa-solid fa-arrow-right"></i></span></div>
+            </a>
+        </div>
+    </section>
+<section class="carte cat" id="autre">
+        <div class="chips-cat"><a class="chip-cat" href="#olivier">🫒 Olivier</a><a class="chip-cat" href="#tomate">🍅 Tomate</a><a class="chip-cat" href="#pomme-de-terre">🥔 Pomme de terre</a><a class="chip-cat" href="#fraisier">🍓 Fraisier</a><a class="chip-cat" href="#concombre">🥒 Concombre / Courgette</a><a class="chip-cat" href="#vigne">🍇 Vigne</a><a class="chip-cat" href="#pommier">🍎 Pommier / Poirier</a><a class="chip-cat" href="#ble">🌾 Blé / Céréales</a><a class="chip-cat" href="#agrumes">🍊 Agrumes</a><a class="chip-cat" href="#palmier">🌴 Palmier dattier</a><a class="chip-cat" href="#pecher">🍑 Pêcher / Abricotier</a><a class="chip-cat" href="#poivron">🌶️ Poivron / Piment</a><a class="chip-cat" href="#aubergine">🍆 Aubergine</a><a class="chip-cat" href="#melon">🍉 Pastèque / Melon</a><a class="chip-cat" href="#amandier">🌰 Amandier</a><a class="chip-cat" href="#figuier">🫐 Figuier / Grenadier</a><a class="chip-cat on" href="#autre">🌱 Autre plante</a></div>
+        <h2>🌱 Maladies de : Autre plante</h2>
+        <p class="note" style="margin:-6px 0 14px">Ta plante n'est pas dans la liste : voici les maladies les plus courantes. Compare avec les photos.</p><div class="choix">
+            <a class="mal" href="../php/index.php?action=diagnostic_choix&amp;maladie=O%C3%AFdium&amp;slug=autre-oidium">
+                <img src="../images/oidium.jpg" alt="Photo : Oïdium">
+                <div class="txt"><span class="badge">Champignon</span><h3>Oïdium</h3><p>Poudre blanche sur les feuilles.</p><span class="choisir">C'est ma plante <i class="fa-solid fa-arrow-right"></i></span></div>
+            </a>
+            <a class="mal" href="../php/index.php?action=diagnostic_choix&amp;maladie=Mildiou&amp;slug=autre-mildiou">
+                <img src="../images/mildiou.jpg" alt="Photo : Mildiou">
+                <div class="txt"><span class="badge">Champignon</span><h3>Mildiou</h3><p>Taches brunes ou jaunes, feuilles qui sèchent.</p><span class="choisir">C'est ma plante <i class="fa-solid fa-arrow-right"></i></span></div>
+            </a>
+            <a class="mal" href="../php/index.php?action=diagnostic_choix&amp;maladie=Pucerons&amp;slug=autre-pucerons">
+                <img src="../images/pucerons.jpg" alt="Photo : Pucerons">
+                <div class="txt"><span class="badge">Parasite</span><h3>Pucerons</h3><p>Petits insectes qui aspirent la sève.</p><span class="choisir">C'est ma plante <i class="fa-solid fa-arrow-right"></i></span></div>
+            </a>
+            <a class="mal" href="../php/index.php?action=diagnostic_choix&amp;maladie=Rouille&amp;slug=autre-rouille">
+                <img src="../images/rouille.jpg" alt="Photo : Rouille">
+                <div class="txt"><span class="badge">Champignon</span><h3>Rouille</h3><p>Petites taches orange ou brunes.</p><span class="choisir">C'est ma plante <i class="fa-solid fa-arrow-right"></i></span></div>
+            </a>
+        </div>
+    </section>
+</div>
+<div class="astuce"><i class="fa-solid fa-circle-question"></i><div><b>Aucune photo ne ressemble ?</b>Pas de panique : consulte la page <a href="conseils.html"><u>Conseils</u></a> ou envoie ta photo à un expert.</div></div>
+<div class="cta-barre"><span>Tu t'es trompé de plante ? <b>Reviens modifier ta déclaration.</b></span><div class="cta-liens"><a class="btn btn-sec" href="plantes.html"><i class="fa-solid fa-arrow-left"></i> Retour à la déclaration</a></div></div>
+</div>
+</main>
+
+<footer>© 2026 TerraConnect - Agriculture durable</footer>
+    </div>
+</body>
+</html>

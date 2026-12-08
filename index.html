@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TerraConnect - Agriculture intelligente et durable</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/accueil.css">
+</head>
+<body class="landing">
+<header class="nav-haut">
+    <a class="logo" href="index.html"><img src="logo.png" alt="Logo TerraConnect"><span>TerraConnect</span></a>
+    <nav>
+        <a href="#accueil" class="actif">Accueil</a><a href="#services">Services</a><a href="#maladies">Maladies</a><a href="#apropos">À propos</a><a href="#avis">Avis</a><a href="#contact">Contact</a>
+    </nav>
+    <div class="nav-actions"><a class="btn-contour" href="frontoffice/connexion.html"><i class="fa-regular fa-user"></i> Se connecter</a><a class="btn" href="frontoffice/connexion.html#inscription">Créer un compte</a></div>
+</header>
+
+<section class="hero-l" id="accueil">
+    <div class="feuilles" aria-hidden="true"><i class="fa-solid fa-leaf"></i><i class="fa-solid fa-leaf"></i><i class="fa-solid fa-seedling"></i><i class="fa-solid fa-leaf"></i><i class="fa-solid fa-seedling"></i><i class="fa-solid fa-leaf"></i><i class="fa-solid fa-leaf"></i><i class="fa-solid fa-seedling"></i></div>
+    <div class="hero-texte">
+        <span class="pastille"><i class="fa-solid fa-leaf"></i> Agriculture durable</span>
+        <h1>L'agriculture intelligente pour un <em>avenir durable</em></h1>
+        <p>TerraConnect t'accompagne dans la gestion de tes plantes : déclare une plante malade, trouve la maladie grâce aux photos, reçois le bon traitement et suis sa guérison jour après jour.</p>
+        <p class="rotatif-l">Ici, on soigne <span class="rotatif">ton olivier</span></p>
+        <div class="hero-btns"><a class="btn gros" href="frontoffice/plantes.html">Déclarer une plante malade <i class="fa-solid fa-arrow-right"></i></a></div>
+        <ul class="hero-points"><li><i class="fa-solid fa-circle-check"></i> Diagnostic par photos</li><li><i class="fa-solid fa-circle-check"></i> Traitements bio</li><li><i class="fa-solid fa-circle-check"></i> Suivi quotidien</li></ul>
+    </div>
+    <div class="hero-visuel">
+        <div class="mini-dash carte">
+            <div class="mini-top"><b>Bienvenue 👋</b><span class="badge non">En ligne</span></div>
+            <div class="mini-kpis"><div><small>Plantes</small><b>24</b></div><div><small>Malades</small><b>3</b></div><div><small>Guéries</small><b>87 %</b></div></div>
+            <svg viewBox="0 0 300 90"><polyline points="0,70 50,62 100,55 150,48 200,32 250,22 300,10" fill="none" stroke="#276749" stroke-width="3" stroke-linejoin="round"/><polygon points="0,70 50,62 100,55 150,48 200,32 250,22 300,10 300,90 0,90" fill="#8BBF65" opacity=".25"/></svg>
+        </div>
+        <div class="flottant f1"><img src="images/mildiou.jpg" alt="Mildiou"><div><b>Mildiou</b><small>Détecté</small></div></div>
+        <div class="flottant f2"><i class="fa-solid fa-heart-pulse"></i><div><b>Plante sauvée</b><small>Jour 14 / 14</small></div></div>
+    </div>
+</section>
+
+<section class="bande" id="services">
+    <p class="sur-titre">NOS SERVICES</p><h2>Des outils simples pour des plantes en bonne santé</h2>
+    <div class="grille-serv">
+        <a class="serv" href="frontoffice/plantes.html"><div class="ico"><i class="fa-solid fa-seedling"></i></div><h3>Gestion des plantes</h3><p>Enregistre et organise toutes tes plantations facilement.</p><span>En savoir plus →</span></a>
+        <a class="serv" href="frontoffice/plantes.html"><div class="ico"><i class="fa-solid fa-microscope"></i></div><h3>Détection des maladies</h3><p>Compare tes photos et trouve la maladie en quelques clics.</p><span>En savoir plus →</span></a>
+        <a class="serv" href="frontoffice/plantes.html"><div class="ico"><i class="fa-solid fa-flask"></i></div><h3>Traitements adaptés</h3><p>Médicament, dose et mode d'emploi pour chaque maladie.</p><span>En savoir plus →</span></a>
+        <a class="serv" href="frontoffice/plantes.html"><div class="ico"><i class="fa-solid fa-calendar-check"></i></div><h3>Suivi jour par jour</h3><p>Coche chaque traitement et vois la plante guérir.</p><span>En savoir plus →</span></a>
+        <a class="serv" href="frontoffice/plantes.html"><div class="ico"><i class="fa-solid fa-lightbulb"></i></div><h3>Conseils</h3><p>Des conseils pratiques pour une agriculture durable.</p><span>En savoir plus →</span></a>
+        <a class="serv" href="frontoffice/plantes.html"><div class="ico"><i class="fa-solid fa-chart-line"></i></div><h3>Statistiques</h3><p>Visualise l'évolution de tes plantes et de tes cas.</p><span>En savoir plus →</span></a>
+    </div>
+</section>
+
+
+<section class="bande" id="demo">
+    <p class="sur-titre">ESSAIE MAINTENANT</p><h2>Qu'est-ce qu'elle a, ta plante ?</h2>
+    <div class="demo-diag">
+        <div class="choix-s">
+            <h3>1. Choisis ce que tu observes</h3>
+            <p class="aide">Clique sur un symptôme : on te montre la maladie la plus probable.</p>
+            <div class="symp-chips" role="group" aria-label="Symptômes">
+                <button type="button" data-s="jaunes">🟡 Taches jaunes</button>
+                <button type="button" data-s="brunes">🟤 Taches brunes</button>
+                <button type="button" data-s="blanche">⚪ Poudre blanche</button>
+                <button type="button" data-s="orange">🟠 Pustules orange</button>
+                <button type="button" data-s="insectes">🐛 Insectes visibles</button>
+                <button type="button" data-s="fletri">🥀 Plante qui se fane</button>
+                <button type="button" data-s="mosaique">🍃 Feuilles marbrées</button>
+            </div>
+        </div>
+        <div class="resultat-s" aria-live="polite">
+            <div class="res-vide"><i class="fa-solid fa-magnifying-glass-plus"></i><b>Ton diagnostic apparaîtra ici</b><br>Choisis un symptôme à gauche.</div>
+            <div class="res-carte">
+                <img src="images/mildiou.jpg" alt="">
+                <span class="proba"><i class="fa-solid fa-wand-magic-sparkles"></i> Maladie probable</span>
+                <h4></h4>
+                <p class="txt"></p>
+                <div class="conseil-s"><b>Conseil :</b> <span></span></div>
+                <a class="btn" href="frontoffice/plantes.html">Déclarer ma plante <i class="fa-solid fa-arrow-right"></i></a>
+                <p class="petit">Indication générale : le diagnostic complet se fait avec la photo de ta plante.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="bande" id="parcours" style="background:#f3f9ee">
+    <p class="sur-titre">COMMENT ÇA MARCHE</p><h2>De la plante malade à la plante guérie, en 4 étapes</h2>
+    <div class="etapes-l">
+        <div class="etape-l"><div class="num"><i class="fa-solid fa-camera"></i></div><h3>1. Déclare</h3><p>Choisis ta plante, ajoute une photo et décris ce que tu vois.</p></div>
+        <div class="etape-l"><div class="num"><i class="fa-solid fa-microscope"></i></div><h3>2. Diagnostique</h3><p>Compare avec nos photos et trouve la maladie.</p></div>
+        <div class="etape-l"><div class="num"><i class="fa-solid fa-flask"></i></div><h3>3. Traite</h3><p>Reçois le produit, la dose et le mode d'emploi.</p></div>
+        <div class="etape-l"><div class="num"><i class="fa-solid fa-heart-pulse"></i></div><h3>4. Suis</h3><p>Note l'évolution chaque jour jusqu'à la guérison.</p></div>
+    </div>
+</section>
+
+<section class="bande" id="guerison">
+    <p class="sur-titre">SIMULATEUR</p><h2>Vois ta plante reprendre vie, jour après jour</h2>
+    <div class="guerison">
+        <div class="scene">
+            <svg viewBox="0 0 200 220" role="img" aria-label="Illustration d'une plante qui guérit">
+                <ellipse cx="100" cy="206" rx="52" ry="8" fill="rgba(0,0,0,.25)"/>
+                <path d="M62 170 L72 204 Q100 214 128 204 L138 170 Z" fill="#c9805a"/>
+                <rect x="56" y="162" width="88" height="12" rx="6" fill="#b06a46"/>
+                <path class="tige" d="M100 168 L100 52" stroke="#3c8246" stroke-width="7" stroke-linecap="round" fill="none"/>
+                <ellipse class="feuille" data-sens="g" data-o="100px 140px" cx="68" cy="136" rx="32" ry="12" fill="#4fa043"/>
+                <ellipse class="feuille" data-sens="d" data-o="100px 120px" cx="132" cy="116" rx="32" ry="12" fill="#4fa043"/>
+                <ellipse class="feuille" data-sens="g" data-o="100px 98px" cx="70" cy="94" rx="28" ry="11" fill="#4fa043"/>
+                <ellipse class="feuille" data-sens="d" data-o="100px 78px" cx="128" cy="74" rx="26" ry="10" fill="#4fa043"/>
+                <g class="fruit" style="transform-origin:100px 40px"><circle cx="100" cy="38" r="15" fill="#e8553b"/><circle cx="95" cy="33" r="4" fill="rgba(255,255,255,.55)"/></g>
+            </svg>
+        </div>
+        <div class="infos">
+            <h3>Un traitement, c'est une histoire de patience</h3>
+            <p>Fais glisser le curseur pour voir comment une plante peut évoluer pendant les 14 jours de suivi. C'est une illustration : chaque maladie a sa durée.</p>
+            <div class="jour-ligne"><span>Jour <b id="jour-val">1</b> / 14</span><span class="etat-tag"></span></div>
+            <input id="jour-range" type="range" min="1" max="14" value="1" aria-label="Jour du traitement">
+            <div class="graduation"><span>Jour 1</span><span>Jour 7</span><span>Jour 14</span></div>
+            <p id="etat-msg" style="margin:16px 0 0;font-weight:600"></p>
+            <div class="btns"><button type="button" class="btn clair" id="jour-auto"><i class="fa-solid fa-play"></i> Lancer l'animation</button><a class="btn auto" href="frontoffice/plantes.html">Suivre ma plante</a></div>
+        </div>
+    </div>
+</section>
+
+<section class="chiffres">
+    <div><i class="fa-solid fa-users"></i><b>2500+</b><span>Utilisateurs actifs</span></div>
+    <div><i class="fa-solid fa-seedling"></i><b>1200+</b><span>Plantes suivies</span></div>
+    <div><i class="fa-solid fa-bug"></i><b>850+</b><span>Maladies détectées</span></div>
+    <div><i class="fa-solid fa-star"></i><b>95 %</b><span>Satisfaction</span></div>
+    <div><i class="fa-solid fa-headset"></i><b>24/7</b><span>Support</span></div>
+</section>
+
+<section class="bande" id="maladies">
+    <p class="sur-titre">DIAGNOSTIC</p><h2>Reconnais la maladie de ta plante grâce aux photos</h2>
+    <div class="grille-mal">
+        <a class="mal-l" href="frontoffice/diagnostic.html"><img src="images/mildiou.jpg" alt="Mildiou"><span>Mildiou</span></a>
+        <a class="mal-l" href="frontoffice/diagnostic.html"><img src="images/oidium.jpg" alt="Oïdium"><span>Oïdium</span></a>
+        <a class="mal-l" href="frontoffice/diagnostic.html"><img src="images/rouille.jpg" alt="Rouille"><span>Rouille</span></a>
+        <a class="mal-l" href="frontoffice/diagnostic.html"><img src="images/pucerons.jpg" alt="Pucerons"><span>Pucerons</span></a>
+        <a class="mal-l" href="frontoffice/diagnostic.html"><img src="images/mosaique.jpg" alt="Mosaïque"><span>Mosaïque</span></a>
+        <a class="mal-l" href="frontoffice/diagnostic.html"><img src="images/fletrissement.jpg" alt="Flétrissement"><span>Flétrissement</span></a>
+    </div>
+    <p style="text-align:center;margin-top:22px"><a class="btn" href="frontoffice/diagnostic.html">Lancer un diagnostic <i class="fa-solid fa-arrow-right"></i></a></p>
+</section>
+
+<section class="apropos" id="apropos">
+    <div class="ap-visu"><i class="fa-solid fa-seedling"></i></div>
+    <div>
+        <p class="sur-titre">À PROPOS DE TERRACONNECT</p>
+        <h2>La technologie au service des agriculteurs</h2>
+        <p>TerraConnect est une plateforme qui aide les agriculteurs et les jardiniers à soigner leurs plantes malades, avec des solutions simples, efficaces et durables.</p>
+        <ul class="coches"><li><i class="fa-solid fa-circle-check"></i> Déclaration rapide d'une plante malade</li><li><i class="fa-solid fa-circle-check"></i> Choix de la maladie grâce aux photos</li><li><i class="fa-solid fa-circle-check"></i> Médicament, dose et conseils</li><li><i class="fa-solid fa-circle-check"></i> Suivi du traitement jour par jour</li></ul>
+        <a class="btn" href="frontoffice/plantes.html">Découvrir la plateforme</a>
+    </div>
+</section>
+
+<section class="bande" id="avis">
+    <p class="sur-titre">ILS NOUS FONT CONFIANCE</p><h2>Ce que disent nos utilisateurs</h2>
+    <div class="grille-avis">
+        <div class="avis carte"><div class="avatar c1">AB</div><p>« Grâce aux photos, j'ai trouvé la maladie de mes tomates en 2 minutes. »</p><b>Ahmed Ben Ali</b><small>Agriculteur, Nabeul</small></div>
+        <div class="avis carte"><div class="avatar c2">FZ</div><p>« Le suivi jour par jour m'aide à ne rien oublier. Ma plante est sauvée ! »</p><b>Fatma Zahra</b><small>Jardinière, Sousse</small></div>
+        <div class="avis carte"><div class="avatar c3">MF</div><p>« Une plateforme simple, claire et très utile pour mes cultures. »</p><b>Mohamed Fathi</b><small>Agriculteur, Tunis</small></div>
+    </div>
+</section>
+
+<footer class="pied" id="contact">
+    <div><a class="logo" href="index.html"><img src="logo.png" alt="Logo"><span>TerraConnect</span></a><p>La plateforme intelligente pour une agriculture durable.</p></div>
+    <div><h4>Liens rapides</h4><a href="#accueil">Accueil</a><a href="#services">Services</a><a href="#maladies">Maladies</a><a href="#apropos">À propos</a></div>
+    <div><h4>Espace membre</h4><a href="frontoffice/plantes.html">Déclarer une plante malade</a><a href="frontoffice/suivi.html">Suivi</a></div>
+    <div><h4>Contact</h4><a href="#"><i class="fa-solid fa-envelope"></i> contact@terraconnect.tn</a><a href="#"><i class="fa-solid fa-location-dot"></i> Tunis, Tunisie</a></div>
+    <p class="copy">© 2026 TerraConnect - Tous droits réservés</p>
+</footer>
+<script src="js/accueil.js" defer></script>
+</body>
+</html>

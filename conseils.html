@@ -1,0 +1,101 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TerraConnect - Conseils agricoles</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="../css/style.css">
+    <script src="../js/theme.js"></script>
+</head>
+<body>
+
+<aside class="sidebar">
+        <a class="logo" href="plantes.html"><img src="../logo.png" alt="Logo TerraConnect"><span>TerraConnect</span></a>
+        <nav>
+            <a class="lien" href="plantes.html"><i class="fa-solid fa-virus"></i> Déclarer une plante malade</a>
+            <a class="lien" href="plantations.html"><i class="fa-solid fa-seedling"></i> Plantations</a>
+            <a class="lien actif" href="conseils.html"><i class="fa-solid fa-lightbulb"></i> Conseils</a>
+            <a class="lien" href="dechets.php"><i class="fa-solid fa-recycle"></i> Déchets</a>
+            <a class="lien" href="naissances.html"><i class="fa-solid fa-paw"></i> Naissances</a>
+            <a class="lien" href="../php/index.php?action=parametres"><i class="fa-solid fa-gear"></i> Paramètres</a>
+        </nav>
+        <div class="deconnexion"><a class="lien" href="#"><i class="fa-solid fa-right-from-bracket"></i> Déconnexion</a></div>
+    </aside>
+
+    <div class="contenu">
+    <header class="topbar">
+        <form class="recherche" action="plantes.html" method="get"><i class="fa-solid fa-magnifying-glass"></i><input type="search" name="q" placeholder="Rechercher une plante, une maladie..." aria-label="Rechercher"></form>
+        <div class="topbar-droite">
+            <a class="ico-btn" href="suivi.html" title="Alertes"><i class="fa-regular fa-bell"></i><b>3</b></a>
+            <a class="ico-btn" href="conseils.html" title="Messages"><i class="fa-regular fa-envelope"></i><b>1</b></a>
+            <a class="profil-mini" href="profil.html"><span class="avatar c1">AB</span><span>Mon profil</span></a>
+        </div>
+    </header>
+
+<main>
+    <section class="entete">
+        <h1>Conseils agricoles</h1>
+        <p>Découvrez des conseils pour améliorer vos pratiques agricoles.</p>
+    </section>
+
+    <section class="carte">
+        <h2>Rechercher un conseil</h2>
+
+        <form>
+            <div class="form-group">
+                <label>Type de culture</label>
+                <select>
+                    <option>Toutes les cultures</option>
+                    <option>Olivier</option>
+                    <option>Tomate</option>
+                    <option>Blé</option>
+                    <option>Vigne</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label>Saison</label>
+                <select>
+                    <option>Toutes les saisons</option>
+                    <option>Printemps</option>
+                    <option>Été</option>
+                    <option>Automne</option>
+                    <option>Hiver</option>
+                </select>
+            </div>
+
+            <div class="form-group full">
+                <button type="button">Rechercher</button>
+            </div>
+        </form>
+    </section>
+
+    <section class="carte">
+        <h2>Nos conseils</h2>
+
+        <div class="conseil">
+            <h3>Conseil 1 : L'irrigation</h3>
+        <p>Adaptez l'arrosage aux besoins de vos cultures et évitez le gaspillage d'eau.</p>
+        </div>
+
+
+        <div class="conseil">
+            <h3>Conseil 2 : La protection des plantes</h3>
+        <p>Surveillez régulièrement vos plantes pour détecter rapidement les maladies.</p>
+        </div>
+
+
+        <div class="conseil">
+            <h3>Conseil 3 : La fertilisation</h3>
+        <p>Utilisez des méthodes de fertilisation adaptées à votre sol et à vos cultures.</p>
+        </div>
+</section>
+</main>
+
+<footer>© 2026 TerraConnect - Agriculture durable</footer>
+    </div>
+
+</body>
+</html>

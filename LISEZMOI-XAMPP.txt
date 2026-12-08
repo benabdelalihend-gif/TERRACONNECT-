@@ -1,0 +1,43 @@
+INSTALLATION RAPIDE (XAMPP)
+
+1. Copier le dossier "terraconnect" dans C:\xampp\htdocs\
+2. XAMPP : demarrer Apache et MySQL
+3. http://localhost/phpmyadmin -> onglet Importer -> terraconnect\php\sql\schema.sql
+   Le fichier peut etre reimporte sans risque, y compris sur une base deja installee : il cree les tables
+   manquantes (maladies + 67 maladies, declarations, suivis), ajoute la colonne maladies.etapes et remplit
+   le mode d'emploi des traitements. Les utilisateurs et les declarations existantes ne sont pas touches.
+   (Necessite MariaDB, fourni avec XAMPP.)
+4. (rien d'autre a faire)
+5. Ouvrir : http://localhost/terraconnect/php/index.php
+
+COMPTE ADMIN (Back Office) : dans XAMPP > Shell
+      cd C:\xampp\htdocs\terraconnect\php
+      php tools/create_admin.php admin admin@exemple.tn "MotDePasse!2026"
+
+FLUX UTILISATEUR : Declarer -> Diagnostic -> "C'est ma plante" -> Traitement (lu dans la table maladies) -> Suivi (enregistre dans la table suivis)
+BACK OFFICE      : index.php?action=admin_declarations, admin_suivi, admin_maladies et admin (utilisateurs)
+Les anciennes pages backoffice/*.html et frontoffice/traitement.html redirigent vers ces pages PHP.
+DOCUMENTS        : REGLES-METIERS.md  et  GITHUB-PROJECT.md
+
+------------------------------------------------------------------------------
+MODULE DECHETS & TRAITEMENTS (version PHP v14)
+------------------------------------------------------------------------------
+Il remplace l'ancienne partie Dechets (pages HTML statiques).
+
+  frontoffice/dechets.php          -> PARTIE UTILISATEUR (page + frontoffice/dechets/*.php)
+  backoffice/dechets/              -> PARTIE ADMINISTRATEUR : vue d'ensemble, moderation, export CSV
+  backoffice/traitements/          -> PARTIE ADMINISTRATEUR : lots de traitement et certification
+  backoffice/categories/           -> PARTIE ADMINISTRATEUR : filieres et methodes
+  modules/dechets/                 -> coeur du module (modeles, controleurs, vues, css, sql)
+
+Installation (apres l'etape 3 ci-dessus) :
+  a) phpMyAdmin -> base terraconnect -> Importer  modules/dechets/sql/install.sql
+     (non destructif : peut etre reimporte sans perdre de donnees)
+  b) facultatif : importer modules/dechets/sql/donnees-demo.sql (5 dechets + 5 lots d'exemple)
+
+Adresses :
+  Utilisateur    : http://localhost/terraconnect/frontoffice/dechets.php
+  Administrateur : http://localhost/terraconnect/backoffice/dechets/index.php
+Le Back Office dechets exige un compte ADMIN (voir plus haut). Pour une demonstration sans compte,
+mettre DECHETS_PROTEGER_BACKOFFICE a false dans modules/dechets/config/auth.php.
+Documentation complete : modules/dechets/README.md

@@ -1,0 +1,1104 @@
+/* ==========================================================
+   TerraConnect - Front office
+   Design repris du module Stocks (menu latéral, cartes,
+   tableaux, formulaires, boutons) avec les couleurs d'origine
+   de TerraConnect.
+   ========================================================== */
+
+:root {
+  --vert-fonce: #276749;
+  --vert-clair: #8BBF65;
+  --vert-tres-clair: #E8F3DF;
+  --texte: #254333;
+  --gris: #607568;
+  --bord: #cbd9c8;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: "Segoe UI", Arial, sans-serif;
+  background: #E8F3DF;
+  color: var(--texte);
+  display: flex;
+  min-height: 100vh;
+}
+
+a { text-decoration: none; color: inherit; }
+
+/* ---------- Menu latéral ---------- */
+.sidebar {
+  width: 240px;
+  background: var(--vert-fonce);
+  color: #fff;
+  padding: 20px 14px;
+  display: flex;
+  flex-direction: column;
+  position: sticky;
+  top: 0;
+  height: 100vh;
+}
+
+.logo {
+  font-size: 20px;
+  font-weight: 700;
+  padding: 0 8px 20px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: #fff;
+}
+
+.logo img {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  object-fit: contain;
+  background: #fff;
+  padding: 3px;
+  flex-shrink: 0;
+}
+
+.sidebar nav { flex: 1; overflow-y: auto; }
+
+.sidebar a.lien {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 12px;
+  border-radius: 8px;
+  font-size: 14px;
+  color: #e3f1e8;
+  margin-bottom: 2px;
+}
+.sidebar a.lien:hover { background: rgba(255,255,255,.1); }
+.sidebar a.lien.actif { background: var(--vert-clair); color: #153a28; font-weight: 600; }
+
+/* ---------- Contenu ---------- */
+.contenu { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+
+main { padding: 28px; flex: 1; }
+
+footer {
+  background: var(--vert-fonce);
+  color: #fff;
+  text-align: center;
+  padding: 18px;
+  font-size: 14px;
+}
+
+.entete { margin-bottom: 22px; }
+.entete h1 { font-size: 24px; color: var(--vert-fonce); }
+.entete p { color: var(--gris); font-size: 14px; margin-top: 4px; line-height: 1.6; }
+
+/* ---------- Cartes ---------- */
+.carte {
+  background: #fff;
+  border: 1px solid #dfe8d9;
+  border-radius: 12px;
+  padding: 20px;
+  margin-bottom: 18px;
+}
+.carte h2 { font-size: 16px; color: var(--vert-fonce); margin-bottom: 14px; }
+.carte h3 { font-size: 15px; color: var(--vert-fonce); margin-bottom: 4px; }
+.carte p { font-size: 14px; line-height: 1.6; }
+.carte .conseil { padding: 12px 0; border-bottom: 1px solid #dfe8d9; }
+.carte .conseil:last-child { border-bottom: none; padding-bottom: 0; }
+
+/* ---------- Boutons ---------- */
+button, .btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: var(--vert-fonce);
+  color: #fff;
+  padding: 9px 16px;
+  border: none;
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: 500;
+  font-family: inherit;
+  cursor: pointer;
+}
+button:hover, .btn:hover { background: var(--vert-clair); color: #183d2b; }
+
+/* ---------- Formulaires ---------- */
+form { display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px; }
+.form-group { display: flex; flex-direction: column; gap: 6px; }
+.form-group.full { grid-column: 1 / -1; }
+
+label { font-size: 14px; font-weight: 600; color: var(--vert-fonce); }
+
+input, select, textarea {
+  padding: 10px 12px;
+  border: 1px solid var(--bord);
+  border-radius: 8px;
+  width: 100%;
+  font-size: 14px;
+  font-family: inherit;
+  background: #fff;
+}
+input:focus, select:focus, textarea:focus {
+  outline: 2px solid var(--vert-clair);
+  border-color: var(--vert-clair);
+}
+textarea { min-height: 90px; resize: vertical; }
+
+/* ---------- Tableaux ---------- */
+table { width: 100%; border-collapse: collapse; font-size: 14px; }
+th {
+  text-align: left;
+  background: var(--vert-fonce);
+  color: #fff;
+  padding: 11px 12px;
+  font-weight: 600;
+}
+td { padding: 11px 12px; border-bottom: 1px solid #e2e9df; }
+tr:hover td { background: #f3f8ef; }
+
+.tag {
+  background: var(--vert-tres-clair);
+  color: var(--vert-fonce);
+  padding: 3px 10px;
+  border-radius: 12px;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+/* ---------- Responsive ---------- */
+@media (max-width: 960px) {
+  .sidebar { width: 200px; }
+}
+
+@media (max-width: 640px) {
+  body { flex-direction: column; }
+  .sidebar { width: 100%; height: auto; position: static; }
+  form { grid-template-columns: 1fr; }
+  .form-group.full { grid-column: auto; }
+  table { display: block; overflow-x: auto; }
+}
+
+/* Le bouton garde sa taille normale dans les formulaires */
+.form-group button { align-self: flex-start; }
+
+/* Déconnexion en bas du menu */
+.sidebar .deconnexion { border-top: 1px solid rgba(255,255,255,.15); padding-top: 12px; }
+
+/* ==========================================================
+   Module Plantes malades (Hend) : statistiques, gravité,
+   filtres, badges, actions et back office
+   ========================================================== */
+.stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 18px; margin-bottom: 18px; }
+.stats .stat { display: flex; align-items: center; gap: 14px; margin: 0; padding: 16px; }
+.stat .ico { width: 40px; height: 40px; border-radius: 50%; background: var(--vert-tres-clair); color: var(--vert-fonce); display: grid; place-items: center; flex-shrink: 0; }
+.stat b { font-size: 20px; display: block; line-height: 1.2; }
+.stat span { font-size: 12px; color: var(--gris); }
+
+.grav { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; }
+.grav button { flex-direction: column; gap: 0; background: #fff; color: var(--texte); border: 1px solid var(--bord); padding: 8px; }
+.grav button b { font-size: 16px; }
+.grav button small { font-size: 11px; color: var(--gris); }
+.grav button:hover { background: var(--vert-tres-clair); color: var(--texte); }
+.grav button.on, .grav button.on:hover { background: var(--vert-fonce); color: #fff; }
+.grav button.on small { color: #fff; }
+
+.badge { border-radius: 12px; padding: 3px 10px; font-size: 12px; font-weight: 600; background: #fbeeb3; color: #7a5d00; white-space: nowrap; }
+.badge.oui { background: #f8d7d7; color: #a32a2a; }
+.badge.non, .badge.ok { background: #d8f0cf; color: #2d6a2d; }
+.badge.at { background: #ffdcc0; color: #a44a00; }
+
+button.ib { width: 30px; height: 28px; padding: 0; justify-content: center; background: #e1eedb; color: var(--vert-fonce); margin-right: 3px; }
+button.ib.del { background: #f8d7d7; color: #a32a2a; }
+button.ib:hover { background: var(--vert-clair); color: #183d2b; }
+button.btn-sec { background: #fff; color: var(--texte); border: 1px solid var(--bord); font-weight: 400; }
+button.btn-sec:hover { background: var(--vert-tres-clair); color: var(--texte); }
+
+.tw { overflow-x: auto; }
+.outils { display: flex; gap: 10px; margin-bottom: 14px; flex-wrap: wrap; }
+.outils input { flex: 1; min-width: 200px; width: auto; }
+.outils select { width: auto; }
+td select { width: auto; padding: 4px 8px; font-size: 13px; font-weight: 600; }
+
+.bar { display: flex; align-items: center; gap: 14px; margin: 9px 0; font-size: 14px; }
+.bar .n { width: 120px; }
+.bar .p { flex: 1; height: 10px; background: var(--vert-tres-clair); border-radius: 6px; overflow: hidden; }
+.bar .p i { display: block; height: 100%; background: var(--vert-fonce); }
+.note { color: var(--gris); font-size: 13px; margin-top: 12px; }
+.role { background: rgba(255,255,255,.12); border-radius: 8px; padding: 7px 12px; font-size: 12px; font-weight: 600; margin-bottom: 14px; }
+.sidebar.admin { background: #1f5a3f; }
+@media (max-width: 640px) { .grav { grid-template-columns: repeat(2, 1fr); } }
+
+/* Choix de gravité sans JavaScript (boutons radio) */
+.grav label { position: relative; font-weight: 400; color: inherit; }
+.grav input[type="radio"] { position: absolute; opacity: 0; width: 1px; height: 1px; }
+.grav label span { display: flex; flex-direction: column; align-items: center; background: #fff; border: 1px solid var(--bord); border-radius: 8px; padding: 8px; cursor: pointer; }
+.grav label span b { font-size: 16px; }
+.grav label span small { font-size: 11px; color: var(--gris); }
+.grav label span:hover { background: var(--vert-tres-clair); }
+.grav input:checked + span { background: var(--vert-fonce); color: #fff; }
+.grav input:checked + span small { color: #fff; }
+.grav input:focus-visible + span { outline: 3px solid var(--vert-clair); outline-offset: 1px; }
+
+/* Module Utilisateurs (travail de groupe) */
+.auth { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; max-width: 900px; margin: 0 auto; }
+.auth form { grid-template-columns: 1fr; }
+input[readonly] { background: var(--vert-tres-clair); color: var(--gris); }
+@media (max-width: 760px) { .auth { grid-template-columns: 1fr; } }
+
+/* Page Utilisateurs : avatars, pastilles de statut, filtres rapides, cartes */
+.avatar { display: inline-grid; place-items: center; width: 34px; height: 34px; border-radius: 50%; color: #fff; font-size: 12px; font-weight: 700; flex-shrink: 0; }
+.avatar.grand { width: 56px; height: 56px; font-size: 18px; }
+.avatar.c1 { background: #276749; } .avatar.c2 { background: #b7791f; } .avatar.c3 { background: #2b6cb0; } .avatar.c4 { background: #a63d2f; } .avatar.c5 { background: #6b46a3; }
+.nom-cell { display: flex; align-items: center; gap: 10px; }
+.nom-cell small { display: block; color: var(--gris); font-size: 12px; }
+.chips { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 14px; }
+.chip { border: 1px solid var(--bord); background: #fff; border-radius: 16px; padding: 4px 12px; font-size: 13px; color: var(--texte); }
+.chip.on { background: var(--vert-fonce); border-color: var(--vert-fonce); color: #fff; }
+.dot { display: inline-block; width: 9px; height: 9px; border-radius: 50%; margin-right: 6px; }
+.dot.ok { background: #3a9d5d; } .dot.idle { background: #b7a14a; } .dot.bad { background: #c0392b; }
+.ucards { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 18px; }
+.ucard { background: #fff; border: 1px solid #dfe8d9; border-top: 4px solid var(--vert-clair); border-radius: 12px; padding: 20px; text-align: center; }
+.ucard.admin { border-top-color: var(--vert-fonce); }
+.ucard.bloque { border-top-color: #c0392b; opacity: .85; }
+.ucard .avatar { margin-bottom: 10px; }
+.ucard h3 { font-size: 15px; color: var(--vert-fonce); }
+.ucard .mail { color: var(--gris); font-size: 13px; margin: 2px 0 10px; word-break: break-all; }
+.ucard .role-tag { display: inline-flex; align-items: center; gap: 6px; background: var(--vert-tres-clair); color: var(--vert-fonce); border-radius: 12px; padding: 3px 10px; font-size: 12px; font-weight: 600; }
+.ucard .meta { margin-top: 12px; font-size: 12px; color: var(--gris); display: flex; justify-content: center; gap: 14px; flex-wrap: wrap; }
+
+/* Profil moderne : bannière, anneau de complétion, badges, session */
+.hero { background: linear-gradient(120deg, var(--vert-fonce), #3f8a5f); color: #fff; border-radius: 14px; padding: 26px; display: flex; align-items: center; gap: 22px; flex-wrap: wrap; margin-bottom: 18px; }
+.hero .avatar { width: 84px; height: 84px; font-size: 28px; border: 4px solid rgba(255,255,255,.7); }
+.hero h1 { font-size: 22px; }
+.hero p { opacity: .9; font-size: 14px; }
+.hero .infos { flex: 1; min-width: 220px; }
+.hero .actions { display: flex; gap: 10px; flex-wrap: wrap; }
+.hero .btn.clair { background: #fff; color: var(--vert-fonce); }
+.hero .btn.contour { background: transparent; border: 1px solid rgba(255,255,255,.8); color: #fff; }
+.hero .btn:hover { background: var(--vert-clair); color: #183d2b; }
+.en-ligne { display: inline-flex; align-items: center; gap: 7px; background: rgba(255,255,255,.18); border-radius: 14px; padding: 3px 12px; font-size: 12px; font-weight: 600; margin-top: 8px; }
+.en-ligne i { width: 9px; height: 9px; border-radius: 50%; background: #7CFC9B; animation: pouls 1.8s ease-out infinite; }
+@keyframes pouls { 0% { box-shadow: 0 0 0 0 rgba(124,252,155,.7); } 100% { box-shadow: 0 0 0 9px rgba(124,252,155,0); } }
+@media (prefers-reduced-motion: reduce) { .en-ligne i { animation: none; } }
+.duo { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+.duo .carte { margin-bottom: 18px; }
+.anneau { display: flex; align-items: center; gap: 18px; }
+.anneau .cercle { width: 96px; height: 96px; border-radius: 50%; background: conic-gradient(var(--vert-fonce) 0 80%, var(--vert-tres-clair) 80% 100%); display: grid; place-items: center; flex-shrink: 0; }
+.anneau .cercle span { width: 70px; height: 70px; border-radius: 50%; background: #fff; display: grid; place-items: center; font-weight: 700; font-size: 18px; color: var(--vert-fonce); }
+.anneau ul { list-style: none; font-size: 13px; line-height: 1.9; }
+.anneau li i { width: 18px; color: var(--vert-fonce); }
+.anneau li.manque { color: var(--gris); } .anneau li.manque i { color: #c0392b; }
+.badges { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+.bdg { text-align: center; padding: 12px 6px; border-radius: 10px; background: var(--vert-tres-clair); font-size: 12px; }
+.bdg i { display: block; font-size: 24px; color: var(--vert-fonce); margin-bottom: 6px; }
+.bdg b { display: block; font-size: 13px; }
+.bdg.verrou { background: #f1f1ee; color: var(--gris); } .bdg.verrou i { color: #b5b5ae; }
+.session { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+.session p { flex: 1; min-width: 200px; color: var(--gris); }
+.btn.contour-v { background: #fff; color: var(--vert-fonce); border: 1px solid var(--vert-fonce); }
+@media (max-width: 760px) { .duo { grid-template-columns: 1fr; } }
+
+/* ==========================================================
+   Parcours plante malade : diagnostic, traitement, suivi
+   (sans JavaScript)
+   ========================================================== */
+.etapes { display: flex; gap: 8px; margin-bottom: 20px; flex-wrap: wrap; }
+.etapes span { background: #fff; border: 1px solid var(--bord); border-radius: 16px; padding: 5px 14px; font-size: 13px; color: var(--gris); }
+.etapes span.on { background: var(--vert-fonce); border-color: var(--vert-fonce); color: #fff; font-weight: 600; }
+.etapes span.fait { background: var(--vert-tres-clair); color: var(--vert-fonce); }
+
+fieldset.cases { grid-column: 1 / -1; border: 1px solid var(--bord); border-radius: 10px; padding: 12px 14px; }
+fieldset.cases legend { font-size: 14px; font-weight: 600; color: var(--vert-fonce); padding: 0 6px; }
+fieldset.cases label { display: inline-flex; align-items: center; gap: 6px; font-weight: 400; color: var(--texte); margin: 4px 16px 4px 0; }
+fieldset.cases input { width: auto; }
+
+.choix { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 18px; }
+.mal { display: block; background: #fff; border: 2px solid #dfe8d9; border-radius: 12px; overflow: hidden; color: var(--texte); transition: transform .15s, border-color .15s; }
+.mal:hover { transform: translateY(-3px); border-color: var(--vert-clair); }
+.mal .photo { height: 150px; background-size: cover; background-position: center; display: grid; place-items: center; font-size: 42px; color: rgba(255,255,255,.85); }
+.mal .txt { padding: 14px; }
+.mal h3 { font-size: 16px; color: var(--vert-fonce); margin-bottom: 6px; }
+.mal p { font-size: 13px; color: var(--gris); line-height: 1.5; }
+.mal .choisir { display: block; margin-top: 10px; font-size: 13px; font-weight: 600; color: var(--vert-fonce); }
+.photo.p1 { background-image: url(../images/mildiou.jpg), linear-gradient(135deg,#6b8f3a,#3b5d2a); }
+.photo.p2 { background-image: url(../images/oidium.jpg), linear-gradient(135deg,#b8c9b0,#7f9a86); }
+.photo.p3 { background-image: url(../images/rouille.jpg), linear-gradient(135deg,#c9803a,#8a4a1a); }
+.photo.p4 { background-image: url(../images/pucerons.jpg), linear-gradient(135deg,#7fb55a,#3f7a3a); }
+
+.trt { display: none; }
+.trt:target, .trt:has(.cible:target), .traitements:not(:has(:target)) .trt:first-child { display: block; }
+.med { display: flex; align-items: center; gap: 16px; background: var(--vert-tres-clair); border-radius: 12px; padding: 16px; margin-bottom: 16px; }
+.med .ico { width: 52px; height: 52px; border-radius: 50%; background: var(--vert-fonce); color: #fff; display: grid; place-items: center; font-size: 22px; flex-shrink: 0; }
+.med b { font-size: 18px; color: var(--vert-fonce); display: block; }
+.med span { font-size: 13px; color: var(--gris); }
+.pas { list-style: none; counter-reset: pas; }
+.pas li { counter-increment: pas; position: relative; padding: 8px 0 8px 40px; font-size: 14px; line-height: 1.6; }
+.pas li::before { content: counter(pas); position: absolute; left: 0; top: 7px; width: 26px; height: 26px; border-radius: 50%; background: var(--vert-fonce); color: #fff; display: grid; place-items: center; font-size: 13px; font-weight: 700; }
+.encadre { border-left: 4px solid var(--vert-clair); background: #f6faf2; border-radius: 8px; padding: 12px 14px; margin-top: 12px; font-size: 14px; line-height: 1.6; }
+.encadre.alerte { border-left-color: #c0392b; background: #fdf1f0; }
+.encadre b { display: block; margin-bottom: 4px; color: var(--vert-fonce); }
+.encadre.alerte b { color: #a32a2a; }
+.encadre ul { padding-left: 18px; }
+.actions-bas { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 8px; }
+
+.progres { display: flex; align-items: center; gap: 14px; font-size: 14px; margin-bottom: 6px; }
+.progres .p { flex: 1; height: 14px; background: var(--vert-tres-clair); border-radius: 8px; overflow: hidden; }
+.progres .p i { display: block; height: 100%; background: linear-gradient(90deg, var(--vert-fonce), var(--vert-clair)); }
+.jauge { height: 12px; border-radius: 8px; background: linear-gradient(90deg,#c0392b,#e6a23c,#3a9d5d); position: relative; margin: 10px 0 4px; }
+.jauge i { position: absolute; top: -4px; width: 4px; height: 20px; background: #254333; border-radius: 2px; }
+table.jours input[type="checkbox"] { width: 18px; height: 18px; accent-color: var(--vert-fonce); }
+table.jours td.fait-jour { color: var(--gris); }
+.etat { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+.etat label { position: relative; font-weight: 400; color: inherit; }
+.etat input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+.etat label span { display: flex; flex-direction: column; align-items: center; gap: 4px; background: #fff; border: 1px solid var(--bord); border-radius: 8px; padding: 10px 6px; font-size: 13px; cursor: pointer; text-align: center; }
+.etat label span i { font-size: 20px; color: var(--vert-fonce); }
+.etat label span:hover { background: var(--vert-tres-clair); }
+.etat input:checked + span { background: var(--vert-fonce); color: #fff; }
+.etat input:checked + span i { color: #fff; }
+.etat input:focus-visible + span { outline: 3px solid var(--vert-clair); outline-offset: 1px; }
+.avant-apres { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+.avant-apres .photo-suivi { height: 160px; border-radius: 10px; background: var(--vert-tres-clair); display: grid; place-items: center; text-align: center; color: var(--gris); font-size: 13px; background-size: cover; background-position: center; }
+@media (max-width: 640px) { .etat { grid-template-columns: repeat(2, 1fr); } .avant-apres { grid-template-columns: 1fr; } }
+
+/* ==========================================================
+   Look moderne : ombres douces, coins arrondis, dégradés,
+   transitions. Couche ajoutée par-dessus le style de base.
+   ========================================================== */
+:root {
+  --ombre: 0 1px 2px rgba(20,60,40,.05), 0 8px 24px rgba(20,60,40,.07);
+  --ombre-forte: 0 2px 4px rgba(20,60,40,.08), 0 14px 32px rgba(20,60,40,.14);
+  --rayon: 16px;
+}
+html { scroll-behavior: smooth; }
+body {
+  font-family: Inter, "Segoe UI Variable", "Segoe UI", system-ui, -apple-system, Roboto, Arial, sans-serif;
+  background: radial-gradient(1200px 500px at 85% -10%, #d6ecc4 0%, transparent 60%), #f1f7ec;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Menu latéral */
+.sidebar {
+  background: linear-gradient(180deg, #1f5a3f 0%, #276749 55%, #2f7a56 100%);
+  box-shadow: 4px 0 24px rgba(20,60,40,.15);
+  padding: 22px 14px;
+}
+.logo { font-size: 19px; letter-spacing: .2px; }
+.logo img { box-shadow: 0 4px 12px rgba(0,0,0,.25); }
+.sidebar a.lien { border-radius: 12px; padding: 11px 14px; transition: background .2s, transform .2s, padding-left .2s; }
+.sidebar a.lien:hover { background: rgba(255,255,255,.14); padding-left: 18px; }
+.sidebar a.lien.actif { background: linear-gradient(90deg, #a6d47f, #8BBF65); box-shadow: 0 4px 14px rgba(0,0,0,.2); }
+.sidebar a.lien i { width: 18px; text-align: center; }
+.sidebar .deconnexion { border-top-color: rgba(255,255,255,.2); }
+
+/* Contenu */
+main { padding: 34px 38px; max-width: 1280px; width: 100%; margin: 0 auto; }
+.entete h1 { font-size: 30px; font-weight: 800; letter-spacing: -.5px;
+  background: linear-gradient(90deg, #1f5a3f, #5fa043); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.entete p { font-size: 15px; }
+
+/* Cartes */
+.carte {
+  border: 1px solid rgba(207,224,199,.7);
+  border-radius: var(--rayon);
+  padding: 24px;
+  box-shadow: var(--ombre);
+  transition: box-shadow .25s, transform .25s;
+}
+.carte:hover { box-shadow: var(--ombre-forte); }
+.carte h2 { font-size: 17px; font-weight: 700; display: flex; align-items: center; gap: 8px; }
+.carte h2::before { content: ""; width: 4px; height: 18px; border-radius: 3px; background: linear-gradient(var(--vert-clair), var(--vert-fonce)); }
+.stats .stat { transition: transform .25s, box-shadow .25s; }
+.stats .stat:hover { transform: translateY(-3px); }
+.stat .ico { width: 46px; height: 46px; border-radius: 14px; background: linear-gradient(135deg, #e8f3df, #cfe7bd); font-size: 18px; }
+.stat b { font-size: 22px; font-weight: 800; }
+.stat.carte h2::before, .stat h2::before { display: none; }
+
+/* Boutons */
+button, .btn {
+  background: linear-gradient(135deg, #2f7a56, #276749);
+  border-radius: 12px; padding: 11px 20px; font-weight: 600;
+  box-shadow: 0 4px 12px rgba(39,103,73,.28);
+  transition: transform .15s, box-shadow .2s, background .2s;
+}
+button:hover, .btn:hover { background: linear-gradient(135deg, #a6d47f, #8BBF65); transform: translateY(-2px); box-shadow: 0 8px 18px rgba(39,103,73,.3); }
+button:active, .btn:active { transform: translateY(0); }
+button.btn-sec, button.ib { box-shadow: none; }
+button.ib { border-radius: 10px; width: 32px; height: 30px; }
+
+/* Formulaires */
+input, select, textarea { border-radius: 12px; padding: 12px 14px; background: #fbfdf9; transition: border-color .2s, box-shadow .2s, background .2s; }
+input:hover, select:hover, textarea:hover { border-color: #aac7a0; }
+input:focus, select:focus, textarea:focus { outline: none; border-color: var(--vert-clair); box-shadow: 0 0 0 4px rgba(139,191,101,.25); background: #fff; }
+input[type="file"] { padding: 10px; border-style: dashed; background: #f6faf2; }
+input[type="checkbox"], input[type="radio"] { accent-color: var(--vert-fonce); }
+label { font-size: 13.5px; }
+.grav label span, .etat label span { border-radius: 12px; transition: transform .15s, background .2s, box-shadow .2s; }
+.grav label span:hover, .etat label span:hover { transform: translateY(-2px); box-shadow: var(--ombre); }
+.grav input:checked + span, .etat input:checked + span { background: linear-gradient(135deg, #2f7a56, #276749); box-shadow: 0 6px 16px rgba(39,103,73,.35); }
+fieldset.cases { border-radius: 14px; background: #fbfdf9; }
+
+/* Tableaux */
+.tw { border-radius: 14px; border: 1px solid #e2ecdc; }
+table { border-collapse: separate; border-spacing: 0; }
+th { background: linear-gradient(135deg, #276749, #2f7a56); font-size: 13px; letter-spacing: .3px; text-transform: uppercase; }
+th:first-child { border-top-left-radius: 13px; } th:last-child { border-top-right-radius: 13px; }
+tbody tr:nth-child(even) td { background: #fafcf8; }
+tr:hover td { background: #eef6e8 !important; }
+td { transition: background .15s; }
+.badge { padding: 4px 12px; font-size: 12px; }
+
+/* Cartes maladies et autres blocs */
+.mal { border-radius: 18px; border: 1px solid #e2ecdc; box-shadow: var(--ombre); }
+.mal:hover { transform: translateY(-6px); box-shadow: var(--ombre-forte); border-color: var(--vert-clair); }
+.mal .photo { height: 170px; transition: transform .4s; }
+.mal { overflow: hidden; } .mal:hover .photo { transform: scale(1.05); }
+.mal .txt { background: #fff; position: relative; }
+.med { border-radius: 16px; background: linear-gradient(135deg, #e8f3df, #d6ecc4); }
+.encadre { border-radius: 12px; }
+.etapes span { padding: 7px 16px; box-shadow: var(--ombre); border: none; }
+.etapes span.on { background: linear-gradient(135deg, #2f7a56, #276749); }
+.progres .p, .bar .p { height: 12px; }
+.hero { border-radius: 20px; background: linear-gradient(120deg, #1f5a3f, #3f8a5f 60%, #6fae4f); box-shadow: var(--ombre-forte); }
+.ucard, .bdg { border-radius: 16px; box-shadow: var(--ombre); transition: transform .2s; }
+.ucard:hover, .bdg:hover { transform: translateY(-4px); }
+
+/* Pied de page */
+footer { background: linear-gradient(135deg, #1f5a3f, #276749); font-size: 13px; letter-spacing: .3px; }
+
+/* Apparition douce des pages */
+@keyframes entree { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
+main > * { animation: entree .5s ease both; }
+main > *:nth-child(2) { animation-delay: .06s; } main > *:nth-child(3) { animation-delay: .12s; } main > *:nth-child(4) { animation-delay: .18s; }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
+
+@media (max-width: 640px) { main { padding: 20px 16px; } .entete h1 { font-size: 24px; } .sidebar nav { display: flex; flex-wrap: wrap; gap: 4px; } }
+
+/* ==========================================================
+   Style inspiré des maquettes : barre du haut, tableau de bord,
+   diagnostic par catégorie et page d'accueil
+   ========================================================== */
+.topbar { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 14px 38px; background: rgba(255,255,255,.85); backdrop-filter: blur(8px); border-bottom: 1px solid #e2ecdc; position: sticky; top: 0; z-index: 5; }
+.recherche { display: flex; align-items: center; gap: 10px; background: #f3f8ef; border: 1px solid #e2ecdc; border-radius: 14px; padding: 0 14px; width: min(420px, 100%); }
+.recherche i { color: var(--gris); }
+.recherche input { border: none; background: transparent; box-shadow: none !important; padding: 11px 0; }
+.recherche input:focus { box-shadow: none; background: transparent; }
+.topbar-droite { display: flex; align-items: center; gap: 12px; }
+.ico-btn { position: relative; width: 40px; height: 40px; border-radius: 12px; display: grid; place-items: center; background: #f3f8ef; color: var(--vert-fonce); }
+.ico-btn:hover { background: var(--vert-tres-clair); }
+.ico-btn b { position: absolute; top: -4px; right: -4px; background: #c0392b; color: #fff; font-size: 10px; border-radius: 10px; padding: 1px 5px; }
+.profil-mini { display: flex; align-items: center; gap: 10px; font-size: 14px; font-weight: 600; }
+@media (max-width: 640px) { .topbar { padding: 12px 16px; } .profil-mini span:last-child { display: none; } }
+
+/* Diagnostic par catégorie */
+.cat { display: none; }
+.cat:target, .cats:not(:has(:target)) .cat:first-child { display: block; }
+.chips-cat { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 18px; }
+.chip-cat { display: inline-flex; align-items: center; gap: 8px; padding: 9px 18px; border-radius: 22px; background: #f3f8ef; border: 1px solid #dfe8d9; font-size: 14px; font-weight: 600; color: var(--vert-fonce); transition: all .2s; }
+.chip-cat:hover { background: var(--vert-tres-clair); }
+.chip-cat.on { background: linear-gradient(135deg, #2f7a56, #276749); color: #fff; border-color: transparent; box-shadow: 0 6px 16px rgba(39,103,73,.3); }
+.mal img { width: 100%; height: 170px; object-fit: cover; display: block; transition: transform .4s; }
+.mal:hover img { transform: scale(1.05); }
+.med img { width: 64px; height: 64px; border-radius: 14px; object-fit: cover; flex-shrink: 0; }
+.med .ico { display: none; }
+
+/* Tableau de bord */
+.kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 16px; margin-bottom: 18px; }
+.kpi { display: flex; gap: 14px; align-items: center; margin: 0 !important; padding: 18px !important; }
+.kpi .ico { width: 48px; height: 48px; border-radius: 14px; background: linear-gradient(135deg,#e8f3df,#cfe7bd); color: var(--vert-fonce); display: grid; place-items: center; font-size: 19px; flex-shrink: 0; }
+.kpi .ico.rouge { background: #f8d7d7; color: #a32a2a; }
+.kpi span { font-size: 13px; color: var(--gris); display: block; }
+.kpi b { font-size: 26px; font-weight: 800; display: block; line-height: 1.2; }
+.kpi small.ok { color: #2d8a4a; font-weight: 600; } .kpi small.bad { color: #c0392b; font-weight: 600; }
+.grille3 { display: grid; grid-template-columns: 1.3fr 1.1fr 1fr; gap: 18px; }
+.grille2 { display: grid; grid-template-columns: 1.6fr 1fr; gap: 18px; }
+.grille4 { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 18px; }
+@media (max-width: 1000px) { .grille3, .grille2 { grid-template-columns: 1fr; } }
+.ligne { width: 100%; height: auto; }
+.donut-box { display: flex; align-items: center; gap: 18px; flex-wrap: wrap; }
+.donut { width: 150px; height: 150px; border-radius: 50%; flex-shrink: 0; display: grid; place-items: center;
+  background: conic-gradient(#276749 0 28%, #5fa043 28% 50%, #8BBF65 50% 68%, #b9d89a 68% 82%, #c0733a 82% 92%, #d9d9d4 92% 100%); }
+.donut span { width: 96px; height: 96px; border-radius: 50%; background: #fff; display: grid; place-items: center; text-align: center; font-size: 12px; color: var(--gris); align-content: center; }
+.donut span b { font-size: 20px; color: var(--texte); display: block; }
+.legende { list-style: none; font-size: 13px; flex: 1; min-width: 120px; }
+.legende li { display: flex; align-items: center; gap: 8px; margin: 5px 0; }
+.legende li b { margin-left: auto; }
+.legende i { width: 10px; height: 10px; border-radius: 3px; }
+.barres { display: flex; align-items: flex-end; justify-content: space-around; height: 170px; gap: 8px; padding-top: 10px; border-bottom: 1px solid #e2ecdc; }
+.barres > div { flex: 1; height: 100%; display: flex; align-items: flex-end; justify-content: center; gap: 4px; position: relative; }
+.barres span { width: 18px; background: linear-gradient(#2f7a56,#276749); border-radius: 6px 6px 0 0; }
+.barres span.b2 { background: linear-gradient(#d88a50,#c0733a); }
+.barres small { position: absolute; bottom: -22px; font-size: 11px; color: var(--gris); }
+.barres + .note { margin-top: 30px; }
+.pt { display: inline-block; width: 10px; height: 10px; border-radius: 3px; vertical-align: middle; }
+img.mini { width: 44px; height: 44px; border-radius: 10px; object-fit: cover; display: block; }
+.activites { list-style: none; }
+.activites li { display: flex; align-items: center; gap: 12px; padding: 11px 0; border-bottom: 1px solid #edf3e8; font-size: 13.5px; }
+.activites li:last-child { border: none; }
+.activites li > i { width: 34px; height: 34px; border-radius: 50%; background: var(--vert-tres-clair); color: var(--vert-fonce); display: grid; place-items: center; flex-shrink: 0; }
+.activites div { flex: 1; } .activites b { display: block; } .activites small, .activites time { color: var(--gris); font-size: 12px; }
+.alerte-l { display: flex; gap: 12px; align-items: center; padding: 10px 0; border-bottom: 1px solid #edf3e8; font-size: 13.5px; }
+.alerte-l i { color: #c0733a; font-size: 20px; } .alerte-l b { display: block; } .alerte-l small { color: var(--gris); }
+.meteo { display: flex; align-items: center; gap: 16px; } .meteo i { font-size: 44px; color: #e6a23c; }
+.meteo b { font-size: 28px; display: block; } .meteo span { color: var(--gris); font-size: 13px; }
+.rapides { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.rapides a { display: flex; flex-direction: column; align-items: center; text-align: center; gap: 6px; padding: 12px 8px; border: 1px solid #e2ecdc; border-radius: 12px; font-size: 12.5px; font-weight: 600; transition: all .2s; }
+.rapides a i { color: var(--vert-fonce); font-size: 18px; }
+.rapides a:hover { background: var(--vert-tres-clair); transform: translateY(-2px); }
+
+/* Page d'accueil */
+body.landing { display: block; background: #fff; }
+.nav-haut { display: flex; align-items: center; justify-content: space-between; gap: 20px; padding: 14px 6vw; background: rgba(255,255,255,.92); backdrop-filter: blur(10px); position: sticky; top: 0; z-index: 10; border-bottom: 1px solid #e2ecdc; flex-wrap: wrap; }
+.nav-haut .logo { color: var(--vert-fonce); padding: 0; } .nav-haut .logo img { box-shadow: none; padding: 0; }
+.nav-haut nav { display: flex; gap: 6px; flex-wrap: wrap; }
+.nav-haut nav a { padding: 8px 14px; border-radius: 10px; font-size: 14px; font-weight: 600; color: var(--texte); }
+.nav-haut nav a:hover, .nav-haut nav a.actif { color: var(--vert-fonce); background: var(--vert-tres-clair); }
+.nav-actions { display: flex; gap: 10px; }
+.btn-contour { display: inline-flex; align-items: center; gap: 8px; padding: 10px 18px; border-radius: 12px; border: 1.5px solid var(--vert-fonce); color: var(--vert-fonce); font-size: 14px; font-weight: 600; transition: all .2s; }
+.btn-contour:hover { background: var(--vert-tres-clair); }
+.gros { padding: 14px 24px !important; font-size: 15px !important; }
+.hero-l { display: grid; grid-template-columns: 1.1fr 1fr; gap: 40px; align-items: center; padding: 70px 6vw; background: radial-gradient(800px 400px at 80% 0%, #cfe7bd, transparent 60%), linear-gradient(180deg, #eef6e8, #fff); }
+.pastille { display: inline-flex; gap: 8px; align-items: center; background: #fff; border: 1px solid #cfe0c7; color: var(--vert-fonce); border-radius: 20px; padding: 6px 14px; font-size: 13px; font-weight: 700; }
+.hero-texte h1 { font-size: clamp(34px, 5vw, 56px); line-height: 1.1; font-weight: 800; letter-spacing: -1.5px; margin: 16px 0; color: #17402c; }
+.hero-texte h1 em { font-style: normal; color: #5fa043; }
+.hero-texte > p { font-size: 17px; line-height: 1.7; color: var(--gris); max-width: 560px; }
+.hero-btns { display: flex; gap: 12px; flex-wrap: wrap; margin: 26px 0; }
+.hero-points { list-style: none; display: flex; gap: 20px; flex-wrap: wrap; font-size: 14px; font-weight: 600; }
+.hero-points i { color: #3a9d5d; margin-right: 6px; }
+.hero-visuel { position: relative; padding: 20px 0 30px; }
+.mini-dash { padding: 22px; box-shadow: var(--ombre-forte); }
+.mini-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; }
+.mini-kpis { display: grid; grid-template-columns: repeat(3,1fr); gap: 10px; margin-bottom: 10px; }
+.mini-kpis div { background: #f3f8ef; border-radius: 12px; padding: 10px; } .mini-kpis small { color: var(--gris); font-size: 12px; display: block; } .mini-kpis b { font-size: 22px; }
+.flottant { position: absolute; display: flex; align-items: center; gap: 10px; background: #fff; border-radius: 14px; padding: 10px 14px; box-shadow: var(--ombre-forte); font-size: 13px; animation: flotte 4s ease-in-out infinite; }
+.flottant small { display: block; color: var(--gris); } .flottant img { width: 44px; height: 44px; border-radius: 10px; object-fit: cover; }
+.flottant i { width: 40px; height: 40px; border-radius: 50%; background: #d8f0cf; color: #2d6a2d; display: grid; place-items: center; }
+.f1 { left: -20px; bottom: 0; } .f2 { right: -10px; top: 0; animation-delay: 1.5s; }
+@keyframes flotte { 50% { transform: translateY(-10px); } }
+.bande { padding: 70px 6vw; text-align: center; }
+.sur-titre { color: #5fa043; font-weight: 800; font-size: 12px; letter-spacing: 2px; margin-bottom: 8px; }
+.bande h2, .apropos h2 { font-size: clamp(24px, 3vw, 34px); font-weight: 800; color: #17402c; letter-spacing: -.5px; margin-bottom: 30px; }
+.grille-serv { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 18px; }
+.serv { background: #fff; border: 1px solid #e2ecdc; border-radius: 18px; padding: 24px 18px; box-shadow: var(--ombre); transition: all .25s; text-align: center; }
+.serv:hover { transform: translateY(-6px); box-shadow: var(--ombre-forte); border-color: var(--vert-clair); }
+.serv .ico { width: 56px; height: 56px; margin: 0 auto 14px; border-radius: 16px; background: linear-gradient(135deg,#e8f3df,#cfe7bd); color: var(--vert-fonce); display: grid; place-items: center; font-size: 22px; }
+.serv h3 { font-size: 16px; color: #17402c; margin-bottom: 8px; } .serv p { font-size: 13.5px; color: var(--gris); line-height: 1.6; } .serv span { display: block; margin-top: 12px; font-size: 13px; font-weight: 700; color: var(--vert-fonce); }
+.chiffres { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; margin: 0 6vw; padding: 26px; background: linear-gradient(135deg, #1f5a3f, #3f8a5f); color: #fff; border-radius: 22px; text-align: center; box-shadow: var(--ombre-forte); }
+.chiffres i { font-size: 22px; opacity: .8; display: block; margin-bottom: 6px; } .chiffres b { font-size: 28px; font-weight: 800; display: block; } .chiffres span { font-size: 13px; opacity: .85; }
+.grille-mal { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 16px; }
+.mal-l { position: relative; border-radius: 18px; overflow: hidden; aspect-ratio: 1; box-shadow: var(--ombre); }
+.mal-l img { width: 100%; height: 100%; object-fit: cover; transition: transform .4s; display: block; }
+.mal-l:hover img { transform: scale(1.1); }
+.mal-l span { position: absolute; inset: auto 0 0 0; padding: 22px 10px 10px; color: #fff; font-weight: 700; background: linear-gradient(transparent, rgba(0,0,0,.65)); }
+.apropos { display: grid; grid-template-columns: 1fr 1.1fr; gap: 50px; align-items: center; padding: 40px 6vw 70px; background: #f1f7ec; margin-top: 30px; }
+.apropos > div:last-child { padding-top: 30px; } .apropos h2 { margin-bottom: 14px; } .apropos p { color: var(--gris); line-height: 1.7; margin-bottom: 14px; }
+.ap-visu { aspect-ratio: 4/3; border-radius: 24px; background: linear-gradient(135deg, #8BBF65, #276749); display: grid; place-items: center; font-size: 96px; color: rgba(255,255,255,.9); box-shadow: var(--ombre-forte); margin-top: 30px; }
+.coches { list-style: none; margin: 14px 0 22px; } .coches li { margin: 9px 0; font-weight: 600; font-size: 14.5px; } .coches i { color: #3a9d5d; margin-right: 8px; }
+.grille-avis { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 18px; text-align: left; }
+.avis .avatar { margin-bottom: 12px; } .avis p { font-style: italic; color: var(--gris); margin-bottom: 12px; } .avis small { display: block; color: var(--gris); }
+.pied { display: grid; grid-template-columns: 1.4fr 1fr 1fr 1.2fr; gap: 30px; padding: 50px 6vw 20px; background: linear-gradient(135deg, #17402c, #1f5a3f); color: #e3f1e8; font-size: 14px; }
+.pied .logo { color: #fff; padding: 0 0 10px; } .pied h4 { color: #fff; margin-bottom: 12px; } .pied a:not(.logo) { display: block; margin: 7px 0; opacity: .85; } .pied a:not(.logo):hover { opacity: 1; }
+.pied .copy { grid-column: 1 / -1; text-align: center; border-top: 1px solid rgba(255,255,255,.15); padding-top: 18px; font-size: 13px; opacity: .8; }
+@media (max-width: 900px) { .hero-l, .apropos { grid-template-columns: 1fr; } .pied { grid-template-columns: 1fr 1fr; } .f1 { left: 0; } .f2 { right: 0; } }
+.grille-serv { grid-template-columns: repeat(3, 1fr); }
+@media (max-width: 900px) { .grille-serv { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 560px) { .grille-serv { grid-template-columns: 1fr; } }
+.kpis { grid-template-columns: repeat(5, 1fr); }
+@media (max-width: 1250px) { .kpis { grid-template-columns: repeat(3, 1fr); } }
+@media (max-width: 700px) { .kpis { grid-template-columns: repeat(2, 1fr); } }
+.kpi { padding: 14px !important; gap: 10px; } .kpi b { font-size: 22px; }
+.barres small { font-size: 10px; }
+
+/* Choix de la plante (boutons) */
+.plantes-choix { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; }
+.plante-btn { flex-direction: column; gap: 6px; background: #fff; color: var(--texte); border: 2px solid #dfe8d9; box-shadow: var(--ombre); padding: 16px 10px; font-size: 14px; }
+.plante-btn span { font-size: 34px; line-height: 1; }
+.plante-btn:hover { background: var(--vert-tres-clair); border-color: var(--vert-clair); color: var(--texte); }
+.mal .txt .badge { display: inline-block; margin-bottom: 6px; background: var(--vert-tres-clair); color: var(--vert-fonce); }
+
+/* Choix de la plante par cartes (sans JavaScript) */
+.plantes-choix { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 12px; }
+.p-card { position: relative; font-weight: 400; color: inherit; }
+.p-card input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+.p-card span { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; height: 100%; min-height: 96px; text-align: center; background: #fff; border: 2px solid #dfe8d9; border-radius: 14px; padding: 12px 8px; font-size: 13.5px; font-weight: 600; cursor: pointer; box-shadow: var(--ombre); transition: all .15s; }
+.p-card span em { font-style: normal; font-size: 32px; line-height: 1; }
+.p-card span:hover { background: var(--vert-tres-clair); transform: translateY(-2px); }
+.p-card input:checked + span { background: linear-gradient(135deg, #2f7a56, #276749); color: #fff; border-color: transparent; box-shadow: 0 6px 16px rgba(39,103,73,.35); }
+.p-card input:focus-visible + span { outline: 3px solid var(--vert-clair); outline-offset: 2px; }
+.autre-champ { display: none !important; }
+form:has(#p-autre:checked) .autre-champ { display: flex !important; }
+.go { display: none; }
+form:has(input[name="plante"]:checked) .go-defaut { display: none; }
+form:has(#p-olivier:checked) .go-olivier { display: inline-flex; }
+form:has(#p-tomate:checked) .go-tomate { display: inline-flex; }
+form:has(#p-pomme-de-terre:checked) .go-pomme-de-terre { display: inline-flex; }
+form:has(#p-fraisier:checked) .go-fraisier { display: inline-flex; }
+form:has(#p-concombre:checked) .go-concombre { display: inline-flex; }
+form:has(#p-vigne:checked) .go-vigne { display: inline-flex; }
+form:has(#p-pommier:checked) .go-pommier { display: inline-flex; }
+form:has(#p-ble:checked) .go-ble { display: inline-flex; }
+form:has(#p-agrumes:checked) .go-agrumes { display: inline-flex; }
+form:has(#p-palmier:checked) .go-palmier { display: inline-flex; }
+form:has(#p-pecher:checked) .go-pecher { display: inline-flex; }
+form:has(#p-poivron:checked) .go-poivron { display: inline-flex; }
+form:has(#p-aubergine:checked) .go-aubergine { display: inline-flex; }
+form:has(#p-melon:checked) .go-melon { display: inline-flex; }
+form:has(#p-amandier:checked) .go-amandier { display: inline-flex; }
+form:has(#p-figuier:checked) .go-figuier { display: inline-flex; }
+form:has(#p-autre:checked) .go-autre { display: inline-flex; }
+
+/* ==========================================================
+   Page de connexion
+   ========================================================== */
+body.login-page { display: grid; grid-template-columns: 1.05fr 1fr; background: #fff; min-height: 100vh; }
+.login-visuel { position: relative; overflow: hidden; color: #fff; padding: 36px 5vw; display: flex; flex-direction: column; justify-content: space-between;
+  background: radial-gradient(500px 300px at 90% 10%, rgba(166,212,127,.45), transparent 70%), radial-gradient(500px 400px at 0% 100%, rgba(95,160,67,.5), transparent 70%), linear-gradient(160deg, #17402c, #276749 60%, #3f8a5f); }
+.login-visuel::before, .login-visuel::after { content: ""; position: absolute; border-radius: 50%; border: 1px solid rgba(255,255,255,.12); }
+.login-visuel::before { width: 420px; height: 420px; right: -140px; bottom: 80px; }
+.login-visuel::after { width: 260px; height: 260px; right: -60px; bottom: 160px; }
+.login-visuel .logo { color: #fff; padding: 0; position: relative; z-index: 1; }
+.login-texte { position: relative; z-index: 1; max-width: 520px; }
+.login-texte h1 { font-size: clamp(30px, 3.6vw, 46px); line-height: 1.15; font-weight: 800; letter-spacing: -1px; margin-bottom: 16px; }
+.login-texte h1 em { font-style: normal; color: #b9e394; }
+.login-texte p { font-size: 16px; line-height: 1.7; opacity: .9; margin-bottom: 22px; }
+.login-texte ul { list-style: none; display: grid; gap: 12px; }
+.login-texte li { display: flex; align-items: center; gap: 12px; font-weight: 600; }
+.login-texte li i { width: 38px; height: 38px; border-radius: 12px; background: rgba(255,255,255,.16); display: grid; place-items: center; }
+.login-flottants { position: absolute; right: 5vw; top: 30%; z-index: 1; }
+.login-flottants .flottant { color: var(--texte); }
+.login-flottants .f1 { position: absolute; right: 0; top: 0; left: auto; bottom: auto; width: max-content; }
+.login-flottants .f2 { position: absolute; right: 40px; top: 90px; width: max-content; }
+.login-copy { position: relative; z-index: 1; font-size: 13px; opacity: .75; }
+
+.login-zone { display: grid; place-items: center; padding: 36px 5vw; background: radial-gradient(600px 300px at 100% 0%, #e3f1d6, transparent 70%), #fff; }
+.auth-box { width: 100%; max-width: 440px; }
+.retour { display: inline-flex; align-items: center; gap: 8px; font-size: 14px; color: var(--gris); margin-bottom: 22px; }
+.retour:hover { color: var(--vert-fonce); }
+.tabs-login { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; background: #eef5e8; border-radius: 14px; padding: 5px; margin-bottom: 28px; }
+.tabs-login a { text-align: center; padding: 11px; border-radius: 10px; font-weight: 700; font-size: 14px; color: var(--gris); transition: all .2s; }
+.tabs-login a:hover { color: var(--vert-fonce); }
+.auth-box:not(:has(#inscription:target)) .tab-c, .auth-box:has(#inscription:target) .tab-i { background: #fff; color: var(--vert-fonce); box-shadow: var(--ombre); }
+#inscription { display: none; }
+#inscription:target { display: block; }
+.auth-box:has(#inscription:target) #connexion { display: none; }
+.auth-box h2 { font-size: 26px; font-weight: 800; color: #17402c; letter-spacing: -.5px; }
+.auth-box h2::before { display: none; }
+.auth-box .sous { color: var(--gris); font-size: 14.5px; margin: 6px 0 24px; line-height: 1.6; }
+.auth-box form { display: grid; grid-template-columns: 1fr; gap: 16px; }
+.champ { position: relative; }
+.champ > i { position: absolute; left: 16px; top: 50%; transform: translateY(-50%); color: #7d9a86; pointer-events: none; transition: color .2s; }
+.champ input { padding: 14px 14px 14px 44px; border-radius: 14px; }
+.champ:focus-within > i { color: var(--vert-fonce); }
+.ligne-options { flex-direction: row !important; justify-content: space-between; align-items: center; font-size: 13.5px; }
+.ligne-options a { color: var(--vert-fonce); font-weight: 600; }
+.coche { display: flex; align-items: center; gap: 8px; font-weight: 500; font-size: 13.5px; color: var(--texte); }
+.coche input { width: 17px; height: 17px; padding: 0; accent-color: var(--vert-fonce); }
+.btn-login { width: 100%; justify-content: center; padding: 14px 20px; font-size: 15px; border-radius: 14px; }
+.auth-box .form-group button { align-self: stretch; }
+.auth-box .bas { text-align: center; margin-top: 22px; font-size: 14px; color: var(--gris); }
+.auth-box .bas a { color: var(--vert-fonce); }
+@media (max-width: 860px) {
+  body.login-page { grid-template-columns: 1fr; }
+  .login-visuel { padding: 24px 6vw 30px; gap: 20px; }
+  .login-texte ul, .login-flottants, .login-copy { display: none; }
+  .login-texte h1 { font-size: 28px; }
+}
+.login-flottants { top: auto; bottom: 90px; right: 4vw; width: 200px; height: 130px; }
+.login-flottants .f1 { top: 0; right: 0; } .login-flottants .f2 { top: 66px; right: 60px; }
+
+/* Plante choisie : transmise par l'adresse (#plante-maladie), affichée sans JavaScript */
+.cible { display: block; height: 0; overflow: hidden; }
+.lot { display: none; }
+.trt:has(.cible:target) .lot-defaut { display: none; }
+.var { display: none !important; }
+.stat .ico.emoji { font-size: 26px; line-height: 1; }
+a.ib { display: inline-grid; place-items: center; width: 32px; height: 30px; border-radius: 10px; background: #e1eedb; color: var(--vert-fonce); margin-right: 3px; }
+a.ib:hover { background: var(--vert-clair); color: #183d2b; }
+.trt:has(#olivier-verticiliose:target) .lot-olivier-verticiliose { display: flex; }
+main:has(#olivier-verticiliose:target) .var-olivier-verticiliose { display: flex !important; }
+.trt:has(#olivier-anthracnose:target) .lot-olivier-anthracnose { display: flex; }
+main:has(#olivier-anthracnose:target) .var-olivier-anthracnose { display: flex !important; }
+.trt:has(#olivier-acariens:target) .lot-olivier-acariens { display: flex; }
+main:has(#olivier-acariens:target) .var-olivier-acariens { display: flex !important; }
+.trt:has(#olivier-aleurodes:target) .lot-olivier-aleurodes { display: flex; }
+main:has(#olivier-aleurodes:target) .var-olivier-aleurodes { display: flex !important; }
+.trt:has(#tomate-mildiou:target) .lot-tomate-mildiou { display: flex; }
+main:has(#tomate-mildiou:target) .var-tomate-mildiou { display: flex !important; }
+.trt:has(#tomate-alternariose:target) .lot-tomate-alternariose { display: flex; }
+main:has(#tomate-alternariose:target) .var-tomate-alternariose { display: flex !important; }
+.trt:has(#tomate-tache-bacterienne:target) .lot-tomate-tache-bacterienne { display: flex; }
+main:has(#tomate-tache-bacterienne:target) .var-tomate-tache-bacterienne { display: flex !important; }
+.trt:has(#tomate-bronzee-tomate:target) .lot-tomate-bronzee-tomate { display: flex; }
+main:has(#tomate-bronzee-tomate:target) .var-tomate-bronzee-tomate { display: flex !important; }
+.trt:has(#pomme-de-terre-mildiou:target) .lot-pomme-de-terre-mildiou { display: flex; }
+main:has(#pomme-de-terre-mildiou:target) .var-pomme-de-terre-mildiou { display: flex !important; }
+.trt:has(#pomme-de-terre-alternariose:target) .lot-pomme-de-terre-alternariose { display: flex; }
+main:has(#pomme-de-terre-alternariose:target) .var-pomme-de-terre-alternariose { display: flex !important; }
+.trt:has(#pomme-de-terre-pourriture-molle:target) .lot-pomme-de-terre-pourriture-molle { display: flex; }
+main:has(#pomme-de-terre-pourriture-molle:target) .var-pomme-de-terre-pourriture-molle { display: flex !important; }
+.trt:has(#pomme-de-terre-rhizoctoniose:target) .lot-pomme-de-terre-rhizoctoniose { display: flex; }
+main:has(#pomme-de-terre-rhizoctoniose:target) .var-pomme-de-terre-rhizoctoniose { display: flex !important; }
+.trt:has(#fraisier-pourriture-grise:target) .lot-fraisier-pourriture-grise { display: flex; }
+main:has(#fraisier-pourriture-grise:target) .var-fraisier-pourriture-grise { display: flex !important; }
+.trt:has(#fraisier-oidium:target) .lot-fraisier-oidium { display: flex; }
+main:has(#fraisier-oidium:target) .var-fraisier-oidium { display: flex !important; }
+.trt:has(#fraisier-acariens:target) .lot-fraisier-acariens { display: flex; }
+main:has(#fraisier-acariens:target) .var-fraisier-acariens { display: flex !important; }
+.trt:has(#fraisier-verticiliose:target) .lot-fraisier-verticiliose { display: flex; }
+main:has(#fraisier-verticiliose:target) .var-fraisier-verticiliose { display: flex !important; }
+.trt:has(#concombre-mosaique-concombre:target) .lot-concombre-mosaique-concombre { display: flex; }
+main:has(#concombre-mosaique-concombre:target) .var-concombre-mosaique-concombre { display: flex !important; }
+.trt:has(#concombre-oidium:target) .lot-concombre-oidium { display: flex; }
+main:has(#concombre-oidium:target) .var-concombre-oidium { display: flex !important; }
+.trt:has(#concombre-aleurodes:target) .lot-concombre-aleurodes { display: flex; }
+main:has(#concombre-aleurodes:target) .var-concombre-aleurodes { display: flex !important; }
+.trt:has(#concombre-pucerons:target) .lot-concombre-pucerons { display: flex; }
+main:has(#concombre-pucerons:target) .var-concombre-pucerons { display: flex !important; }
+.trt:has(#vigne-mildiou:target) .lot-vigne-mildiou { display: flex; }
+main:has(#vigne-mildiou:target) .var-vigne-mildiou { display: flex !important; }
+.trt:has(#vigne-oidium:target) .lot-vigne-oidium { display: flex; }
+main:has(#vigne-oidium:target) .var-vigne-oidium { display: flex !important; }
+.trt:has(#vigne-pourriture-grise:target) .lot-vigne-pourriture-grise { display: flex; }
+main:has(#vigne-pourriture-grise:target) .var-vigne-pourriture-grise { display: flex !important; }
+.trt:has(#vigne-acariens:target) .lot-vigne-acariens { display: flex; }
+main:has(#vigne-acariens:target) .var-vigne-acariens { display: flex !important; }
+.trt:has(#pommier-feu-bacterien:target) .lot-pommier-feu-bacterien { display: flex; }
+main:has(#pommier-feu-bacterien:target) .var-pommier-feu-bacterien { display: flex !important; }
+.trt:has(#pommier-galle-collet:target) .lot-pommier-galle-collet { display: flex; }
+main:has(#pommier-galle-collet:target) .var-pommier-galle-collet { display: flex !important; }
+.trt:has(#pommier-pucerons:target) .lot-pommier-pucerons { display: flex; }
+main:has(#pommier-pucerons:target) .var-pommier-pucerons { display: flex !important; }
+.trt:has(#pommier-oidium:target) .lot-pommier-oidium { display: flex; }
+main:has(#pommier-oidium:target) .var-pommier-oidium { display: flex !important; }
+.trt:has(#ble-rouille:target) .lot-ble-rouille { display: flex; }
+main:has(#ble-rouille:target) .var-ble-rouille { display: flex !important; }
+.trt:has(#ble-septoriose:target) .lot-ble-septoriose { display: flex; }
+main:has(#ble-septoriose:target) .var-ble-septoriose { display: flex !important; }
+.trt:has(#ble-fusariose:target) .lot-ble-fusariose { display: flex; }
+main:has(#ble-fusariose:target) .var-ble-fusariose { display: flex !important; }
+.trt:has(#ble-pucerons:target) .lot-ble-pucerons { display: flex; }
+main:has(#ble-pucerons:target) .var-ble-pucerons { display: flex !important; }
+.trt:has(#agrumes-aleurodes:target) .lot-agrumes-aleurodes { display: flex; }
+main:has(#agrumes-aleurodes:target) .var-agrumes-aleurodes { display: flex !important; }
+.trt:has(#agrumes-pucerons:target) .lot-agrumes-pucerons { display: flex; }
+main:has(#agrumes-pucerons:target) .var-agrumes-pucerons { display: flex !important; }
+.trt:has(#agrumes-acariens:target) .lot-agrumes-acariens { display: flex; }
+main:has(#agrumes-acariens:target) .var-agrumes-acariens { display: flex !important; }
+.trt:has(#agrumes-anthracnose:target) .lot-agrumes-anthracnose { display: flex; }
+main:has(#agrumes-anthracnose:target) .var-agrumes-anthracnose { display: flex !important; }
+.trt:has(#palmier-fusariose:target) .lot-palmier-fusariose { display: flex; }
+main:has(#palmier-fusariose:target) .var-palmier-fusariose { display: flex !important; }
+.trt:has(#palmier-acariens:target) .lot-palmier-acariens { display: flex; }
+main:has(#palmier-acariens:target) .var-palmier-acariens { display: flex !important; }
+.trt:has(#palmier-anthracnose:target) .lot-palmier-anthracnose { display: flex; }
+main:has(#palmier-anthracnose:target) .var-palmier-anthracnose { display: flex !important; }
+.trt:has(#pecher-oidium:target) .lot-pecher-oidium { display: flex; }
+main:has(#pecher-oidium:target) .var-pecher-oidium { display: flex !important; }
+.trt:has(#pecher-pucerons:target) .lot-pecher-pucerons { display: flex; }
+main:has(#pecher-pucerons:target) .var-pecher-pucerons { display: flex !important; }
+.trt:has(#pecher-galle-collet:target) .lot-pecher-galle-collet { display: flex; }
+main:has(#pecher-galle-collet:target) .var-pecher-galle-collet { display: flex !important; }
+.trt:has(#pecher-pourriture-grise:target) .lot-pecher-pourriture-grise { display: flex; }
+main:has(#pecher-pourriture-grise:target) .var-pecher-pourriture-grise { display: flex !important; }
+.trt:has(#poivron-tache-bacterienne:target) .lot-poivron-tache-bacterienne { display: flex; }
+main:has(#poivron-tache-bacterienne:target) .var-poivron-tache-bacterienne { display: flex !important; }
+.trt:has(#poivron-pucerons:target) .lot-poivron-pucerons { display: flex; }
+main:has(#poivron-pucerons:target) .var-poivron-pucerons { display: flex !important; }
+.trt:has(#poivron-aleurodes:target) .lot-poivron-aleurodes { display: flex; }
+main:has(#poivron-aleurodes:target) .var-poivron-aleurodes { display: flex !important; }
+.trt:has(#poivron-acariens:target) .lot-poivron-acariens { display: flex; }
+main:has(#poivron-acariens:target) .var-poivron-acariens { display: flex !important; }
+.trt:has(#aubergine-verticiliose:target) .lot-aubergine-verticiliose { display: flex; }
+main:has(#aubergine-verticiliose:target) .var-aubergine-verticiliose { display: flex !important; }
+.trt:has(#aubergine-aleurodes:target) .lot-aubergine-aleurodes { display: flex; }
+main:has(#aubergine-aleurodes:target) .var-aubergine-aleurodes { display: flex !important; }
+.trt:has(#aubergine-acariens:target) .lot-aubergine-acariens { display: flex; }
+main:has(#aubergine-acariens:target) .var-aubergine-acariens { display: flex !important; }
+.trt:has(#aubergine-oidium:target) .lot-aubergine-oidium { display: flex; }
+main:has(#aubergine-oidium:target) .var-aubergine-oidium { display: flex !important; }
+.trt:has(#melon-oidium:target) .lot-melon-oidium { display: flex; }
+main:has(#melon-oidium:target) .var-melon-oidium { display: flex !important; }
+.trt:has(#melon-mosaique-concombre:target) .lot-melon-mosaique-concombre { display: flex; }
+main:has(#melon-mosaique-concombre:target) .var-melon-mosaique-concombre { display: flex !important; }
+.trt:has(#melon-fusariose:target) .lot-melon-fusariose { display: flex; }
+main:has(#melon-fusariose:target) .var-melon-fusariose { display: flex !important; }
+.trt:has(#melon-pucerons:target) .lot-melon-pucerons { display: flex; }
+main:has(#melon-pucerons:target) .var-melon-pucerons { display: flex !important; }
+.trt:has(#amandier-rouille:target) .lot-amandier-rouille { display: flex; }
+main:has(#amandier-rouille:target) .var-amandier-rouille { display: flex !important; }
+.trt:has(#amandier-pucerons:target) .lot-amandier-pucerons { display: flex; }
+main:has(#amandier-pucerons:target) .var-amandier-pucerons { display: flex !important; }
+.trt:has(#amandier-galle-collet:target) .lot-amandier-galle-collet { display: flex; }
+main:has(#amandier-galle-collet:target) .var-amandier-galle-collet { display: flex !important; }
+.trt:has(#amandier-acariens:target) .lot-amandier-acariens { display: flex; }
+main:has(#amandier-acariens:target) .var-amandier-acariens { display: flex !important; }
+.trt:has(#figuier-rouille:target) .lot-figuier-rouille { display: flex; }
+main:has(#figuier-rouille:target) .var-figuier-rouille { display: flex !important; }
+.trt:has(#figuier-pourriture-grise:target) .lot-figuier-pourriture-grise { display: flex; }
+main:has(#figuier-pourriture-grise:target) .var-figuier-pourriture-grise { display: flex !important; }
+.trt:has(#figuier-acariens:target) .lot-figuier-acariens { display: flex; }
+main:has(#figuier-acariens:target) .var-figuier-acariens { display: flex !important; }
+.trt:has(#figuier-aleurodes:target) .lot-figuier-aleurodes { display: flex; }
+main:has(#figuier-aleurodes:target) .var-figuier-aleurodes { display: flex !important; }
+.trt:has(#autre-oidium:target) .lot-autre-oidium { display: flex; }
+main:has(#autre-oidium:target) .var-autre-oidium { display: flex !important; }
+.trt:has(#autre-mildiou:target) .lot-autre-mildiou { display: flex; }
+main:has(#autre-mildiou:target) .var-autre-mildiou { display: flex !important; }
+.trt:has(#autre-pucerons:target) .lot-autre-pucerons { display: flex; }
+main:has(#autre-pucerons:target) .var-autre-pucerons { display: flex !important; }
+.trt:has(#autre-rouille:target) .lot-autre-rouille { display: flex; }
+main:has(#autre-rouille:target) .var-autre-rouille { display: flex !important; }
+
+/* Page suivi : choix de la plante puis affichage du suivi */
+.suivi-contenu { display: none; }
+main:has(.cible:target) .suivi-contenu { display: block; }
+main:has(.cible:target) .choix-suivi { display: none; }
+.ma-bloc { display: none; margin-top: 16px; }
+.ma-titre { display: block; margin-bottom: 8px; }
+.hint-go { margin-bottom: 10px; }
+form:has(#pl-olivier:checked) .ma-olivier { display: block; }
+form:has(#pl-olivier:checked):has(#ma-olivier-verticiliose:checked) .go-olivier-verticiliose { display: inline-flex; }
+form:has(#pl-olivier:checked):has(#ma-olivier-verticiliose:checked) .hint-go { display: none; }
+form:has(#pl-olivier:checked):has(#ma-olivier-anthracnose:checked) .go-olivier-anthracnose { display: inline-flex; }
+form:has(#pl-olivier:checked):has(#ma-olivier-anthracnose:checked) .hint-go { display: none; }
+form:has(#pl-olivier:checked):has(#ma-olivier-acariens:checked) .go-olivier-acariens { display: inline-flex; }
+form:has(#pl-olivier:checked):has(#ma-olivier-acariens:checked) .hint-go { display: none; }
+form:has(#pl-olivier:checked):has(#ma-olivier-aleurodes:checked) .go-olivier-aleurodes { display: inline-flex; }
+form:has(#pl-olivier:checked):has(#ma-olivier-aleurodes:checked) .hint-go { display: none; }
+form:has(#pl-tomate:checked) .ma-tomate { display: block; }
+form:has(#pl-tomate:checked):has(#ma-tomate-mildiou:checked) .go-tomate-mildiou { display: inline-flex; }
+form:has(#pl-tomate:checked):has(#ma-tomate-mildiou:checked) .hint-go { display: none; }
+form:has(#pl-tomate:checked):has(#ma-tomate-alternariose:checked) .go-tomate-alternariose { display: inline-flex; }
+form:has(#pl-tomate:checked):has(#ma-tomate-alternariose:checked) .hint-go { display: none; }
+form:has(#pl-tomate:checked):has(#ma-tomate-tache-bacterienne:checked) .go-tomate-tache-bacterienne { display: inline-flex; }
+form:has(#pl-tomate:checked):has(#ma-tomate-tache-bacterienne:checked) .hint-go { display: none; }
+form:has(#pl-tomate:checked):has(#ma-tomate-bronzee-tomate:checked) .go-tomate-bronzee-tomate { display: inline-flex; }
+form:has(#pl-tomate:checked):has(#ma-tomate-bronzee-tomate:checked) .hint-go { display: none; }
+form:has(#pl-pomme-de-terre:checked) .ma-pomme-de-terre { display: block; }
+form:has(#pl-pomme-de-terre:checked):has(#ma-pomme-de-terre-mildiou:checked) .go-pomme-de-terre-mildiou { display: inline-flex; }
+form:has(#pl-pomme-de-terre:checked):has(#ma-pomme-de-terre-mildiou:checked) .hint-go { display: none; }
+form:has(#pl-pomme-de-terre:checked):has(#ma-pomme-de-terre-alternariose:checked) .go-pomme-de-terre-alternariose { display: inline-flex; }
+form:has(#pl-pomme-de-terre:checked):has(#ma-pomme-de-terre-alternariose:checked) .hint-go { display: none; }
+form:has(#pl-pomme-de-terre:checked):has(#ma-pomme-de-terre-pourriture-molle:checked) .go-pomme-de-terre-pourriture-molle { display: inline-flex; }
+form:has(#pl-pomme-de-terre:checked):has(#ma-pomme-de-terre-pourriture-molle:checked) .hint-go { display: none; }
+form:has(#pl-pomme-de-terre:checked):has(#ma-pomme-de-terre-rhizoctoniose:checked) .go-pomme-de-terre-rhizoctoniose { display: inline-flex; }
+form:has(#pl-pomme-de-terre:checked):has(#ma-pomme-de-terre-rhizoctoniose:checked) .hint-go { display: none; }
+form:has(#pl-fraisier:checked) .ma-fraisier { display: block; }
+form:has(#pl-fraisier:checked):has(#ma-fraisier-pourriture-grise:checked) .go-fraisier-pourriture-grise { display: inline-flex; }
+form:has(#pl-fraisier:checked):has(#ma-fraisier-pourriture-grise:checked) .hint-go { display: none; }
+form:has(#pl-fraisier:checked):has(#ma-fraisier-oidium:checked) .go-fraisier-oidium { display: inline-flex; }
+form:has(#pl-fraisier:checked):has(#ma-fraisier-oidium:checked) .hint-go { display: none; }
+form:has(#pl-fraisier:checked):has(#ma-fraisier-acariens:checked) .go-fraisier-acariens { display: inline-flex; }
+form:has(#pl-fraisier:checked):has(#ma-fraisier-acariens:checked) .hint-go { display: none; }
+form:has(#pl-fraisier:checked):has(#ma-fraisier-verticiliose:checked) .go-fraisier-verticiliose { display: inline-flex; }
+form:has(#pl-fraisier:checked):has(#ma-fraisier-verticiliose:checked) .hint-go { display: none; }
+form:has(#pl-concombre:checked) .ma-concombre { display: block; }
+form:has(#pl-concombre:checked):has(#ma-concombre-mosaique-concombre:checked) .go-concombre-mosaique-concombre { display: inline-flex; }
+form:has(#pl-concombre:checked):has(#ma-concombre-mosaique-concombre:checked) .hint-go { display: none; }
+form:has(#pl-concombre:checked):has(#ma-concombre-oidium:checked) .go-concombre-oidium { display: inline-flex; }
+form:has(#pl-concombre:checked):has(#ma-concombre-oidium:checked) .hint-go { display: none; }
+form:has(#pl-concombre:checked):has(#ma-concombre-aleurodes:checked) .go-concombre-aleurodes { display: inline-flex; }
+form:has(#pl-concombre:checked):has(#ma-concombre-aleurodes:checked) .hint-go { display: none; }
+form:has(#pl-concombre:checked):has(#ma-concombre-pucerons:checked) .go-concombre-pucerons { display: inline-flex; }
+form:has(#pl-concombre:checked):has(#ma-concombre-pucerons:checked) .hint-go { display: none; }
+form:has(#pl-vigne:checked) .ma-vigne { display: block; }
+form:has(#pl-vigne:checked):has(#ma-vigne-mildiou:checked) .go-vigne-mildiou { display: inline-flex; }
+form:has(#pl-vigne:checked):has(#ma-vigne-mildiou:checked) .hint-go { display: none; }
+form:has(#pl-vigne:checked):has(#ma-vigne-oidium:checked) .go-vigne-oidium { display: inline-flex; }
+form:has(#pl-vigne:checked):has(#ma-vigne-oidium:checked) .hint-go { display: none; }
+form:has(#pl-vigne:checked):has(#ma-vigne-pourriture-grise:checked) .go-vigne-pourriture-grise { display: inline-flex; }
+form:has(#pl-vigne:checked):has(#ma-vigne-pourriture-grise:checked) .hint-go { display: none; }
+form:has(#pl-vigne:checked):has(#ma-vigne-acariens:checked) .go-vigne-acariens { display: inline-flex; }
+form:has(#pl-vigne:checked):has(#ma-vigne-acariens:checked) .hint-go { display: none; }
+form:has(#pl-pommier:checked) .ma-pommier { display: block; }
+form:has(#pl-pommier:checked):has(#ma-pommier-feu-bacterien:checked) .go-pommier-feu-bacterien { display: inline-flex; }
+form:has(#pl-pommier:checked):has(#ma-pommier-feu-bacterien:checked) .hint-go { display: none; }
+form:has(#pl-pommier:checked):has(#ma-pommier-galle-collet:checked) .go-pommier-galle-collet { display: inline-flex; }
+form:has(#pl-pommier:checked):has(#ma-pommier-galle-collet:checked) .hint-go { display: none; }
+form:has(#pl-pommier:checked):has(#ma-pommier-pucerons:checked) .go-pommier-pucerons { display: inline-flex; }
+form:has(#pl-pommier:checked):has(#ma-pommier-pucerons:checked) .hint-go { display: none; }
+form:has(#pl-pommier:checked):has(#ma-pommier-oidium:checked) .go-pommier-oidium { display: inline-flex; }
+form:has(#pl-pommier:checked):has(#ma-pommier-oidium:checked) .hint-go { display: none; }
+form:has(#pl-ble:checked) .ma-ble { display: block; }
+form:has(#pl-ble:checked):has(#ma-ble-rouille:checked) .go-ble-rouille { display: inline-flex; }
+form:has(#pl-ble:checked):has(#ma-ble-rouille:checked) .hint-go { display: none; }
+form:has(#pl-ble:checked):has(#ma-ble-septoriose:checked) .go-ble-septoriose { display: inline-flex; }
+form:has(#pl-ble:checked):has(#ma-ble-septoriose:checked) .hint-go { display: none; }
+form:has(#pl-ble:checked):has(#ma-ble-fusariose:checked) .go-ble-fusariose { display: inline-flex; }
+form:has(#pl-ble:checked):has(#ma-ble-fusariose:checked) .hint-go { display: none; }
+form:has(#pl-ble:checked):has(#ma-ble-pucerons:checked) .go-ble-pucerons { display: inline-flex; }
+form:has(#pl-ble:checked):has(#ma-ble-pucerons:checked) .hint-go { display: none; }
+form:has(#pl-agrumes:checked) .ma-agrumes { display: block; }
+form:has(#pl-agrumes:checked):has(#ma-agrumes-aleurodes:checked) .go-agrumes-aleurodes { display: inline-flex; }
+form:has(#pl-agrumes:checked):has(#ma-agrumes-aleurodes:checked) .hint-go { display: none; }
+form:has(#pl-agrumes:checked):has(#ma-agrumes-pucerons:checked) .go-agrumes-pucerons { display: inline-flex; }
+form:has(#pl-agrumes:checked):has(#ma-agrumes-pucerons:checked) .hint-go { display: none; }
+form:has(#pl-agrumes:checked):has(#ma-agrumes-acariens:checked) .go-agrumes-acariens { display: inline-flex; }
+form:has(#pl-agrumes:checked):has(#ma-agrumes-acariens:checked) .hint-go { display: none; }
+form:has(#pl-agrumes:checked):has(#ma-agrumes-anthracnose:checked) .go-agrumes-anthracnose { display: inline-flex; }
+form:has(#pl-agrumes:checked):has(#ma-agrumes-anthracnose:checked) .hint-go { display: none; }
+form:has(#pl-palmier:checked) .ma-palmier { display: block; }
+form:has(#pl-palmier:checked):has(#ma-palmier-fusariose:checked) .go-palmier-fusariose { display: inline-flex; }
+form:has(#pl-palmier:checked):has(#ma-palmier-fusariose:checked) .hint-go { display: none; }
+form:has(#pl-palmier:checked):has(#ma-palmier-acariens:checked) .go-palmier-acariens { display: inline-flex; }
+form:has(#pl-palmier:checked):has(#ma-palmier-acariens:checked) .hint-go { display: none; }
+form:has(#pl-palmier:checked):has(#ma-palmier-anthracnose:checked) .go-palmier-anthracnose { display: inline-flex; }
+form:has(#pl-palmier:checked):has(#ma-palmier-anthracnose:checked) .hint-go { display: none; }
+form:has(#pl-pecher:checked) .ma-pecher { display: block; }
+form:has(#pl-pecher:checked):has(#ma-pecher-oidium:checked) .go-pecher-oidium { display: inline-flex; }
+form:has(#pl-pecher:checked):has(#ma-pecher-oidium:checked) .hint-go { display: none; }
+form:has(#pl-pecher:checked):has(#ma-pecher-pucerons:checked) .go-pecher-pucerons { display: inline-flex; }
+form:has(#pl-pecher:checked):has(#ma-pecher-pucerons:checked) .hint-go { display: none; }
+form:has(#pl-pecher:checked):has(#ma-pecher-galle-collet:checked) .go-pecher-galle-collet { display: inline-flex; }
+form:has(#pl-pecher:checked):has(#ma-pecher-galle-collet:checked) .hint-go { display: none; }
+form:has(#pl-pecher:checked):has(#ma-pecher-pourriture-grise:checked) .go-pecher-pourriture-grise { display: inline-flex; }
+form:has(#pl-pecher:checked):has(#ma-pecher-pourriture-grise:checked) .hint-go { display: none; }
+form:has(#pl-poivron:checked) .ma-poivron { display: block; }
+form:has(#pl-poivron:checked):has(#ma-poivron-tache-bacterienne:checked) .go-poivron-tache-bacterienne { display: inline-flex; }
+form:has(#pl-poivron:checked):has(#ma-poivron-tache-bacterienne:checked) .hint-go { display: none; }
+form:has(#pl-poivron:checked):has(#ma-poivron-pucerons:checked) .go-poivron-pucerons { display: inline-flex; }
+form:has(#pl-poivron:checked):has(#ma-poivron-pucerons:checked) .hint-go { display: none; }
+form:has(#pl-poivron:checked):has(#ma-poivron-aleurodes:checked) .go-poivron-aleurodes { display: inline-flex; }
+form:has(#pl-poivron:checked):has(#ma-poivron-aleurodes:checked) .hint-go { display: none; }
+form:has(#pl-poivron:checked):has(#ma-poivron-acariens:checked) .go-poivron-acariens { display: inline-flex; }
+form:has(#pl-poivron:checked):has(#ma-poivron-acariens:checked) .hint-go { display: none; }
+form:has(#pl-aubergine:checked) .ma-aubergine { display: block; }
+form:has(#pl-aubergine:checked):has(#ma-aubergine-verticiliose:checked) .go-aubergine-verticiliose { display: inline-flex; }
+form:has(#pl-aubergine:checked):has(#ma-aubergine-verticiliose:checked) .hint-go { display: none; }
+form:has(#pl-aubergine:checked):has(#ma-aubergine-aleurodes:checked) .go-aubergine-aleurodes { display: inline-flex; }
+form:has(#pl-aubergine:checked):has(#ma-aubergine-aleurodes:checked) .hint-go { display: none; }
+form:has(#pl-aubergine:checked):has(#ma-aubergine-acariens:checked) .go-aubergine-acariens { display: inline-flex; }
+form:has(#pl-aubergine:checked):has(#ma-aubergine-acariens:checked) .hint-go { display: none; }
+form:has(#pl-aubergine:checked):has(#ma-aubergine-oidium:checked) .go-aubergine-oidium { display: inline-flex; }
+form:has(#pl-aubergine:checked):has(#ma-aubergine-oidium:checked) .hint-go { display: none; }
+form:has(#pl-melon:checked) .ma-melon { display: block; }
+form:has(#pl-melon:checked):has(#ma-melon-oidium:checked) .go-melon-oidium { display: inline-flex; }
+form:has(#pl-melon:checked):has(#ma-melon-oidium:checked) .hint-go { display: none; }
+form:has(#pl-melon:checked):has(#ma-melon-mosaique-concombre:checked) .go-melon-mosaique-concombre { display: inline-flex; }
+form:has(#pl-melon:checked):has(#ma-melon-mosaique-concombre:checked) .hint-go { display: none; }
+form:has(#pl-melon:checked):has(#ma-melon-fusariose:checked) .go-melon-fusariose { display: inline-flex; }
+form:has(#pl-melon:checked):has(#ma-melon-fusariose:checked) .hint-go { display: none; }
+form:has(#pl-melon:checked):has(#ma-melon-pucerons:checked) .go-melon-pucerons { display: inline-flex; }
+form:has(#pl-melon:checked):has(#ma-melon-pucerons:checked) .hint-go { display: none; }
+form:has(#pl-amandier:checked) .ma-amandier { display: block; }
+form:has(#pl-amandier:checked):has(#ma-amandier-rouille:checked) .go-amandier-rouille { display: inline-flex; }
+form:has(#pl-amandier:checked):has(#ma-amandier-rouille:checked) .hint-go { display: none; }
+form:has(#pl-amandier:checked):has(#ma-amandier-pucerons:checked) .go-amandier-pucerons { display: inline-flex; }
+form:has(#pl-amandier:checked):has(#ma-amandier-pucerons:checked) .hint-go { display: none; }
+form:has(#pl-amandier:checked):has(#ma-amandier-galle-collet:checked) .go-amandier-galle-collet { display: inline-flex; }
+form:has(#pl-amandier:checked):has(#ma-amandier-galle-collet:checked) .hint-go { display: none; }
+form:has(#pl-amandier:checked):has(#ma-amandier-acariens:checked) .go-amandier-acariens { display: inline-flex; }
+form:has(#pl-amandier:checked):has(#ma-amandier-acariens:checked) .hint-go { display: none; }
+form:has(#pl-figuier:checked) .ma-figuier { display: block; }
+form:has(#pl-figuier:checked):has(#ma-figuier-rouille:checked) .go-figuier-rouille { display: inline-flex; }
+form:has(#pl-figuier:checked):has(#ma-figuier-rouille:checked) .hint-go { display: none; }
+form:has(#pl-figuier:checked):has(#ma-figuier-pourriture-grise:checked) .go-figuier-pourriture-grise { display: inline-flex; }
+form:has(#pl-figuier:checked):has(#ma-figuier-pourriture-grise:checked) .hint-go { display: none; }
+form:has(#pl-figuier:checked):has(#ma-figuier-acariens:checked) .go-figuier-acariens { display: inline-flex; }
+form:has(#pl-figuier:checked):has(#ma-figuier-acariens:checked) .hint-go { display: none; }
+form:has(#pl-figuier:checked):has(#ma-figuier-aleurodes:checked) .go-figuier-aleurodes { display: inline-flex; }
+form:has(#pl-figuier:checked):has(#ma-figuier-aleurodes:checked) .hint-go { display: none; }
+form:has(#pl-autre:checked) .ma-autre { display: block; }
+form:has(#pl-autre:checked):has(#ma-autre-oidium:checked) .go-autre-oidium { display: inline-flex; }
+form:has(#pl-autre:checked):has(#ma-autre-oidium:checked) .hint-go { display: none; }
+form:has(#pl-autre:checked):has(#ma-autre-mildiou:checked) .go-autre-mildiou { display: inline-flex; }
+form:has(#pl-autre:checked):has(#ma-autre-mildiou:checked) .hint-go { display: none; }
+form:has(#pl-autre:checked):has(#ma-autre-pucerons:checked) .go-autre-pucerons { display: inline-flex; }
+form:has(#pl-autre:checked):has(#ma-autre-pucerons:checked) .hint-go { display: none; }
+form:has(#pl-autre:checked):has(#ma-autre-rouille:checked) .go-autre-rouille { display: inline-flex; }
+form:has(#pl-autre:checked):has(#ma-autre-rouille:checked) .hint-go { display: none; }
+
+/* ---------- Back office : fenêtres (sans JS, via :target), filtres, détails ---------- */
+.modal { display: none; position: fixed; inset: 0; z-index: 100; align-items: center; justify-content: center; padding: 16px; }
+.modal:target { display: flex; }
+.modal .fond { position: absolute; inset: 0; background: rgba(20,40,30,.55); }
+.modal .boite { position: relative; background: #fff; border-radius: 16px; width: 100%; max-width: 560px; max-height: 90vh; overflow: auto; padding: 24px; box-shadow: 0 20px 50px rgba(0,0,0,.3); }
+.modal .boite form { grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 12px; }
+.modal .fermer { position: absolute; top: 12px; right: 14px; color: var(--gris); font-size: 18px; }
+.modal .acts { display: flex; gap: 10px; justify-content: flex-end; margin-top: 16px; flex-wrap: wrap; }
+.modal dl { display: grid; grid-template-columns: 140px 1fr; gap: 6px 12px; font-size: 14px; margin: 10px 0; }
+.modal dt { color: var(--gris); }
+a.ib { display: inline-flex; align-items: center; justify-content: center; width: 32px; height: 30px; border-radius: 10px; background: #e1eedb; color: var(--vert-fonce); margin-right: 3px; }
+a.ib.del { background: #f8d7d7; color: #a32a2a; }
+a.ib:hover { background: var(--vert-clair); color: #183d2b; }
+a.btn-sec { display: inline-flex; align-items: center; gap: 6px; padding: 9px 16px; border-radius: 8px; border: 1px solid var(--bord); background: #fff; font-size: 14px; }
+button.danger { background: #c0392b; } button.danger:hover { background: #a32a2a; color: #fff; }
+.fr { position: absolute; opacity: 0; width: 1px; height: 1px; }
+label.chip { cursor: pointer; }
+.fr:checked + .chip { background: var(--vert-fonce); border-color: var(--vert-fonce); color: #fff; }
+.fr:focus-visible + .chip { outline: 3px solid var(--vert-clair); }
+.cols2 { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; } .cols2 .carte { margin-bottom: 0; }
+.bulk { display: flex; gap: 10px; align-items: center; margin-top: 12px; flex-wrap: wrap; font-size: 13px; color: var(--gris); }
+.bulk select { width: auto; }
+.badge.info { background: #dbe9fb; color: #1f4f8f; }
+@media (max-width: 760px) { .cols2, .modal .boite form { grid-template-columns: 1fr; } }
+
+/* ---- Page Suivi du traitement (back office) ---- */
+.progress { display: inline-block; width: 90px; height: 8px; background: var(--vert-tres-clair); border-radius: 6px; overflow: hidden; vertical-align: middle; margin-right: 8px; }
+.progress i { display: block; height: 100%; background: var(--vert-fonce); }
+.alertes-liste { margin: 0; padding-left: 18px; font-size: 14px; }
+.alertes-liste li { margin: 6px 0; }
+.histo { width: 100%; border-collapse: collapse; font-size: 13px; margin: 8px 0 14px; }
+.histo th, .histo td { padding: 6px 8px; border-bottom: 1px solid #e2ecdc; text-align: left; }
+.modal .boite { max-height: 90vh; overflow-y: auto; }
+
+/* =====================================================================
+   PARAMÈTRES : thèmes (sombre), tailles de texte, couleurs d'accent
+   Appliqués via <html data-theme / data-taille / data-accent> par js/theme.js
+   ===================================================================== */
+html[data-taille="petit"] body { zoom: .92; }
+html[data-taille="grand"] body { zoom: 1.12; }
+
+/* Couleurs d'accent (le vert reste la valeur par défaut) */
+html[data-accent="bleu"] { --vert-fonce: #1f5f8b; --vert-clair: #6fb1d8; --vert-tres-clair: #e3f0f8; --bord: #c3d6e3; }
+html[data-accent="terre"] { --vert-fonce: #8a4b22; --vert-clair: #d6a06b; --vert-tres-clair: #f6eadc; --bord: #e2cdb6; }
+html[data-accent="bleu"] .sidebar { background: linear-gradient(180deg, #164a6c 0%, #1f5f8b 55%, #2a76a8 100%); }
+html[data-accent="terre"] .sidebar { background: linear-gradient(180deg, #6e3a19 0%, #8a4b22 55%, #a15d2f 100%); }
+html[data-accent="bleu"] footer { background: linear-gradient(135deg, #164a6c, #1f5f8b); }
+html[data-accent="terre"] footer { background: linear-gradient(135deg, #6e3a19, #8a4b22); }
+html[data-accent="bleu"] button, html[data-accent="bleu"] .btn { background: linear-gradient(135deg, #2a76a8, #1f5f8b); box-shadow: 0 4px 12px rgba(31,95,139,.28); }
+html[data-accent="terre"] button, html[data-accent="terre"] .btn { background: linear-gradient(135deg, #a15d2f, #8a4b22); box-shadow: 0 4px 12px rgba(138,75,34,.28); }
+html[data-accent="bleu"] button:hover, html[data-accent="bleu"] .btn:hover { background: linear-gradient(135deg, #8cc3e3, #6fb1d8); color: #0f3350; }
+html[data-accent="terre"] button:hover, html[data-accent="terre"] .btn:hover { background: linear-gradient(135deg, #e3b98d, #d6a06b); color: #4a2610; }
+html[data-accent="bleu"] .entete h1 { background-image: linear-gradient(90deg, #164a6c, #4a9bd0); }
+html[data-accent="terre"] .entete h1 { background-image: linear-gradient(90deg, #6e3a19, #c98a50); }
+html[data-accent="bleu"] body { background: radial-gradient(1200px 500px at 85% -10%, #cfe6f4 0%, transparent 60%), #eef5fa; }
+html[data-accent="terre"] body { background: radial-gradient(1200px 500px at 85% -10%, #f1dcc4 0%, transparent 60%), #faf4ec; }
+
+/* Thème sombre */
+html[data-theme="sombre"] { color-scheme: dark; --texte: #e4eee7; --gris: #9fb3a6; --bord: #36493d; --vert-tres-clair: #1d2b22; --ombre: 0 1px 2px rgba(0,0,0,.4), 0 8px 24px rgba(0,0,0,.35); --ombre-forte: 0 2px 4px rgba(0,0,0,.5), 0 14px 32px rgba(0,0,0,.45); }
+html[data-theme="sombre"][data-accent="vert"] { --vert-fonce: #5fbf8a; }
+html[data-theme="sombre"][data-accent="bleu"] { --vert-fonce: #6fb1d8; --bord: #34475a; --vert-tres-clair: #1b2733; }
+html[data-theme="sombre"][data-accent="terre"] { --vert-fonce: #e0a470; --bord: #4d3b2c; --vert-tres-clair: #2c231b; }
+html[data-theme="sombre"] body { background: #101713; }
+html[data-theme="sombre"] .sidebar { background: #0c1410; box-shadow: 4px 0 24px rgba(0,0,0,.5); }
+html[data-theme="sombre"] .sidebar a.lien.actif { color: #10261a; }
+html[data-theme="sombre"] .topbar { background: rgba(16,23,19,.88); border-bottom-color: #26352c; }
+html[data-theme="sombre"] footer { background: #0c1410; }
+html[data-theme="sombre"] .carte, html[data-theme="sombre"] .ucard, html[data-theme="sombre"] .stat, html[data-theme="sombre"] .kpi,
+html[data-theme="sombre"] .mal, html[data-theme="sombre"] .mal .txt, html[data-theme="sombre"] .modal .boite,
+html[data-theme="sombre"] .plante-btn, html[data-theme="sombre"] .p-card span, html[data-theme="sombre"] .chip,
+html[data-theme="sombre"] .etapes span, html[data-theme="sombre"] .grav label span, html[data-theme="sombre"] .etat label span,
+html[data-theme="sombre"] .anneau .cercle span, html[data-theme="sombre"] .donut span { background: #17221b; border-color: #2a3a2f; color: var(--texte); }
+html[data-theme="sombre"] input, html[data-theme="sombre"] select, html[data-theme="sombre"] textarea,
+html[data-theme="sombre"] fieldset.cases, html[data-theme="sombre"] .recherche, html[data-theme="sombre"] .ico-btn,
+html[data-theme="sombre"] .chip-cat, html[data-theme="sombre"] .mini-kpis div { background: #1a261f; border-color: #36493d; color: var(--texte); }
+html[data-theme="sombre"] input[readonly] { background: #141d17; color: var(--gris); }
+html[data-theme="sombre"] input:focus, html[data-theme="sombre"] select:focus, html[data-theme="sombre"] textarea:focus { background: #1f2d24; }
+html[data-theme="sombre"] input[type="file"] { background: #141d17; }
+html[data-theme="sombre"] button.btn-sec, html[data-theme="sombre"] a.btn-sec, html[data-theme="sombre"] .btn.contour-v, html[data-theme="sombre"] .grav button { background: #1a261f; color: var(--texte); border-color: #36493d; }
+html[data-theme="sombre"] .hero .btn.clair { background: #1a261f; color: var(--vert-fonce); }
+html[data-theme="sombre"] tr:hover td, html[data-theme="sombre"] tbody tr:nth-child(even) td { background: #1a261f; }
+html[data-theme="sombre"] td, html[data-theme="sombre"] th { border-color: #2a3a2f; }
+html[data-theme="sombre"] .encadre { background: #1a261f; }
+html[data-theme="sombre"] .encadre.alerte, html[data-theme="sombre"] .msg-err { background: #3a1e1e; color: #f3b7b2; }
+html[data-theme="sombre"] .msg-ok { background: #1b3326; color: #bfe6cc; }
+html[data-theme="sombre"] .msg-info { background: #3a2f1a; color: #efd59f; }
+html[data-theme="sombre"] .carte .conseil { border-bottom-color: #2a3a2f; }
+html[data-theme="sombre"] .bdg.verrou { background: #1f2a23; }
+html[data-theme="sombre"] .entete h1 { background-image: linear-gradient(90deg, #8fd3ab, #bfe6a0); }
+
+/* Admin > Utilisateurs : nom et e-mail modifiables dans le tableau */
+.table-users .cell-edit { width: 100%; min-width: 150px; padding: 7px 10px; border: 1px solid transparent; border-radius: 8px; background: transparent; font: inherit; color: inherit; }
+.table-users .cell-edit:hover { border-color: #cfd8d2; background: #fff; }
+.table-users .cell-edit:focus { outline: none; border-color: #2e7d5b; background: #fff; box-shadow: 0 0 0 3px rgba(46,125,91,.15); }

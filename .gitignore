@@ -1,0 +1,9 @@
+# fichiers envoyés par les utilisateurs
+php/uploads/*
+!php/uploads/.htaccess
+!php/uploads/.gitkeep
+# éditeur / système
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
