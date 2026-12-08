@@ -1,0 +1,117 @@
+/* ==========================================
+   TerraConnect - Animations CSS Avancées
+   ========================================== */
+
+body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    margin: 0;
+    padding: 0;
+    overflow-x: hidden;
+    background-color: #E8F3DF;
+    color: #1e293b;
+}
+
+/* Apparition fluide de la carte principale */
+@keyframes cardEntrance {
+    0% {
+        opacity: 0;
+        transform: translateY(35px) scale(0.96);
+    }
+    100% {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+/* Lévitation douce de l'emoji */
+@keyframes floatEmoji {
+    0%, 100% {
+        transform: translateY(0px) rotate(0deg);
+    }
+    50% {
+        transform: translateY(-8px) rotate(2deg);
+    }
+}
+
+/* Apparition en cascade des étapes */
+@keyframes stepSlideIn {
+    0% {
+        opacity: 0;
+        transform: translateX(-25px);
+    }
+    100% {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+/* Remplissage de la barre de cycle de valorisation */
+@keyframes progressFill {
+    0% {
+        width: 0%;
+    }
+    100% {
+        width: 100%;
+    }
+}
+
+/* Pulsation du badge de validation */
+@keyframes pulseBadge {
+    0%, 100% {
+        transform: scale(1);
+    }
+    50% {
+        transform: scale(1.05);
+    }
+}
+
+.terra-card {
+    background-color: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 1.25rem;
+    box-shadow: 0 20px 35px -10px rgba(15, 23, 42, 0.12);
+    animation: cardEntrance 0.65s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.emoji-float {
+    animation: floatEmoji 3s ease-in-out infinite;
+    display: inline-block;
+}
+
+.badge-pulse {
+    animation: pulseBadge 2s infinite ease-in-out;
+}
+
+.step-item {
+    opacity: 0;
+    animation: stepSlideIn 0.55s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.step-item:hover {
+    transform: translateX(6px);
+    box-shadow: 0 6px 16px -4px rgba(15, 23, 42, 0.08);
+}
+
+.step-1 { animation-delay: 0.2s; }
+.step-2 { animation-delay: 0.4s; }
+.step-3 { animation-delay: 0.6s; }
+
+.cycle-bar {
+    animation: progressFill 1.8s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.terra-input {
+    width: 100%;
+    padding: 0.65rem 0.9rem;
+    font-size: 0.875rem;
+    color: #0f172a;
+    border: 1px solid #cbd5e1;
+    border-radius: 0.75rem;
+    outline: none;
+    transition: border-color 0.2s ease;
+}
+
+.terra-input:focus {
+    border-color: #276749;
+}

@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ajouter un déchet - TerraConnect</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="../css/style.css">
+</head>
+<body class="bg-slate-50 text-slate-800 antialiased">
+
+    <nav class="bg-white border-b border-slate-200 sticky top-0 z-50 shadow-sm">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
+            <div class="flex items-center space-x-3">
+                <img src="../logo.png" alt="Logo TerraConnect" class="w-9 h-9 object-contain rounded-lg" onerror="this.style.display='none'">
+                <span class="text-xl font-extrabold text-[#276749] tracking-tight">TerraConnect</span>
+            </div>
+            <a href="index.html" class="text-sm font-semibold text-slate-600 hover:text-[#276749] flex items-center transition">
+                <i class="fa-solid fa-arrow-left mr-2"></i> Retour au tableau de bord
+            </a>
+        </div>
+    </nav>
+
+    <main class="max-w-4xl mx-auto px-4 sm:px-6 py-10 space-y-8">
+        <section class="terra-card p-6 sm:p-8">
+            <div class="border-b border-slate-100 pb-5 mb-6">
+                <span class="inline-block bg-[#E8F3DF] text-[#276749] text-xs font-bold uppercase tracking-wider px-3 py-1 rounded-full mb-2">
+                    Nouvelle Déclaration
+                </span>
+                <h1 class="text-2xl sm:text-3xl font-extrabold text-slate-900">Ajouter un déchet</h1>
+                <p class="text-sm text-slate-500 mt-1">Renseignez les détails du tri effectué</p>
+            </div>
+
+            <form id="form-dechet" class="space-y-5">
+                <div>
+                    <label class="block text-sm font-semibold text-slate-700 mb-1.5">Nom du déchet <span class="text-rose-500">*</span></label>
+                    <input type="text" id="nom-dechet" required placeholder="Ex: Bouteilles plastiques PET" class="terra-input">
+                </div>
+
+                <div>
+                    <label class="block text-sm font-semibold text-slate-700 mb-1.5">Catégorie de tri <span class="text-rose-500">*</span></label>
+                    <select id="categorie" required class="terra-input bg-white">
+                        <option value="plastique">🔵 Plastique (Bac Bleu)</option>
+                        <option value="papier">🟢 Papier / Carton (Bac Vert)</option>
+                        <option value="metal">🟡 Métal / Canettes (Bac Jaune)</option>
+                        <option value="verre">🩵 Verre (Conteneur Verre)</option>
+                        <option value="organique">🟤 Organique (Composteur)</option>
+                    </select>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                    <div>
+                        <label class="block text-sm font-semibold text-slate-700 mb-1.5">Poids estimé (kg) <span class="text-rose-500">*</span></label>
+                        <input type="number" id="poids" step="0.01" min="0" required placeholder="Ex: 7.50" class="terra-input">
+                    </div>
+                    <div>
+                        <label class="block text-sm font-semibold text-slate-700 mb-1.5">Quantité (unités) <span class="text-rose-500">*</span></label>
+                        <input type="number" min="1" step="1" required placeholder="Ex: 10" class="terra-input">
+                    </div>
+                </div>
+
+                <!-- Information : au-delà de 6 kg, la page "Collecte lourde" s'ouvre après l'enregistrement -->
+                <div id="info-poids" class="hidden rounded-xl border border-amber-300 bg-amber-50 p-3 text-xs text-amber-900 flex items-start gap-2" role="status">
+                    <i class="fa-solid fa-truck-pickup mt-0.5"></i>
+                    <span>Poids supérieur à <strong>6 kg</strong> : après l'enregistrement, la page <strong>Collecte lourde</strong> s'ouvrira pour contacter le service de propreté le plus proche.</span>
+                </div>
+
+                <div>
+                    <label class="block text-sm font-semibold text-slate-700 mb-1.5">Lieu de collecte / Point de tri <span class="text-rose-500">*</span></label>
+                    <div class="flex gap-2">
+                        <input type="text" id="lieu-collecte" required placeholder="Ex: Point d'Apport Volontaire - Centre-Ville" class="terra-input flex-1">
+                        <button type="button" id="btn-remplir-gps" title="Remplir avec mes coordonnées GPS" class="shrink-0 bg-slate-100 hover:bg-slate-200 text-slate-700 border border-slate-300 px-3.5 rounded-xl text-xs font-semibold transition flex items-center gap-1.5">
+                            <i class="fa-solid fa-location-dot text-[#276749]"></i> <span class="hidden sm:inline">Ma position</span>
+                        </button>
+                    </div>
+                </div>
+
+                <div>
+                    <label class="block text-sm font-semibold text-slate-700 mb-1.5">Remarques (optionnel)</label>
+                    <textarea rows="2" placeholder="Précisions sur l'état ou le tri..." class="terra-input"></textarea>
+                </div>
+
+                <!-- Validation : la page de traitement n'est accessible qu'une fois le formulaire complété -->
+                <div class="pt-4 border-t border-slate-100 space-y-2">
+                    <button type="submit" class="w-full flex items-center justify-center gap-2 bg-[#276749] hover:bg-[#1e523a] text-white text-sm font-semibold py-3 px-4 rounded-xl transition shadow-sm">
+                        <i class="fa-solid fa-circle-check"></i> Enregistrer le déchet
+                    </button>
+                    <p class="text-xs text-slate-500 text-center">Tous les champs marqués <span class="text-rose-500">*</span> sont obligatoires pour accéder à la fiche de traitement.</p>
+                </div>
+            </form>
+        </section>
+    </main>
+
+    <script>
+        const SEUIL_KG = 6; // au-delà : page indépendante collecte-lourde.html
+        const champPoids   = document.getElementById("poids");
+        const lieuCollecte = document.getElementById("lieu-collecte");
+        const infoPoids    = document.getElementById("info-poids");
+
+        function verifierPoids() {
+            const kg = parseFloat(String(champPoids.value).replace(",", "."));
+            infoPoids.classList.toggle("hidden", !(!isNaN(kg) && kg > SEUIL_KG));
+        }
+        champPoids.addEventListener("input", verifierPoids);
+        verifierPoids();
+
+        // Bouton "Ma position" : remplit le lieu de collecte et mémorise les coordonnées
+        document.getElementById("btn-remplir-gps").addEventListener("click", function () {
+            if (!navigator.geolocation) {
+                alert("La géolocalisation n'est pas supportée par votre navigateur.");
+                return;
+            }
+            const btn = this;
+            btn.disabled = true;
+            navigator.geolocation.getCurrentPosition(
+                function (pos) {
+                    lieuCollecte.value = "Position GPS (" + pos.coords.latitude.toFixed(5) + ", " + pos.coords.longitude.toFixed(5) + ")";
+                    const latEl = null;
+                    const lngEl = null;
+                    if (latEl) latEl.value = pos.coords.latitude;
+                    if (lngEl) lngEl.value = pos.coords.longitude;
+                    btn.disabled = false;
+                },
+                function () {
+                    alert("Impossible de récupérer votre position GPS.");
+                    btn.disabled = false;
+                },
+                { enableHighAccuracy: true, timeout: 10000 }
+            );
+        });
+
+        // Mémorise la dernière position GPS pour la page collecte-lourde.html
+        let posGps = null;
+        document.getElementById("btn-remplir-gps").addEventListener("click", function () {
+            navigator.geolocation && navigator.geolocation.getCurrentPosition(function (p) {
+                posGps = { lat: p.coords.latitude, lng: p.coords.longitude };
+            });
+        });
+
+        // Enregistrement : > 6 kg => page indépendante collecte-lourde.html
+        document.getElementById("form-dechet").addEventListener("submit", function (e) {
+            e.preventDefault();
+            const form = e.target;
+            form.querySelectorAll('input[type="text"][required]').forEach(function (i) { i.value = i.value.trim(); });
+            if (!form.checkValidity()) { form.reportValidity(); return; }
+            const categorie = document.getElementById("categorie").value;
+            try { sessionStorage.setItem("terra_dechet_valide", categorie); } catch (err) { }
+            const kg = parseFloat(String(champPoids.value).replace(",", "."));
+            if (!isNaN(kg) && kg > SEUIL_KG) {
+                const p = new URLSearchParams({
+                    poids: kg, nom: document.getElementById("nom-dechet").value,
+                    cat: categorie, lieu: lieuCollecte.value
+                });
+                if (posGps) { p.set("lat", posGps.lat); p.set("lng", posGps.lng); }
+                window.location.href = "collecte-lourde.html?" + p.toString();
+                return;
+            }
+            window.location.href = "traitement-" + categorie + ".html";
+        });
+    </script>
+</body>
+</html>

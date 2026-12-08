@@ -1,0 +1,41 @@
+<?php /** En-tête + menu Front Office. Variables : $title, $active, $user, $csrfToken, $h. */
+$initiales = strtoupper(substr($user->getUsername(), 0, 2)); ?>
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TerraConnect - <?= $h($title) ?></title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="../css/style.css?v=<?= (int) @filemtime(__DIR__ . '/../../../css/style.css') ?>">
+    <script src="../js/theme.js"></script>
+    <link rel="stylesheet" href="assets/auth.css">
+    <?php foreach (($extraCss ?? []) as $css): ?><link rel="stylesheet" href="<?= $h($css) ?>?v=<?= (int) @filemtime(__DIR__ . '/../../' . $css) ?>"><?php endforeach; ?>
+</head>
+<body>
+<aside class="sidebar">
+        <a class="logo" href="index.php?action=plantes"><img src="../logo.png" alt="Logo TerraConnect"><span>TerraConnect</span></a>
+        <nav>
+            <a class="lien<?= $active === 'plantes' ? ' actif' : '' ?>" href="index.php?action=plantes"><i class="fa-solid fa-virus"></i> Déclarer une plante malade</a>
+            <a class="lien<?= $active === 'suivi' ? ' actif' : '' ?>" href="index.php?action=suivi"><i class="fa-solid fa-calendar-check"></i> Suivi du traitement</a>
+            <a class="lien" href="../frontoffice/plantations.html"><i class="fa-solid fa-seedling"></i> Plantations</a>
+            <a class="lien" href="../frontoffice/conseils.html"><i class="fa-solid fa-lightbulb"></i> Conseils</a>
+            <a class="lien" href="../frontoffice/dechets.html"><i class="fa-solid fa-recycle"></i> Déchets</a>
+            <a class="lien" href="../frontoffice/naissances.html"><i class="fa-solid fa-paw"></i> Naissances</a>
+            <a class="lien" href="index.php?action=profil"><i class="fa-solid fa-user"></i> Mon profil</a>
+            <a class="lien<?= $active === 'parametres' ? ' actif' : '' ?>" href="index.php?action=parametres"><i class="fa-solid fa-gear"></i> Paramètres</a>
+        </nav>
+        <div class="deconnexion">
+            <?php if ($user->getRole() === 'admin'): ?><a class="lien" href="index.php?action=admin_home"><i class="fa-solid fa-user-shield"></i> Administration</a><?php endif; ?>
+            <form action="index.php?action=logout" method="post"><input type="hidden" name="csrf_token" value="<?= $h($csrfToken) ?>"><button type="submit" class="lien" style="background:none;border:0;cursor:pointer;font:inherit;color:inherit;"><i class="fa-solid fa-right-from-bracket"></i> Déconnexion</button></form></div>
+    </aside>
+    <div class="contenu">
+    <header class="topbar">
+        <form class="recherche" action="index.php" method="get"><input type="hidden" name="action" value="plantes"><i class="fa-solid fa-magnifying-glass"></i><input type="search" name="q" value="<?= $h((string) ($q ?? '')) ?>" placeholder="Rechercher une plante, une maladie..." aria-label="Rechercher"></form>
+        <div class="topbar-droite">
+            <a class="ico-btn" href="../frontoffice/suivi.html" title="Alertes"><i class="fa-regular fa-bell"></i><b>3</b></a>
+            <a class="ico-btn" href="../frontoffice/conseils.html" title="Messages"><i class="fa-regular fa-envelope"></i><b>1</b></a>
+            <a class="profil-mini" href="index.php?action=profil"><span class="avatar c1"<?= User::avatarStyle($user->getPhoto()) ?>><?= $h($initiales) ?></span><span><?= $h($user->getUsername()) ?></span></a>
+        </div>
+    </header>
+<main>

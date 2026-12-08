@@ -1,0 +1,115 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TerraConnect - Plantations</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="../css/style.css">
+    <script src="../js/theme.js"></script>
+</head>
+<body>
+
+<aside class="sidebar">
+        <a class="logo" href="plantes.html"><img src="../logo.png" alt="Logo TerraConnect"><span>TerraConnect</span></a>
+        <nav>
+            <a class="lien" href="plantes.html"><i class="fa-solid fa-virus"></i> Déclarer une plante malade</a>
+            <a class="lien actif" href="plantations.html"><i class="fa-solid fa-seedling"></i> Plantations</a>
+            <a class="lien" href="conseils.html"><i class="fa-solid fa-lightbulb"></i> Conseils</a>
+            <a class="lien" href="dechets.html"><i class="fa-solid fa-recycle"></i> Déchets</a>
+            <a class="lien" href="naissances.html"><i class="fa-solid fa-paw"></i> Naissances</a>
+            <a class="lien" href="../php/index.php?action=parametres"><i class="fa-solid fa-gear"></i> Paramètres</a>
+        </nav>
+        <div class="deconnexion"><a class="lien" href="#"><i class="fa-solid fa-right-from-bracket"></i> Déconnexion</a></div>
+    </aside>
+
+    <div class="contenu">
+    <header class="topbar">
+        <form class="recherche" action="plantes.html" method="get"><i class="fa-solid fa-magnifying-glass"></i><input type="search" name="q" placeholder="Rechercher une plante, une maladie..." aria-label="Rechercher"></form>
+        <div class="topbar-droite">
+            <a class="ico-btn" href="suivi.html" title="Alertes"><i class="fa-regular fa-bell"></i><b>3</b></a>
+            <a class="ico-btn" href="conseils.html" title="Messages"><i class="fa-regular fa-envelope"></i><b>1</b></a>
+            <a class="profil-mini" href="profil.html"><span class="avatar c1">AB</span><span>Mon profil</span></a>
+        </div>
+    </header>
+
+<main>
+    <section class="entete">
+        <h1>Gestion des plantations</h1>
+        <p>Ajoutez vos cultures et suivez l'évolution de vos plantations.</p>
+    </section>
+
+    <section class="carte">
+        <h2>Ajouter une plantation</h2>
+
+        <form>
+            <div class="form-group">
+                <label>Nom de la culture</label>
+                <input type="text" placeholder="Ex : Olivier">
+            </div>
+
+            <div class="form-group">
+                <label>Superficie (hectares)</label>
+                <input type="number" min="0" placeholder="Ex : 2">
+            </div>
+
+            <div class="form-group">
+                <label>Date de plantation</label>
+                <input type="date">
+            </div>
+
+            <div class="form-group">
+                <label>Localisation</label>
+                <input type="text" placeholder="Ex : Ariana">
+            </div>
+
+            <div class="form-group full">
+                <label>État de la plantation</label>
+                <select>
+                    <option>Choisir un état</option>
+                    <option>En préparation</option>
+                    <option>En croissance</option>
+                    <option>Prête à récolter</option>
+                </select>
+            </div>
+
+            <div class="form-group full">
+                <button type="button">Ajouter la plantation</button>
+            </div>
+        </form>
+    </section>
+
+    <section class="carte">
+        <h2>Mes plantations</h2>
+        <table>
+            <tr>
+                <th>Culture</th>
+                <th>Superficie</th>
+                <th>Date</th>
+                <th>Localisation</th>
+                <th>État</th>
+            </tr>
+            <tr>
+                <td>Olivier</td>
+                <td>2 ha</td>
+                <td>05/10/2026</td>
+                <td>Ariana</td>
+                <td><span class="tag">En croissance</span></td>
+            </tr>
+            <tr>
+                <td>Tomate</td>
+                <td>1 ha</td>
+                <td>15/09/2026</td>
+                <td>Manouba</td>
+                <td><span class="tag">Prête à récolter</span></td>
+            </tr>
+        </table>
+    </section>
+</main>
+
+<footer>© 2026 TerraConnect - Agriculture durable</footer>
+    </div>
+
+</body>
+</html>
