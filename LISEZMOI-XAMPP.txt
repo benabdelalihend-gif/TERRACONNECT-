@@ -7,7 +7,7 @@ INSTALLATION RAPIDE (XAMPP)
    manquantes (maladies + 67 maladies, declarations, suivis), ajoute la colonne maladies.etapes et remplit
    le mode d'emploi des traitements. Les utilisateurs et les declarations existantes ne sont pas touches.
    (Necessite MariaDB, fourni avec XAMPP.)
-4. (rien d'autre a faire)
+4. Importer ensuite plantations\database\install.sql (base terraconnect). Ce script ajoute les tables des plantations, du suivi agricole et de TerraBot sans toucher aux suivis de traitement existants.
 5. Ouvrir : http://localhost/terraconnect/php/index.php
 
 COMPTE ADMIN (Back Office) : dans XAMPP > Shell
@@ -18,6 +18,15 @@ FLUX UTILISATEUR : Declarer -> Diagnostic -> "C'est ma plante" -> Traitement (lu
 BACK OFFICE      : index.php?action=admin_declarations, admin_suivi, admin_maladies et admin (utilisateurs)
 Les anciennes pages backoffice/*.html et frontoffice/traitement.html redirigent vers ces pages PHP.
 DOCUMENTS        : REGLES-METIERS.md  et  GITHUB-PROJECT.md
+
+------------------------------------------------------------------------------
+PLANTATIONS, SUIVI AGRICOLE ET TERRABOT
+------------------------------------------------------------------------------
+Plantations     : http://localhost/terraconnect/plantations/plantations.php
+Suivi agricole  : http://localhost/terraconnect/plantations/suivi.php
+Ces pages exigent une connexion TerraConnect et n'affichent que les donnees du compte connecte.
+Les suivis agricoles utilisent la table suivis_plantations, distincte de la table suivis
+du suivi des traitements des maladies.
 
 ------------------------------------------------------------------------------
 MODULE DECHETS & TRAITEMENTS (version PHP v14)
