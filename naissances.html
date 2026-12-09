@@ -1,136 +1,80 @@
-
 <!DOCTYPE html>
 <html lang="fr">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>TerraConnect - Naissances animales</title>
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
-    <link rel="stylesheet" href="../css/style.css">
-    <script src="../js/theme.js"></script>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TerraConnect - Gestion des naissances</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<link rel="stylesheet" href="../css/style.css">
+
 </head>
 <body>
-
 <aside class="sidebar">
-        <a class="logo" href="plantes.html"><img src="../logo.png" alt="Logo TerraConnect"><span>TerraConnect</span></a>
-        <nav>
-            <a class="lien" href="plantes.html"><i class="fa-solid fa-virus"></i> Déclarer une plante malade</a>
-            <a class="lien" href="plantations.html"><i class="fa-solid fa-seedling"></i> Plantations</a>
-            <a class="lien" href="conseils.html"><i class="fa-solid fa-lightbulb"></i> Conseils</a>
-            <a class="lien" href="dechets.php"><i class="fa-solid fa-recycle"></i> Déchets</a>
-            <a class="lien actif" href="naissances.html"><i class="fa-solid fa-paw"></i> Naissances</a>
-            <a class="lien" href="../php/index.php?action=parametres"><i class="fa-solid fa-gear"></i> Paramètres</a>
-        </nav>
-        <div class="deconnexion"><a class="lien" href="#"><i class="fa-solid fa-right-from-bracket"></i> Déconnexion</a></div>
-    </aside>
-
-    <div class="contenu">
-    <header class="topbar">
-        <form class="recherche" action="plantes.html" method="get"><i class="fa-solid fa-magnifying-glass"></i><input type="search" name="q" placeholder="Rechercher une plante, une maladie..." aria-label="Rechercher"></form>
-        <div class="topbar-droite">
-            <a class="ico-btn" href="suivi.html" title="Alertes"><i class="fa-regular fa-bell"></i><b>3</b></a>
-            <a class="ico-btn" href="conseils.html" title="Messages"><i class="fa-regular fa-envelope"></i><b>1</b></a>
-            <a class="profil-mini" href="profil.html"><span class="avatar c1">AB</span><span>Mon profil</span></a>
-        </div>
-    </header>
-
-<main>
-    <section class="entete">
-        <h1>Gestion des naissances animales</h1>
-        <p>Enregistrez les naissances et suivez l'historique des animaux.</p>
-    </section>
-
-    <section class="carte">
-        <h2>Enregistrer une naissance</h2>
-
-        <form>
-            <div class="form-group">
-                <label>Espèce animale</label>
-                <select>
-                    <option>Choisir une espèce</option>
-                    <option>Bovin</option>
-                    <option>Ovin</option>
-                    <option>Caprin</option>
-                    <option>Autre</option>
-                </select>
-            </div>
-
-            <div class="form-group">
-                <label>Nom ou numéro de l'animal</label>
-                <input type="text" placeholder="Ex : A001">
-            </div>
-
-            <div class="form-group">
-                <label>Date de naissance</label>
-                <input type="date">
-            </div>
-
-            <div class="form-group">
-                <label>Sexe</label>
-                <select>
-                    <option>Choisir</option>
-                    <option>Mâle</option>
-                    <option>Femelle</option>
-                </select>
-            </div>
-
-            <div class="form-group">
-                <label>Numéro de la mère</label>
-                <input type="text" placeholder="Numéro de la mère">
-            </div>
-
-            <div class="form-group">
-                <label>État de santé</label>
-                <select>
-                    <option>Choisir un état</option>
-                    <option>Bon</option>
-                    <option>À surveiller</option>
-                    <option>Nécessite un suivi vétérinaire</option>
-                </select>
-            </div>
-
-            <div class="form-group full">
-                <label>Observations</label>
-                <textarea placeholder="Informations supplémentaires..."></textarea>
-            </div>
-
-            <div class="form-group full">
-                <button type="button">Enregistrer la naissance</button>
-            </div>
-        </form>
-    </section>
-
-    <section class="carte">
-        <h2>Historique des naissances</h2>
-
-        <table>
-            <tr>
-                <th>Numéro</th>
-                <th>Espèce</th>
-                <th>Date</th>
-                <th>Sexe</th>
-                <th>Santé</th>
-            </tr>
-            <tr>
-                <td>A001</td>
-                <td>Bovin</td>
-                <td>08/11/2026</td>
-                <td>Femelle</td>
-                <td><span class="tag">Bon</span></td>
-            </tr>
-            <tr>
-                <td>B002</td>
-                <td>Ovin</td>
-                <td>11/11/2026</td>
-                <td>Mâle</td>
-                <td><span class="tag">Bon</span></td>
-            </tr>
-        </table>
-    </section>
-</main>
-
-<footer>© 2026 TerraConnect - Agriculture durable</footer>
-    </div>
-
-</body>
-</html>
+<a class="logo" href="naissances.html"><img src="../logo.png" alt="Logo TerraConnect"><span>TerraConnect</span></a>
+<nav>
+<a class="lien" href="plantes.html"><i class="fa-solid fa-leaf"></i> Plantes malades</a>
+<a class="lien" href="plantations.html"><i class="fa-solid fa-seedling"></i> Plantations</a>
+<a class="lien" href="conseils.html"><i class="fa-solid fa-lightbulb"></i> Conseils</a>
+<a class="lien" href="dechets.html"><i class="fa-solid fa-recycle"></i> Déchets</a>
+<a class="lien actif" href="naissances.html"><i class="fa-solid fa-paw"></i> Naissances animales</a>
+</nav><div class="deconnexion"><a class="lien" href="#"><i class="fa-solid fa-right-from-bracket"></i> Déconnexion</a></div>
+</aside>
+<div class="contenu"><main>
+<section class="entete"><h1>Gestion des naissances animales</h1><p>Enregistrez les naissances, suivez l'évolution de la santé et consultez les statistiques par année.</p></section>
+<div id="healthAlert" class="alert ok"><span><i class="fa-solid fa-circle-check"></i> Aucun animal malade enregistré pour le moment.</span></div>
+<section class="stats-grid">
+<div class="stat-card"><div class="stat-icon"><i class="fa-solid fa-paw"></i></div><div><div class="stat-val" id="total">0</div><div class="stat-label">Naissances enregistrées</div></div></div>
+<div class="stat-card"><div class="stat-icon"><i class="fa-solid fa-cow"></i></div><div><div class="stat-val" id="healthy">0</div><div class="stat-label">En bonne santé</div></div></div>
+<div class="stat-card"><div class="stat-icon"><i class="fa-solid fa-eye"></i></div><div><div class="stat-val" id="watch">0</div><div class="stat-label">À surveiller</div></div></div>
+<div class="stat-card"><div class="stat-icon"><i class="fa-solid fa-kit-medical"></i></div><div><div class="stat-val" id="sick">0</div><div class="stat-label">Malades / suivi</div></div></div>
+</section>
+<section class="carte">
+<div class="dashboard-top"><h2><i class="fa-solid fa-chart-column"></i> Évolution annuelle</h2><div><label for="year" style="margin-right:8px">Année</label><select id="year" class="annee-select"></select></div></div>
+<div class="year-summary"><div class="year-box"><div class="yb-title">Naissances cette année</div><div class="yb-main" id="yearBirths">0</div><div class="yb-sub">Animaux enregistrés</div></div><div class="year-box"><div class="yb-title">État de santé positif</div><div class="yb-main" id="yearHealthy">0%</div><div class="yb-sub">Bonne santé sur les naissances</div></div><div class="year-box"><div class="yb-title">Suivi nécessaire</div><div class="yb-main" id="yearNeed">0</div><div class="yb-sub">À surveiller ou malade</div></div></div>
+<div class="chart-bars" id="chart"></div>
+</section>
+<section class="carte"><h2><i class="fa-solid fa-file-circle-plus"></i> Enregistrer une naissance</h2>
+<form id="birthForm">
+<div class="form-group"><label for="species">Espèce animale</label><select id="species" required><option value="">Choisir une espèce</option><option>Bovin</option><option>Ovin</option><option>Caprin</option><option>Équin</option><option>Volaille</option><option>Autre</option></select></div>
+<div class="form-group"><label for="animalId">Nom ou numéro de l'animal</label><input id="animalId" required placeholder="Ex : A001"></div>
+<div class="form-group"><label for="birthDate">Date de naissance</label><input id="birthDate" type="date" required></div>
+<div class="form-group"><label for="sex">Sexe</label><select id="sex" required><option value="">Choisir</option><option>Mâle</option><option>Femelle</option></select></div>
+<div class="form-group"><label for="mother">Numéro de la mère</label><input id="mother" placeholder="Numéro de la mère"></div>
+<div class="form-group"><label for="status">État de santé</label><select id="status" required><option>Bon</option><option>À surveiller</option><option>Malade</option></select></div>
+<div class="form-group full"><label for="notes">Observations / symptômes</label><textarea id="notes" placeholder="Informations supplémentaires..."></textarea></div>
+<div class="form-group full"><button type="submit"><i class="fa-solid fa-floppy-disk"></i> Enregistrer la naissance</button></div>
+</form></section>
+<section class="carte"><h2><i class="fa-solid fa-list"></i> Historique des naissances</h2><div class="table-wrap"><table><thead><tr><th>Numéro</th><th>Espèce</th><th>Date</th><th>Sexe</th><th>Santé</th><th>Observations</th><th>Action</th></tr></thead><tbody id="rows"></tbody></table></div><div id="empty" class="empty">Aucune naissance enregistrée pour le moment.</div></section>
+<section class="carte" id="vets"><h2><i class="fa-solid fa-user-doctor"></i> Vétérinaires & urgences animales à proximité</h2><p class="section-note">Quand un animal est malade, recherchez un vétérinaire ou une urgence près de votre ville ou de votre position.</p>
+<div class="form-group" style="margin-bottom:14px"><label for="location">Ville ou adresse</label><input id="location" placeholder="Ex. Ariana, Tunisie"></div>
+<div class="quick-actions" style="display:flex;gap:10px;flex-wrap:wrap"><button type="button" id="vetSearch"><i class="fa-solid fa-magnifying-glass"></i> Vétérinaire proche</button><button type="button" id="emSearch"><i class="fa-solid fa-truck-medical"></i> Urgence vétérinaire pour animaux</button><button type="button" id="gps"><i class="fa-solid fa-location-crosshairs"></i> Utiliser ma position</button></div>
+<div class="contact-list" style="margin-top:16px"><div class="contact-card"><h3>Vétérinaires proches</h3><p>Recherche selon la localisation saisie.</p><a class="btn" id="vetLink" target="_blank" rel="noopener">Ouvrir Google Maps</a></div><div class="contact-card"><h3>Urgences vétérinaires</h3><p>Rechercher une urgence vétérinaire pour animaux (clinique de garde).</p><a class="btn" id="emLink" target="_blank" rel="noopener">Voir les urgences</a></div></div>
+</section>
+</main><footer>© 2026 TerraConnect - Agriculture durable</footer></div>
+<script>
+(()=>{const $=id=>document.getElementById(id), today=new Date().toISOString().slice(0,10);
+const read=()=>{try{return JSON.parse(localStorage.getItem('tc_births')||'[]')}catch{return[]}},save=a=>localStorage.setItem('tc_births',JSON.stringify(a));
+let births=read();$('birthDate').value=today;
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const cls=s=>s==='Bon'?'s-good':s==='À surveiller'?'s-watch':'s-sick';
+function render(){const counts={Bon:births.filter(x=>x.status==='Bon').length,'À surveiller':births.filter(x=>x.status==='À surveiller').length,Malade:births.filter(x=>x.status==='Malade').length};
+$('total').textContent=births.length;$('healthy').textContent=counts.Bon;$('watch').textContent=counts['À surveiller'];$('sick').textContent=counts.Malade;
+$('rows').innerHTML=births.slice().sort((a,b)=>b.date.localeCompare(a.date)).map((b,i)=>`<tr><td><strong>${esc(b.id)}</strong></td><td>${esc(b.species)}</td><td>${esc(b.date)}</td><td>${esc(b.sex)}</td><td><span class="status ${cls(b.status)}">${esc(b.status)}</span></td><td>${esc(b.notes||'—')}</td><td><button class="danger" type="button" data-del="${esc(b.id)}" aria-label="Supprimer"><i class="fa-solid fa-trash"></i></button></td></tr>`).join('');
+$('empty').style.display=births.length?'none':'block';const years=[...new Set([...births.map(b=>b.date.slice(0,4)),String(new Date().getFullYear())])].sort();const old=$('year').value;$('year').innerHTML=years.map(y=>`<option>${y}</option>`).join('');if(years.includes(old))$('year').value=old;renderYear();
+$('healthAlert').className='alert '+(counts.Malade?'':'ok');$('healthAlert').innerHTML=counts.Malade?`<span><i class="fa-solid fa-triangle-exclamation"></i> ${counts.Malade} animal(aux) malade(s) : contactez rapidement un vétérinaire.</span><button type="button" id="alertVet">Trouver un vétérinaire</button>`:`<span><i class="fa-solid fa-circle-check"></i> Aucun animal malade enregistré pour le moment.</span>`;
+const av=$('alertVet');if(av)av.onclick=()=>{$('vets').scrollIntoView({behavior:'smooth'});updateLinks();};
+}
+function renderYear(){const y=$('year').value,items=births.filter(b=>b.date.startsWith(y)),healthy=items.filter(b=>b.status==='Bon').length,need=items.filter(b=>b.status!=='Bon').length,percent=items.length?Math.round(healthy/items.length*100):0;
+$('yearBirths').textContent=items.length;$('yearHealthy').textContent=percent+'%';$('yearNeed').textContent=need;
+const vals=[['Bon',items.filter(b=>b.status==='Bon').length],['À surveiller',items.filter(b=>b.status==='À surveiller').length],['Malade',items.filter(b=>b.status==='Malade').length]],max=Math.max(1,...vals.map(v=>v[1]));
+$('chart').innerHTML=vals.map(([label,val])=>`<div class="bar-row"><span class="bar-label">${label}</span><div class="bar-track"><div class="bar-fill" style="width:${val/max*100}%"></div></div><span class="bar-val">${val}</span></div>`).join('');
+}
+$('birthForm').addEventListener('submit',e=>{e.preventDefault();const id=$('animalId').value.trim();if(births.some(b=>b.id.toLowerCase()===id.toLowerCase())){alert('Ce numéro existe déjà.');return;}const b={id,species:$('species').value,date:$('birthDate').value,sex:$('sex').value,mother:$('mother').value.trim(),status:$('status').value,notes:$('notes').value.trim()};births.push(b);save(births);e.target.reset();$('birthDate').value=today;render();if(b.status==='Malade'){$('vets').scrollIntoView({behavior:'smooth'});updateLinks();}});
+$('rows').addEventListener('click',e=>{const b=e.target.closest('[data-del]');if(b&&confirm('Supprimer cette naissance ?')){births=births.filter(x=>x.id!==b.dataset.del);save(births);render();}});
+$('year').addEventListener('change',renderYear);
+function updateLinks(){const loc=$('location').value.trim()||'ma position';$('vetLink').href='https://www.google.com/maps/search/?api=1&query='+encodeURIComponent('vétérinaire près de '+loc);$('emLink').href='https://www.google.com/maps/search/?api=1&query='+encodeURIComponent('urgence vétérinaire pour animaux, clinique vétérinaire de garde près de '+loc);}
+$('location').addEventListener('input',updateLinks);$('vetSearch').onclick=()=>{updateLinks();window.open($('vetLink').href,'_blank','noopener')};$('emSearch').onclick=()=>{updateLinks();window.open($('emLink').href,'_blank','noopener')};
+$('gps').onclick=()=>{if(!navigator.geolocation){alert('Géolocalisation indisponible');return;}navigator.geolocation.getCurrentPosition(p=>{$('location').value=p.coords.latitude+','+p.coords.longitude;updateLinks()},()=>alert('Position non obtenue. Saisissez votre ville.'),{timeout:10000});};
+render();updateLinks();
+})();
+</script>
+</body></html>
