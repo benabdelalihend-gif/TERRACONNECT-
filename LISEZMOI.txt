@@ -1,0 +1,5 @@
+Dossier des images de TerraConnect.
+
+Mets ici les photos (plantes, maladies...).
+Dans une page de frontoffice/ ou backoffice/, utilise :
+<img src="../images/nom-de-image.jpg" alt="Description">

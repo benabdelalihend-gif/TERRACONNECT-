@@ -7,7 +7,7 @@ git init
 git add .
 git commit -m "chore: projet TerraConnect de départ"
 git branch -M main
-git remote add origin https://github.com/TON-COMPTE/terraconnect.git
+git remote add origin https://github.com/TON-COMPTE/terraconnectprime.git
 git push -u origin main
 ```
 

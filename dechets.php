@@ -19,14 +19,19 @@ Auth::exigerUtilisateur();
 <aside class="sidebar">
         <a class="logo" href="plantes.html"><img src="../logo.png" alt="Logo TerraConnect"><span>TerraConnect</span></a>
         <nav>
-            <a class="lien" href="plantes.html"><i class="fa-solid fa-virus"></i> Déclarer une plante malade</a>
+            <a class="lien" href="../php/index.php?action=plantes"><i class="fa-solid fa-virus"></i> Déclarer une plante malade</a>
+            <a class="lien" href="../php/index.php?action=suivi"><i class="fa-solid fa-calendar-check"></i> Suivi du traitement</a>
             <a class="lien" href="plantations.html"><i class="fa-solid fa-seedling"></i> Plantations</a>
             <a class="lien" href="conseils.html"><i class="fa-solid fa-lightbulb"></i> Conseils</a>
             <a class="lien actif" href="dechets.php"><i class="fa-solid fa-recycle"></i> Déchets</a>
             <a class="lien" href="naissances.html"><i class="fa-solid fa-paw"></i> Naissances</a>
+            <a class="lien" href="../php/index.php?action=profil"><i class="fa-solid fa-user"></i> Mon profil</a>
             <a class="lien" href="../php/index.php?action=parametres"><i class="fa-solid fa-gear"></i> Paramètres</a>
         </nav>
-        <div class="deconnexion"><a class="lien" href="#"><i class="fa-solid fa-right-from-bracket"></i> Déconnexion</a></div>
+        <div class="deconnexion">
+            <?php if (Auth::estAdmin()): ?><a class="lien" href="../backoffice/dechets/index.php"><i class="fa-solid fa-user-shield"></i> Administration</a><?php endif; ?>
+            <form action="../php/index.php?action=logout" method="post"><?= Csrf::field() ?><button type="submit" class="lien" style="background:none;border:0;cursor:pointer;font:inherit;color:inherit;"><i class="fa-solid fa-right-from-bracket"></i> Déconnexion</button></form>
+        </div>
     </aside>
 
     <div class="contenu">

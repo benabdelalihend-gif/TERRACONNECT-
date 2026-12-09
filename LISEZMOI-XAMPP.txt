@@ -8,7 +8,7 @@ INSTALLATION RAPIDE (XAMPP)
    le mode d'emploi des traitements. Les utilisateurs et les declarations existantes ne sont pas touches.
    (Necessite MariaDB, fourni avec XAMPP.)
 4. (rien d'autre a faire)
-5. Ouvrir : http://localhost/terraconnect/php/index.php
+5. Ouvrir : http://localhost/terraconnectprime/php/index.php
 
 COMPTE ADMIN (Back Office) : dans XAMPP > Shell
       cd C:\xampp\htdocs\terraconnect\php
@@ -36,8 +36,8 @@ Installation (apres l'etape 3 ci-dessus) :
   b) facultatif : importer modules/dechets/sql/donnees-demo.sql (5 dechets + 5 lots d'exemple)
 
 Adresses :
-  Utilisateur    : http://localhost/terraconnect/frontoffice/dechets.php
-  Administrateur : http://localhost/terraconnect/backoffice/dechets/index.php
+  Utilisateur    : http://localhost/terraconnectprime/frontoffice/dechets.php
+  Administrateur : http://localhost/terraconnectprime/backoffice/dechets/index.php
 Le Back Office dechets exige un compte ADMIN (voir plus haut). Pour une demonstration sans compte,
 mettre DECHETS_PROTEGER_BACKOFFICE a false dans modules/dechets/config/auth.php.
 Documentation complete : modules/dechets/README.md
