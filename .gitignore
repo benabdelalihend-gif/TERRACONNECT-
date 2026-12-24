@@ -7,3 +7,6 @@ php/uploads/*
 .idea/
 .DS_Store
 Thumbs.db
+
+.env
+node_modules/

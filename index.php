@@ -1,5 +1,4 @@
 <?php
 declare(strict_types=1);
-require_once __DIR__ . '/../../modules/dechets/config/bootstrap.php';
-Auth::exigerAdmin();
-(new BackCategorieController())->index();
+$office = 'front';
+require __DIR__ . '/includes/office.php';
