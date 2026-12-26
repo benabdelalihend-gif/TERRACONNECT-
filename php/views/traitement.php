@@ -20,6 +20,8 @@ $did = (int) $d['id'];
 ?>
 <div class="sante">
 
+<?php if (!empty($flash)): ?><div class="msg msg-<?= $flash[0] === 'ok' ? 'ok' : 'err' ?>"><?= $h($flash[1]) ?></div><?php endif; ?>
+
 <section class="s-hero">
     <div>
         <a class="retour-lien" href="index.php?action=plantes#liste"><i class="fa-solid fa-arrow-left"></i> Mes plantes</a>
@@ -120,7 +122,7 @@ $did = (int) $d['id'];
 <div class="cta-barre">
     <span>Prêt ? <b>Note l'évolution chaque jour</b> pour voir ta plante guérir.</span>
     <div class="cta-liens">
-        <a class="btn btn-sec" href="index.php?action=diagnostic&amp;id=<?= $did ?>"><i class="fa-solid fa-arrow-left"></i> Changer de maladie</a>
+        <a class="btn btn-sec" data-confirm="Changer de maladie ? Le suivi actuel sera effacé et recommencera au jour 1, comme une nouvelle déclaration." href="index.php?action=diagnostic&amp;id=<?= $did ?>"><i class="fa-solid fa-arrow-left"></i> Changer de maladie</a>
         <a class="btn" href="index.php?action=suivi&amp;id=<?= $did ?>"><i class="fa-solid fa-calendar-check"></i> Commencer le suivi</a>
     </div>
 </div>

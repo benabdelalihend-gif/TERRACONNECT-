@@ -40,7 +40,7 @@ final class SuiviController
             return ["Déclaration introuvable."];
         }
         $jour = $this->suivis->prochainJour((int) $d['id']);
-        $date = trim((string) ($post['date_suivi'] ?? '')) ?: date('Y-m-d');
+        $date = date('Y-m-d');   // un suivi = aujourd'hui, jamais une date choisie par l'utilisateur (un seul suivi par jour)
         $etat = (string) ($post['etat'] ?? '');
         $note = trim((string) ($post['note'] ?? ''));
         $traite = !empty($post['traite']);
@@ -57,7 +57,14 @@ final class SuiviController
         if ($errors) {
             return $errors;
         }
-        $this->suivis->insert((int) $d['id'], $jour, $date, $etat, $traite, $note);
+        try {
+            $this->suivis->insert((int) $d['id'], $jour, $date, $etat, $traite, $note);
+        } catch (PDOException $e) {
+            if ($e->getCode() === '23000') {   // doublon (double clic, deux onglets) bloqué par la base
+                return ["Tu as déjà enregistré le suivi d'aujourd'hui. Reviens demain pour le suivant."];
+            }
+            throw $e;
+        }
         // S5 : le statut de la déclaration suit le suivi
         if ($etat === 'guerie') {
             $this->decl->setStatut((int) $d['id'], 'guerie');

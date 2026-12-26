@@ -137,19 +137,32 @@
   function filtres() {
     var barre = $('.filtres');
     if (!barre) return;
-    barre.addEventListener('click', function (e) {
-      var b = e.target.closest ? e.target.closest('button[data-filtre]') : null;
-      if (!b) return;
-      var f = b.getAttribute('data-filtre');
-      $$('button', barre).forEach(function (x) { x.classList.toggle('on', x === b); });
+    function appliquer(f) {
+      $$('button[data-filtre]', barre).forEach(function (x) { x.classList.toggle('on', x.getAttribute('data-filtre') === f); });
+      $$('.s-kpi[data-kpi]').forEach(function (k) { k.classList.toggle('on', f !== 'tous' && k.getAttribute('data-kpi') === f); });
       var n = 0;
       $$('.pl').forEach(function (c) {
-        var ok = f === 'tous' || c.getAttribute('data-statut') === f;
+        var ok = f === 'tous' || (f === 'urgent' ? c.hasAttribute('data-urgent') : c.getAttribute('data-statut') === f);
         c.hidden = !ok;
         if (ok) n++;
       });
       var v = $('#aucun-filtre');
       if (v) v.hidden = n !== 0;
+    }
+    barre.addEventListener('click', function (e) {
+      var b = e.target.closest ? e.target.closest('button[data-filtre]') : null;
+      if (!b) return;
+      appliquer(b.getAttribute('data-filtre'));
+    });
+    // Les 4 chiffres du haut sont des raccourcis vers ces filtres
+    $$('.s-kpi[data-kpi]').forEach(function (k) {
+      k.addEventListener('click', function (e) {
+        e.preventDefault();
+        var f = k.getAttribute('data-kpi');
+        appliquer(k.classList.contains('on') ? 'tous' : f);
+        var l = document.getElementById('liste');
+        if (l && l.scrollIntoView) l.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      });
     });
   }
 
@@ -158,6 +171,16 @@
     document.addEventListener('submit', function (e) {
       var m = e.target && e.target.getAttribute ? e.target.getAttribute('data-confirm') : null;
       if (m && !window.confirm(m)) e.preventDefault();
+    });
+    document.addEventListener('change', function (e) {   // « Modifier » : un clic sur une photo de maladie enregistre le choix
+      var r = e.target;
+      if (r && r.name === 'maladie_slug' && r.type === 'radio' && r.form) {
+        if (r.form.requestSubmit) r.form.requestSubmit(); else r.form.submit();
+      }
+    });
+    document.addEventListener('click', function (e) {   // liens avec confirmation (ex. « Changer de maladie »)
+      var a = e.target && e.target.closest ? e.target.closest('a[data-confirm]') : null;
+      if (a && !window.confirm(a.getAttribute('data-confirm'))) e.preventDefault();
     });
   }
 

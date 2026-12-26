@@ -1,9 +1,12 @@
 <?php
 declare(strict_types=1);
 
+require_once __DIR__ . '/../models/Preferences.php';
+
 require_once __DIR__ . '/../models/ReglesMetier.php';
 require_once __DIR__ . '/../models/DeclarationModel.php';
 require_once __DIR__ . '/../models/MaladieModel.php';
+require_once __DIR__ . '/../models/SuiviModel.php';
 
 /**
  * Contrôleur des déclarations de plantes malades (Front Office + Back Office).
@@ -47,10 +50,14 @@ final class DeclarationController
     private DeclarationModel $decl;
     private MaladieModel $maladies;
 
+    private SuiviModel $suivis;
+    private bool $suiviReinitialise = false;
+
     public function __construct(PDO $db)
     {
         $this->decl = new DeclarationModel($db);
         $this->maladies = new MaladieModel($db);
+        $this->suivis = new SuiviModel($db);
     }
 
     // ------------------------------------------------------------------ outils
@@ -100,11 +107,12 @@ final class DeclarationController
     }
 
     /** Valeurs par défaut du formulaire de déclaration. */
-    public function formDefaults(): array
+    public function formDefaults(array $prefs = []): array
     {
+        $lieu = Preferences::lieuPour((string) ($prefs['exploitation'] ?? ''));   // Paramètres > Type d'exploitation
         return [
             'plante' => '', 'plante_autre' => '', 'plantation' => '', 'date' => date('Y-m-d'), 'jours' => '',
-            'lieu' => self::LIEUX[0], 'expo' => self::EXPOS[0], 'arrosage' => self::ARROSAGES[0], 'meteo' => self::METEOS[0],
+            'lieu' => in_array($lieu, self::LIEUX, true) ? $lieu : self::LIEUX[0], 'expo' => self::EXPOS[0], 'arrosage' => self::ARROSAGES[0], 'meteo' => self::METEOS[0],
             'partie' => [], 'sympt' => [], 'voisines' => false, 'isolee' => false, 'traitee' => false,
             'gravite' => 3, 'details' => '',
         ];
@@ -312,7 +320,32 @@ final class DeclarationController
 
     // ------------------------------------------------------------------ diagnostic + statut
 
-    /** Enregistre la maladie choisie (R7 : elle doit appartenir à la plante). */
+    /** Maladies proposées pour la plante d'une déclaration (liste déroulante de « Modifier »). */
+    public function maladiesDeLaPlante(array $row): array
+    {
+        return $this->maladies->all('', (string) $row['plante_slug']);
+    }
+
+    /** « Modifier » > maladie : csrf + R7, puis même logique que le diagnostic (autre maladie => le suivi recommence). @return ?string erreur */
+    public function changeDisease(User $user, int $id, array $post): ?string
+    {
+        if (!$this->csrfOk($post['csrf_token'] ?? null)) {
+            return "Jeton de sécurité invalide. Réessaie.";
+        }
+        $slug = (string) ($post['maladie_slug'] ?? '');
+        if (!$this->setDisease($user, $id, $slug)) {
+            return "Choisis une maladie de la liste (elle doit correspondre à ta plante).";
+        }
+        return null;
+    }
+
+    /** Vrai si le dernier setDisease() a changé de maladie et remis le suivi à zéro. */
+    public function suiviReinitialise(): bool
+    {
+        return $this->suiviReinitialise;
+    }
+
+    /** Enregistre la maladie choisie (R7 : elle doit appartenir à la plante). Une autre maladie remet le suivi à zéro. */
     public function setDisease(User $user, int $id, string $slug): bool
     {
         $row = $this->decl->find($id, $user->getId());
@@ -320,7 +353,13 @@ final class DeclarationController
         if (!$row || !$maladie || $maladie['plante_slug'] !== $row['plante_slug']) {
             return false;
         }
-        $this->decl->setMaladie($id, $user->getId(), (int) $maladie['id']);
+        $this->suiviReinitialise = false;
+        if ($row['maladie_id'] !== null && (int) $row['maladie_id'] !== (int) $maladie['id']) {
+            $this->decl->changerMaladie($id, $user->getId(), (int) $maladie['id']);   // autre maladie => le suivi recommence
+            $this->suiviReinitialise = true;
+        } else {
+            $this->decl->setMaladie($id, $user->getId(), (int) $maladie['id']);
+        }
         return true;
     }
 
@@ -335,7 +374,9 @@ final class DeclarationController
             return "Déclaration introuvable.";
         }
         $vers = (string) ($post['statut'] ?? '');
-        $err = ReglesMetier::verifierTransition((string) $row['statut'], $vers, $row['maladie_id'] !== null, false);
+        $histo = $this->suivis->listForDeclaration((int) $row['id']);
+        $dernierEtat = $histo ? (string) end($histo)['etat'] : null;
+        $err = ReglesMetier::verifierTransition((string) $row['statut'], $vers, $row['maladie_id'] !== null, false, $dernierEtat);
         if ($err === null) {
             $this->decl->setStatut((int) $row['id'], $vers);
         }

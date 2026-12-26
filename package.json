@@ -1,0 +1,9 @@
+{
+  "name": "terraconnect-conseil",
+  "version": "1.0.0",
+  "private": true,
+  "description": "TerraConnect Conseil with a domain-limited TerraBot assistant",
+  "scripts": {
+    "start": "node server.js"
+  }
+}

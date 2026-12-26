@@ -63,7 +63,7 @@ final class ReglesMetier
     }
 
     /** R8 + R9 : le changement de statut est-il autorisé ? Retourne null si OK, sinon le message. */
-    public static function verifierTransition(string $de, string $vers, bool $aUneMaladie, bool $admin): ?string
+    public static function verifierTransition(string $de, string $vers, bool $aUneMaladie, bool $admin, ?string $dernierEtat = null): ?string
     {
         if (!isset(self::STATUTS[$vers])) {
             return 'Statut invalide.';
@@ -75,6 +75,9 @@ final class ReglesMetier
             return "Choisis d'abord la maladie (diagnostic) avant de commencer le traitement.";           // R9
         }
         $autorises = ['a_traiter' => ['en_traitement'], 'en_traitement' => ['guerie'], 'guerie' => []];
+        if ($dernierEtat !== 'guerie') {
+            $autorises['guerie'] = ['en_traitement'];       // « Marquer guérie » par erreur : on peut reprendre le suivi
+        }
         if ($admin) {
             $autorises['guerie'] = ['en_traitement'];       // l'admin peut rouvrir une déclaration
             $autorises['en_traitement'][] = 'a_traiter';
@@ -140,7 +143,7 @@ final class ReglesMetier
             }
         }
         if ($dateDejaSuivie || $jourExiste) {
-            $errors[] = "Un suivi existe déjà pour cette date.";                                           // S4
+            $errors[] = "Tu as déjà enregistré le suivi d'aujourd'hui. Reviens demain pour le suivant.";                                           // S4
         }
         return $errors;
     }

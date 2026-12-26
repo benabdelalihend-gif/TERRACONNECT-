@@ -22,7 +22,8 @@ if (isset($_SESSION['last_activity']) && (time() - $_SESSION['last_activity']) >
     session_start();
     $sessionExpired = true;
 }
-if (!empty($_SESSION['user_id'])) {
+// Le sondage automatique de la cloche ne prolonge pas la session (sinon elle n'expirerait jamais).
+if (!empty($_SESSION['user_id']) && ($_GET['action'] ?? '') !== 'api_notifications') {
     $_SESSION['last_activity'] = time();
 }
 
@@ -49,6 +50,7 @@ require_once __DIR__ . '/controllers/DeclarationController.php';
 require_once __DIR__ . '/controllers/MaladieController.php';
 require_once __DIR__ . '/controllers/SuiviController.php';
 require_once __DIR__ . '/controllers/SettingsController.php';
+require_once __DIR__ . '/controllers/MessageController.php';
 
 $db = getDatabase();
 $authController = new AuthController($db);
@@ -56,6 +58,7 @@ $declarationController = new DeclarationController($db);
 $maladieController = new MaladieController($db);
 $suiviController = new SuiviController($db);
 $settingsController = new SettingsController($db); // crée la table user_settings si besoin
+$messageController = new MessageController($db);     // crée les tables messages et notif_lues si besoin
 
 // Message « flash » : affiché une seule fois après une redirection
 function flash(string $type, string $text): void
@@ -320,7 +323,7 @@ switch ($action) {
         $user = $authController->requireLogin();
         $csrfToken = $authController->getCsrfToken();
         $errors = [];
-        $old = $declarationController->formDefaults();
+        $old = $declarationController->formDefaults($settingsController->get($user));
         if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             $form = (string) ($_POST['form'] ?? '');
             if ($form === 'delete') {                                   // DELETE
@@ -331,6 +334,10 @@ switch ($action) {
             if ($form === 'statut') {                                   // changement de statut (règles R8, R9)
                 $err = $declarationController->changeStatus($user, $_POST);
                 flash($err === null ? 'ok' : 'err', $err ?? 'Statut mis à jour.');
+                if (($_POST['retour'] ?? '') === 'suivi') {              // bouton « Reprendre le suivi »
+                    header('Location: index.php?action=suivi&id=' . (int) ($_POST['id'] ?? 0));
+                    exit;
+                }
                 header('Location: index.php?action=plantes#liste');
                 exit;
             }
@@ -366,7 +373,18 @@ switch ($action) {
         }
         $errors = [];
         $old = $declarationController->formValues($row);
-        if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+        $maladiesPlante = $declarationController->maladiesDeLaPlante($row);
+        if ($_SERVER['REQUEST_METHOD'] === 'POST' && ($_POST['form'] ?? '') === 'maladie') {   // changer la maladie
+            $err = $declarationController->changeDisease($user, $id, $_POST);
+            if ($err === null) {
+                flash('ok', $declarationController->suiviReinitialise()
+                    ? 'Maladie changée : le suivi recommence au jour 1, comme une nouvelle déclaration.'
+                    : 'Maladie enregistrée.');
+                header('Location: index.php?action=traitement&id=' . $id);
+                exit;
+            }
+            $errors = [$err];
+        } elseif ($_SERVER['REQUEST_METHOD'] === 'POST') {
             $errors = $declarationController->update($user, $id, $_POST, $_FILES);
             if (!$errors) {
                 flash('ok', 'Ta déclaration a bien été modifiée.');
@@ -414,6 +432,7 @@ switch ($action) {
             header('Location: index.php?action=diagnostic&id=' . $id);
             exit;
         }
+        $flash = takeFlash();
         $emojis = [];
         foreach (DeclarationController::PLANTES as $nom => [$emoji, $slug]) {
             $emojis[$slug] = $emoji;
@@ -456,6 +475,13 @@ switch ($action) {
         header('Location: ../frontoffice/diagnostic.html#' . rawurlencode((string) $d['plante_slug']));
         exit;
 
+    case 'diagnostic_retour':
+        // « Retour à la déclaration » depuis la page de diagnostic : formulaire de modification de la déclaration en cours
+        $authController->requireLogin();
+        $id = (int) ($_SESSION['pending_declaration'] ?? 0);
+        header('Location: ' . ($id > 0 ? 'index.php?action=plante_edit&id=' . $id : 'index.php?action=plantes'));
+        exit;
+
     case 'diagnostic_choix':
         // Clic sur « C'est ma plante » : la maladie est enregistrée, puis on ouvre le TRAITEMENT
         // (mode d'emploi, conseils d'utilisation du médicament, bouton vers le suivi)
@@ -464,17 +490,108 @@ switch ($action) {
         $slug = (string) ($_GET['slug'] ?? '');
         if ($id > 0 && $declarationController->setDisease($user, $id, $slug)) {
             $_SESSION['last_declared'] = $id;
+            if ($declarationController->suiviReinitialise()) {
+                flash('ok', 'Maladie changée : le suivi recommence au jour 1, comme une nouvelle déclaration.');
+            }
             header('Location: index.php?action=traitement&id=' . $id);
             exit;
         }
         header('Location: index.php?action=plantes');
         exit;
 
+    case 'api_notifications':                                            // JSON : cloche + enveloppe (toutes les pages)
+        header('Content-Type: application/json; charset=utf-8');
+        header('Cache-Control: no-store');
+        $user = $authController->currentUser();
+        if ($user === null) {
+            http_response_code(401);
+            echo json_encode(['erreur' => 'Connexion requise.']);
+            exit;
+        }
+        $authController->getCsrfToken();
+        echo json_encode($messageController->barre($user), JSON_UNESCAPED_UNICODE);
+        exit;
+
+    case 'api_notifications_lire':                                       // JSON : marquer une / toutes les notifications lues
+        header('Content-Type: application/json; charset=utf-8');
+        $user = $authController->currentUser();
+        if ($user === null || $_SERVER['REQUEST_METHOD'] !== 'POST') {
+            http_response_code($user === null ? 401 : 405);
+            echo json_encode(['erreur' => 'Requête refusée.']);
+            exit;
+        }
+        $ok = $messageController->marquerNotifsLues($user, $_POST);
+        http_response_code($ok ? 200 : 403);
+        echo json_encode(['ok' => $ok]);
+        exit;
+
+    case 'messages':                                                     // FRONT OFFICE : messagerie avec l'administration
+        $user = $authController->requireLogin();
+        $csrfToken = $authController->getCsrfToken();
+        if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+            if (($_POST['form'] ?? '') === 'repondre') {
+                $errs = $messageController->repondreUser($user, $_POST);
+                flash($errs ? 'err' : 'ok', $errs ? implode(' ', $errs) : 'Réponse envoyée.');
+                header('Location: index.php?action=messages&id=' . (int) ($_POST['racine'] ?? 0));
+                exit;
+            }
+            [$errs, $nouveau] = $messageController->nouveauUser($user, $_POST);
+            if ($errs) {
+                $old = ['sujet' => (string) ($_POST['sujet'] ?? ''), 'corps' => (string) ($_POST['corps'] ?? '')];
+                $errors = $errs;
+            } else {
+                flash('ok', 'Message envoyé à l\'administration.');
+                header('Location: index.php?action=messages&id=' . $nouveau);
+                exit;
+            }
+        }
+        $conversations = $messageController->conversationsUser($user);
+        $ouverte = isset($_GET['id']) ? $messageController->ouvrir($user, (int) $_GET['id']) : null;
+        $flash = takeFlash();
+        require __DIR__ . '/views/messages.php';
+        break;
+
+    case 'admin_messages':                                               // BACK OFFICE : messagerie
+        $user = $authController->requireRole('admin');
+        $csrfToken = $authController->getCsrfToken();
+        if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+            if (($_POST['form'] ?? '') === 'repondre') {
+                $errs = $messageController->repondreAdmin($user, $_POST);
+                flash($errs ? 'err' : 'ok', $errs ? implode(' ', $errs) : 'Réponse envoyée.');
+                header('Location: index.php?action=admin_messages&id=' . (int) ($_POST['racine'] ?? 0));
+                exit;
+            }
+            [$errs, $nb, $racine] = $messageController->nouveauAdmin($user, $_POST);
+            if ($errs) {
+                $old = ['destinataire' => (string) ($_POST['destinataire'] ?? ''), 'sujet' => (string) ($_POST['sujet'] ?? ''), 'corps' => (string) ($_POST['corps'] ?? '')];
+                $errors = $errs;
+            } else {
+                flash('ok', $nb > 1 ? "Annonce envoyée à $nb utilisateurs." : 'Message envoyé.');
+                header('Location: index.php?action=admin_messages' . ($racine ? '&id=' . $racine : ''));
+                exit;
+            }
+        }
+        $q = trim((string) ($_GET['q'] ?? ''));
+        $conversations = $messageController->conversationsAdmin($q);
+        $ouverte = isset($_GET['id']) ? $messageController->ouvrir($user, (int) $_GET['id']) : null;
+        $destinataires = $messageController->utilisateurs();
+        $flash = takeFlash();
+        require __DIR__ . '/views/admin_messages.php';
+        break;
+
     case 'logout':
         if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             $authController->logout($_POST);
+            header('Location: ../index.html');
+            exit;
         }
-        header('Location: ../index.html');
+        // GET (lien « Déconnexion » des pages statiques) : page de confirmation avec jeton CSRF
+        $csrf = htmlspecialchars($authController->getCsrfToken(), ENT_QUOTES, 'UTF-8');
+        echo '<!DOCTYPE html><html lang="fr"><head><meta charset="UTF-8"><title>Déconnexion</title>'
+           . '<link rel="stylesheet" href="../css/style.css"></head><body style="display:grid;place-items:center;min-height:100vh">'
+           . '<form method="post" action="index.php?action=logout" style="text-align:center">'
+           . '<p>Voulez-vous vous déconnecter ?</p><input type="hidden" name="csrf_token" value="' . $csrf . '">'
+           . '<button type="submit" class="bouton">Se déconnecter</button> <a href="index.php?action=plantes">Annuler</a></form></body></html>';
         exit;
 
     default:

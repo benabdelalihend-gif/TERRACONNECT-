@@ -18,6 +18,7 @@
 
     <div class="espace-actions">
         <a class="btn-login lien-btn" href="index.php?action=plantes"><i class="fa-solid fa-seedling"></i> Mes plantes</a>
+        <a class="btn-login lien-btn" href="meteo.php"><i class="fa-solid fa-cloud-sun"></i> Météo agricole</a>
         <?php if ($user->getRole() === 'admin'): ?>
             <a class="btn-login lien-btn" href="index.php?action=admin_home"><i class="fa-solid fa-user-shield"></i> Administration</a>
         <?php endif; ?>

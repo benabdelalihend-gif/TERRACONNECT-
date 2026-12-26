@@ -1,0 +1,19 @@
+Baseline: archive navigation corrigée + correctif de persistance.
+Fichiers hors module météo vérifiés identiques : 365.
+Modifiés : 8. Ajoutés : 4. Supprimés : 0.
+
+Modifiés :
+modules/meteo/README.md
+modules/meteo/assets/meteo.css
+modules/meteo/assets/meteo.js
+modules/meteo/includes/office.php
+modules/meteo/includes/repository.php
+modules/meteo/includes/views.php
+modules/meteo/tests/integration.php
+modules/meteo/tests/unit.php
+
+Ajoutés :
+modules/meteo/docs/VERSION_OPTIMISEE.md
+modules/meteo/includes/dashboard.php
+modules/meteo/includes/dashboard_view.php
+modules/meteo/includes/icons.php

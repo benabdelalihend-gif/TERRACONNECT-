@@ -102,7 +102,7 @@ require __DIR__ . '/partials/front_top.php';
                         <div class="pm-txt"><b>Canal</b><small>Où recevoir les notifications.</small></div>
                         <div class="pm-ctl"><?= $seg('canal', SettingsModel::CANAUX, $settings['canal']) ?></div>
                     </div>
-                    <p class="note-bas"><i class="fa-solid fa-circle-info"></i> Tes choix sont enregistrés ; l'envoi automatique des rappels sera branché dans une prochaine version.</p>
+                    <p class="note-bas"><i class="fa-solid fa-circle-info"></i> Ces choix s'appliquent à la cloche <i class="fa-regular fa-bell"></i> de la barre du haut. Avec « Par e-mail », un e-mail est envoyé à l'adresse de ton compte en plus de la cloche.</p>
                 </section>
 
                 <!-- EXPLOITATION -->

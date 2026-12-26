@@ -7,6 +7,7 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
     <link rel="stylesheet" href="css/style.css">
     <link rel="stylesheet" href="css/accueil.css">
+    <script src="js/accent.js"></script>
 </head>
 <body class="landing">
 <header class="nav-haut">
@@ -46,6 +47,7 @@
         <a class="serv" href="frontoffice/plantes.html"><div class="ico"><i class="fa-solid fa-flask"></i></div><h3>Traitements adaptés</h3><p>Médicament, dose et mode d'emploi pour chaque maladie.</p><span>En savoir plus →</span></a>
         <a class="serv" href="frontoffice/plantes.html"><div class="ico"><i class="fa-solid fa-calendar-check"></i></div><h3>Suivi jour par jour</h3><p>Coche chaque traitement et vois la plante guérir.</p><span>En savoir plus →</span></a>
         <a class="serv" href="frontoffice/plantes.html"><div class="ico"><i class="fa-solid fa-lightbulb"></i></div><h3>Conseils</h3><p>Des conseils pratiques pour une agriculture durable.</p><span>En savoir plus →</span></a>
+        <a class="serv" href="php/meteo.php"><div class="ico"><i class="fa-solid fa-cloud-sun"></i></div><h3>Météo agricole</h3><p>Consulte tes prévisions et planifie tes interventions.</p><span>En savoir plus →</span></a>
         <a class="serv" href="frontoffice/plantes.html"><div class="ico"><i class="fa-solid fa-chart-line"></i></div><h3>Statistiques</h3><p>Visualise l'évolution de tes plantes et de tes cas.</p><span>En savoir plus →</span></a>
     </div>
 </section>
@@ -82,7 +84,7 @@
     </div>
 </section>
 
-<section class="bande" id="parcours" style="background:#f3f9ee">
+<section class="bande" id="parcours" style="background:var(--c-f3f9ee,#f3f9ee)">
     <p class="sur-titre">COMMENT ÇA MARCHE</p><h2>De la plante malade à la plante guérie, en 4 étapes</h2>
     <div class="etapes-l">
         <div class="etape-l"><div class="num"><i class="fa-solid fa-camera"></i></div><h3>1. Déclare</h3><p>Choisis ta plante, ajoute une photo et décris ce que tu vois.</p></div>
@@ -164,7 +166,7 @@
 <footer class="pied" id="contact">
     <div><a class="logo" href="index.html"><img src="logo.png" alt="Logo"><span>TerraConnect</span></a><p>La plateforme intelligente pour une agriculture durable.</p></div>
     <div><h4>Liens rapides</h4><a href="#accueil">Accueil</a><a href="#services">Services</a><a href="#maladies">Maladies</a><a href="#apropos">À propos</a></div>
-    <div><h4>Espace membre</h4><a href="frontoffice/plantes.html">Déclarer une plante malade</a><a href="frontoffice/suivi.html">Suivi</a></div>
+    <div><h4>Espace membre</h4><a href="frontoffice/plantes.html">Déclarer une plante malade</a><a href="frontoffice/suivi.html">Suivi du traitement</a><a href="plantations/plantations.php">Plantations</a><a href="plantations/suivi.php">Suivi agricole</a></div>
     <div><h4>Contact</h4><a href="#"><i class="fa-solid fa-envelope"></i> contact@terraconnect.tn</a><a href="#"><i class="fa-solid fa-location-dot"></i> Tunis, Tunisie</a></div>
     <p class="copy">© 2026 TerraConnect - Tous droits réservés</p>
 </footer>

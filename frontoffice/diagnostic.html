@@ -8,31 +8,26 @@
     <link rel="stylesheet" href="../css/style.css">
     <link rel="stylesheet" href="../css/sante.css">
     <script src="../js/theme.js"></script>
+    <script src="../js/topbar.js" defer></script>
 </head>
 <body>
-<aside class="sidebar">
-        <a class="logo" href="plantes.html"><img src="../logo.png" alt="Logo TerraConnect"><span>TerraConnect</span></a>
-        <nav>
-            <a class="lien actif" href="plantes.html"><i class="fa-solid fa-virus"></i> Déclarer une plante malade</a>
-            <a class="lien" href="suivi.html"><i class="fa-solid fa-calendar-check"></i> Suivi du traitement</a>
-            <a class="lien" href="plantations.html"><i class="fa-solid fa-seedling"></i> Plantations</a>
-            <a class="lien" href="conseils.html"><i class="fa-solid fa-lightbulb"></i> Conseils</a>
-            <a class="lien" href="dechets.html"><i class="fa-solid fa-recycle"></i> Déchets</a>
-            <a class="lien" href="naissances.html"><i class="fa-solid fa-paw"></i> Naissances</a>
-            <a class="lien" href="profil.html"><i class="fa-solid fa-user"></i> Mon profil</a>
-            <a class="lien" href="../php/index.php?action=parametres"><i class="fa-solid fa-gear"></i> Paramètres</a>
-        </nav>
-        <div class="deconnexion">
-            <a class="lien" href="../backoffice/declarations.html"><i class="fa-solid fa-user-shield"></i> Administration</a>
-            <a class="lien" href="connexion.html"><i class="fa-solid fa-right-from-bracket"></i> Déconnexion</a></div>
-    </aside>
+<aside class="sidebar" data-actif="plantes"></aside>
+    <script src="../js/menu.js"></script>
     <div class="contenu">
     <header class="topbar">
         <form class="recherche" action="plantes.html" method="get"><i class="fa-solid fa-magnifying-glass"></i><input type="search" name="q" placeholder="Rechercher une plante, une maladie..." aria-label="Rechercher"></form>
         <div class="topbar-droite">
-            <a class="ico-btn" href="suivi.html" title="Alertes"><i class="fa-regular fa-bell"></i><b>3</b></a>
-            <a class="ico-btn" href="conseils.html" title="Messages"><i class="fa-regular fa-envelope"></i><b>1</b></a>
-            <a class="profil-mini" href="profil.html"><span class="avatar c1">AB</span><span>Mon profil</span></a>
+            <a class="ico-btn" href="suivi.html" title="Alertes" data-tb="notif"><i class="fa-regular fa-bell"></i><b hidden></b></a>
+            <a class="ico-btn" href="../php/index.php?action=messages" title="Messages" data-tb="msg"><i class="fa-regular fa-envelope"></i><b hidden></b></a>
+            <div class="profil-menu">
+                <button type="button" class="profil-mini" id="profilBtn" aria-haspopup="true" aria-expanded="false" aria-controls="profilListe"><span class="avatar c1">ME</span><span>Mon compte</span><i class="fa-solid fa-chevron-down pl-fleche"></i></button>
+                <div class="profil-liste" id="profilListe" role="menu" hidden>
+                    <a role="menuitem" href="../php/index.php?action=profil"><i class="fa-solid fa-user"></i> Mon profil</a>
+                    <a role="menuitem" href="../php/index.php?action=parametres"><i class="fa-solid fa-gear"></i> Paramètres</a>
+                    <a role="menuitem" href="../php/index.php?action=plantes"><i class="fa-solid fa-virus"></i> Mes plantes</a>
+                    <a role="menuitem" class="pl-sortie" href="../php/index.php?action=logout" style="color:#a63d2f"><i class="fa-solid fa-right-from-bracket" style="color:#a63d2f"></i> Déconnexion</a>
+                </div>
+            </div>
         </div>
     </header>
 
@@ -40,7 +35,7 @@
 <div class="sante">
 <section class="s-hero">
     <div>
-        <a class="retour-lien" href="plantes.html"><i class="fa-solid fa-arrow-left"></i> Retour à la déclaration</a>
+        <a class="retour-lien" href="../php/index.php?action=diagnostic_retour"><i class="fa-solid fa-arrow-left"></i> Retour à la déclaration</a>
         <h1>Quelle photo ressemble à ta plante ?</h1>
         <p>Voici les maladies les plus fréquentes de la plante que tu as choisie. Clique sur la photo la plus proche pour obtenir le traitement.</p>
     </div>
@@ -421,12 +416,13 @@
         </div>
     </section>
 </div>
-<div class="astuce"><i class="fa-solid fa-circle-question"></i><div><b>Aucune photo ne ressemble ?</b>Pas de panique : consulte la page <a href="conseils.html"><u>Conseils</u></a> ou envoie ta photo à un expert.</div></div>
-<div class="cta-barre"><span>Tu t'es trompé de plante ? <b>Reviens modifier ta déclaration.</b></span><div class="cta-liens"><a class="btn btn-sec" href="plantes.html"><i class="fa-solid fa-arrow-left"></i> Retour à la déclaration</a></div></div>
+<div class="astuce"><i class="fa-solid fa-circle-question"></i><div><b>Aucune photo ne ressemble ?</b>Pas de panique : consulte la page <a href="conseils.php"><u>Conseils</u></a> ou envoie ta photo à un expert.</div></div>
+<div class="cta-barre"><span>Tu t'es trompé de plante ? <b>Reviens modifier ta déclaration.</b></span><div class="cta-liens"><a class="btn btn-sec" href="../php/index.php?action=diagnostic_retour"><i class="fa-solid fa-arrow-left"></i> Retour à la déclaration</a></div></div>
 </div>
 </main>
 
 <footer>© 2026 TerraConnect - Agriculture durable</footer>
     </div>
+<script src="../js/menu-profil.js" defer></script>
 </body>
 </html>

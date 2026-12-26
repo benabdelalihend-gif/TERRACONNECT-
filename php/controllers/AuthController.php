@@ -186,17 +186,20 @@ final class AuthController
      * Lu en direct dans la base : un nouveau compte apparaît donc automatiquement.
      * @return array<int, array{id:int,username:string,role:string,created_at:string,nb:int}>
      */
-    public function communaute(string $role = '', string $q = '', ?User $viewer = null): array
+    public function communaute(string $role = '', string $q = '', ?User $viewer = null, bool $adminVoitTout = true): array
     {
-        $sql = 'SELECT u.id, u.username, u.email, u.role, u.created_at, u.photo,
+        $sql = 'SELECT u.id, u.username, u.email, u.role, u.created_at, u.photo, s.region, s.exploitation, s.cultures,
                        (SELECT COUNT(*) FROM declarations d WHERE d.user_id = u.id) AS nb
                 FROM users u
                 LEFT JOIN user_settings s ON s.user_id = u.id WHERE 1=1';
         $p = [];
-        if ($viewer !== null && $viewer->getRole() !== 'admin') {
+        if ($viewer !== null && ($viewer->getRole() !== 'admin' || !$adminVoitTout)) {
             // Paramètres > Confidentialité : un profil privé n'apparaît pas dans la communauté (sauf pour son propriétaire)
-            $sql .= ' AND (s.profil_public IS NULL OR s.profil_public = 1 OR u.id = :moi)';
-            $p['moi'] = $viewer->getId();
+            // (propriétaire : il voit son propre profil, sauf sur la page Communauté où $adminVoitTout = false)
+            $sql .= ' AND (s.profil_public IS NULL OR s.profil_public = 1' . ($adminVoitTout ? ' OR u.id = :moi' : '') . ')';
+            if ($adminVoitTout) {
+                $p['moi'] = $viewer->getId();
+            }
         }
         if (in_array($role, ['admin', 'user'], true)) {
             $sql .= ' AND u.role = :r';

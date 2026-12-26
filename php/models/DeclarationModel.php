@@ -108,6 +108,21 @@ final class DeclarationModel
                  ->execute(['m' => $maladieId, 'id' => $id, 'uid' => $userId]);
     }
 
+    /** Autre maladie choisie : le suivi recommence comme pour une nouvelle déclaration (suivis effacés, statut « À traiter »). */
+    public function changerMaladie(int $id, int $userId, int $maladieId): void
+    {
+        $this->db->beginTransaction();
+        try {
+            $this->db->prepare("UPDATE declarations SET maladie_id = :m, statut = 'a_traiter' WHERE id = :id AND user_id = :uid")
+                     ->execute(['m' => $maladieId, 'id' => $id, 'uid' => $userId]);
+            $this->db->prepare('DELETE FROM suivis WHERE declaration_id = :id')->execute(['id' => $id]);
+            $this->db->commit();
+        } catch (Throwable $e) {
+            $this->db->rollBack();
+            throw $e;
+        }
+    }
+
     public function setStatut(int $id, string $statut): void
     {
         $this->db->prepare('UPDATE declarations SET statut = :s WHERE id = :id')->execute(['s' => $statut, 'id' => $id]);

@@ -27,8 +27,13 @@ $today = date('Y-m-d');
         <div class="form-group full">
             <label>Choisis ta plante</label>
             <div class="plantes-choix">
-                <?php foreach (DeclarationController::PLANTES as $nom => [$emoji, $slug]): ?>
-                    <label class="p-card"><input type="radio" name="plante" value="<?= $h($nom) ?>" id="p-<?= $h($slug) ?>" required<?= $checked($old['plante'] === $nom) ?>><span><em><?= $emoji ?></em><?= $h($nom) ?></span></label>
+                <?php
+                // Paramètres > Mes cultures principales : elles passent en premier, marquées d'une étoile
+                $__pf = isset($settingsController, $user) ? $settingsController->get($user) : SettingsModel::DEFAULTS;
+                $__plantes = DeclarationController::PLANTES;
+                uksort($__plantes, fn($a, $b) => (int) Preferences::aimeSlug($__plantes[$b][1], $__pf) <=> (int) Preferences::aimeSlug($__plantes[$a][1], $__pf));
+                foreach ($__plantes as $nom => [$emoji, $slug]): ?>
+                    <label class="p-card"><input type="radio" name="plante" value="<?= $h($nom) ?>" id="p-<?= $h($slug) ?>" required<?= $checked($old['plante'] === $nom) ?>><span><em><?= $emoji ?></em><?= $h($nom) ?><?= Preferences::aimeSlug($slug, $__pf) ? ' <b class="fav-etoile" title="Une de mes cultures">★</b>' : '' ?></span></label>
                 <?php endforeach; ?>
             </div>
         </div>

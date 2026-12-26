@@ -18,9 +18,19 @@ require __DIR__ . '/partials/front_top.php';
 </section>
 
 <section class="carte">
+    <h2><i class="fa-solid fa-bug"></i> Maladie de la plante</h2>
+    <?php if ($errors && ($_POST['form'] ?? '') === 'maladie'): ?><div class="msg msg-err"><?php foreach ($errors as $e): ?><div><?= $h($e) ?></div><?php endforeach; ?></div><?php endif; ?>
+    <p class="sous">
+        <?php if ($row['maladie']): ?>Maladie actuelle : <b><?= $h((string) $row['maladie']) ?></b>. <?php endif; ?>
+        Tu t'es trompé de maladie ? Ouvre la page de diagnostic et choisis la bonne photo : le traitement change et le suivi <b>recommence au jour 1</b>.
+    </p>
+    <a class="btn" href="index.php?action=diagnostic&amp;id=<?= (int) $row['id'] ?>"<?= $row['maladie_id'] !== null ? ' data-confirm="Changer de maladie ? Le suivi actuel sera effacé et recommencera au jour 1."' : '' ?>><i class="fa-solid fa-images"></i> Choisir une autre maladie</a>
+</section>
+
+<section class="carte">
     <h2>Informations de la déclaration</h2>
     <p class="sous">Tu peux laisser la photo vide pour garder l'ancienne.</p>
-    <?php if ($errors): ?><div class="msg msg-err"><?php foreach ($errors as $e): ?><div><?= $h($e) ?></div><?php endforeach; ?></div><?php endif; ?>
+    <?php if ($errors && ($_POST['form'] ?? '') !== 'maladie'): ?><div class="msg msg-err"><?php foreach ($errors as $e): ?><div><?= $h($e) ?></div><?php endforeach; ?></div><?php endif; ?>
     <?php if ($row['maladie']): ?><div class="msg msg-info">Maladie actuelle : <b><?= $h((string) $row['maladie']) ?></b>. Si tu changes de plante, tu devras refaire le diagnostic.</div><?php endif; ?>
     <?php
     $formAction = 'index.php?action=plante_edit&id=' . (int) $row['id'];

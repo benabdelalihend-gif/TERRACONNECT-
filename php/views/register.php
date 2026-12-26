@@ -8,6 +8,7 @@
     <link rel="stylesheet" href="../css/style.css">
     <link rel="stylesheet" href="assets/auth.css">
     <link rel="stylesheet" href="../css/auth-moderne.css?v=<?= (int) @filemtime(__DIR__ . '/../../css/auth-moderne.css') ?>">
+    <script src="../js/accent.js"></script>
 </head>
 <body class="login-page">
 

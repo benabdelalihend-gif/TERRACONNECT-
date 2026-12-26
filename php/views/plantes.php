@@ -64,10 +64,10 @@ $statutsBadge = ['a_traiter' => 'badge at', 'en_traitement' => 'badge', 'guerie'
     <?php if ($deleted): ?><div class="msg msg-info">La déclaration a été supprimée.</div><?php endif; ?>
 
     <div class="s-kpis">
-        <div class="s-kpi"><div class="ic"><i class="fa-solid fa-leaf"></i></div><div><b><?= (int) $nb['tous'] ?></b><small>Plantes déclarées</small></div></div>
-        <div class="s-kpi rouge"><div class="ic"><i class="fa-solid fa-triangle-exclamation"></i></div><div><b><?= $nbUrgentes ?></b><small>Cas urgents</small></div></div>
-        <div class="s-kpi orange"><div class="ic"><i class="fa-solid fa-prescription-bottle-medical"></i></div><div><b><?= (int) $nb['en_traitement'] ?></b><small>En traitement</small></div></div>
-        <div class="s-kpi vert"><div class="ic"><i class="fa-solid fa-heart-pulse"></i></div><div><b><?= (int) $nb['guerie'] ?></b><small>Guéries</small></div></div>
+        <a class="s-kpi" href="#liste" data-kpi="tous"><div class="ic"><i class="fa-solid fa-leaf"></i></div><div><b><?= (int) $nb['tous'] ?></b><small>Plantes déclarées</small></div></a>
+        <a class="s-kpi rouge" href="#liste" data-kpi="urgent"><div class="ic"><i class="fa-solid fa-triangle-exclamation"></i></div><div><b><?= $nbUrgentes ?></b><small>Cas urgents</small></div></a>
+        <a class="s-kpi orange" href="#liste" data-kpi="en_traitement"><div class="ic"><i class="fa-solid fa-prescription-bottle-medical"></i></div><div><b><?= (int) $nb['en_traitement'] ?></b><small>En traitement</small></div></a>
+        <a class="s-kpi vert" href="#liste" data-kpi="guerie"><div class="ic"><i class="fa-solid fa-heart-pulse"></i></div><div><b><?= (int) $nb['guerie'] ?></b><small>Guéries</small></div></a>
     </div>
 
     <div class="carte">
@@ -101,7 +101,7 @@ $statutsBadge = ['a_traiter' => 'badge at', 'en_traitement' => 'badge', 'guerie'
             $etapesNoms = ['Déclarée', 'Diagnostic', 'Traitement', 'Guérie'];
             $suivant = ['a_traiter' => ['en_traitement', 'Démarrer le traitement', 'fa-play'], 'en_traitement' => ['guerie', 'Marquer guérie', 'fa-check']][$d['statut']] ?? null;
             ?>
-            <article class="pl" data-statut="<?= $h($filtre) ?>">
+            <article class="pl" data-statut="<?= $h($filtre) ?>"<?= $u['label'] === 'Urgente' ? ' data-urgent="1"' : '' ?>>
                 <div class="pl-photo">
                     <?php if ($d['photo']): ?><img src="uploads/<?= $h(basename((string) $d['photo'])) ?>" alt="Photo de <?= $h((string) $d['plante']) ?>" loading="lazy"><?php else: ?><span><?= $h($emoji) ?></span><?php endif; ?>
                     <span class="pl-urg" style="background:<?= $h($u['color']) ?>"><i class="fa-solid fa-circle-exclamation"></i> <?= $h($u['label']) ?></span>
@@ -145,8 +145,8 @@ $statutsBadge = ['a_traiter' => 'badge at', 'en_traitement' => 'badge', 'guerie'
                                 <button type="submit" class="btn-sec" style="background:transparent;color:inherit;border:1px solid var(--bord);box-shadow:none;padding:8px 12px;font-size:13px;border-radius:10px"><i class="fa-solid <?= $h($suivant[2]) ?>"></i> <?= $h($suivant[1]) ?></button>
                             </form>
                         <?php endif; ?>
-                        <a class="ib push" title="Voir le diagnostic" aria-label="Voir le diagnostic" href="index.php?action=diagnostic&amp;id=<?= $did ?>"><i class="fa-solid fa-eye"></i></a>
-                        <a class="ib" title="Modifier" aria-label="Modifier" href="index.php?action=plante_edit&amp;id=<?= $did ?>"><i class="fa-solid fa-pen"></i></a>
+                        <a class="ib push" title="Voir le diagnostic" aria-label="Voir le diagnostic" href="index.php?action=traitement&amp;id=<?= $did ?>"><i class="fa-solid fa-eye"></i></a>
+                        <a class="ib" title="Modifier" aria-label="Modifier" href="index.php?action=diagnostic&amp;id=<?= $did ?>"><i class="fa-solid fa-pen"></i></a>
                         <form action="index.php?action=plantes" method="post" data-confirm="Supprimer cette déclaration ? Son suivi sera perdu.">
                             <input type="hidden" name="csrf_token" value="<?= $h($csrfToken) ?>">
                             <input type="hidden" name="form" value="delete">

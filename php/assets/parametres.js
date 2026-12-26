@@ -11,6 +11,7 @@
     store('tc_theme', form.dataset.theme);
     store('tc_taille', form.dataset.taille);
     store('tc_accent', form.dataset.accent);
+    if (window.tcApplyAccent) { window.tcApplyAccent(form.dataset.accent); }
   }
 
   /* --- Onglets --- */
@@ -35,6 +36,7 @@
     d.setAttribute('data-theme', t);
     d.setAttribute('data-taille', form.elements.taille.value);
     d.setAttribute('data-accent', form.elements.accent.value);
+    if (window.tcApplyAccent) { window.tcApplyAccent(form.elements.accent.value); }
   }
 
   /* --- Barre d'enregistrement : visible dès qu'on modifie quelque chose --- */

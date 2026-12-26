@@ -492,6 +492,7 @@ CREATE TABLE IF NOT EXISTS suivis (
     note VARCHAR(255) NOT NULL DEFAULT '',
     created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
     UNIQUE KEY uq_suivi_jour (declaration_id, jour),
+    UNIQUE KEY uq_suivi_date (declaration_id, date_suivi),
     INDEX idx_suivi_decl (declaration_id),
     CONSTRAINT fk_suivi_decl FOREIGN KEY (declaration_id) REFERENCES declarations(id) ON DELETE CASCADE
 ) ENGINE=InnoDB;

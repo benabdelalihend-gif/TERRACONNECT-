@@ -1,0 +1,843 @@
+/* ==========================================
+   TerraConnect - Animations CSS Avancées
+   ========================================== */
+
+body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    margin: 0;
+    padding: 0;
+    overflow-x: hidden;
+    background-color: var(--c-e8f3df,#E8F3DF);
+    color: #1e293b;
+}
+
+/* Apparition fluide de la carte principale */
+@keyframes cardEntrance {
+    0% {
+        opacity: 0;
+        transform: translateY(35px) scale(0.96);
+    }
+    100% {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+/* Lévitation douce de l'emoji */
+@keyframes floatEmoji {
+    0%, 100% {
+        transform: translateY(0px) rotate(0deg);
+    }
+    50% {
+        transform: translateY(-8px) rotate(2deg);
+    }
+}
+
+/* Apparition en cascade des étapes */
+@keyframes stepSlideIn {
+    0% {
+        opacity: 0;
+        transform: translateX(-25px);
+    }
+    100% {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+/* Remplissage de la barre de cycle de valorisation */
+@keyframes progressFill {
+    0% {
+        width: 0%;
+    }
+    100% {
+        width: 100%;
+    }
+}
+
+/* Pulsation du badge de validation */
+@keyframes pulseBadge {
+    0%, 100% {
+        transform: scale(1);
+    }
+    50% {
+        transform: scale(1.05);
+    }
+}
+
+.terra-card {
+    background-color: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 1.25rem;
+    box-shadow: 0 20px 35px -10px rgba(15, 23, 42, 0.12);
+    animation: cardEntrance 0.65s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.emoji-float {
+    animation: floatEmoji 3s ease-in-out infinite;
+    display: inline-block;
+}
+
+.badge-pulse {
+    animation: pulseBadge 2s infinite ease-in-out;
+}
+
+.step-item {
+    opacity: 0;
+    animation: stepSlideIn 0.55s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.step-item:hover {
+    transform: translateX(6px);
+    box-shadow: 0 6px 16px -4px rgba(15, 23, 42, 0.08);
+}
+
+.step-1 { animation-delay: 0.2s; }
+.step-2 { animation-delay: 0.4s; }
+.step-3 { animation-delay: 0.6s; }
+
+.cycle-bar {
+    animation: progressFill 1.8s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.terra-input {
+    width: 100%;
+    padding: 0.65rem 0.9rem;
+    font-size: 0.875rem;
+    color: #0f172a;
+    border: 1px solid #cbd5e1;
+    border-radius: 0.75rem;
+    outline: none;
+    transition: border-color 0.2s ease;
+}
+
+.terra-input:focus {
+    border-color: var(--c-276749,#276749);
+}
+
+/* ==========================================
+   Décoration & animation : feuilles qui volent
+   ========================================== */
+.tc-leaves-layer {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    overflow: hidden;
+    z-index: 5;
+}
+
+@keyframes tcLeafFly {
+    0% {
+        transform: translate3d(0, -40px, 0) rotate(0deg);
+        opacity: 0;
+    }
+    12% {
+        opacity: 0.75;
+    }
+    50% {
+        transform: translate3d(var(--tc-drift, 45px), 48vh, 0) rotate(155deg);
+        opacity: 0.7;
+    }
+    88% {
+        opacity: 0.6;
+    }
+    100% {
+        transform: translate3d(calc(var(--tc-drift, 45px) * -0.45), 105vh, 0) rotate(320deg);
+        opacity: 0;
+    }
+}
+
+.tc-leaf {
+    position: absolute;
+    top: -40px;
+    width: 24px;
+    height: 24px;
+    will-change: transform, opacity;
+    animation-name: tcLeafFly;
+    animation-timing-function: ease-in-out;
+    animation-iteration-count: infinite;
+    filter: drop-shadow(0 2px 4px rgba(var(--rgb-39-103-73,39,103,73), 0.12));
+}
+
+.tc-leaf svg {
+    width: 24px;
+    height: 24px;
+    max-width: 100%;
+    max-height: 100%;
+    display: block;
+}
+
+/* ==========================================
+   Hero Bannière & Bouton Enregistrer Animé
+   ========================================== */
+.tc-hero-banner {
+    background:
+        radial-gradient(circle at 12% 18%, rgba(var(--rgb-139-191-101,139,191,101), 0.24), transparent 42%),
+        radial-gradient(circle at 88% 82%, rgba(var(--rgb-39-103-73,39,103,73), 0.12), transparent 45%),
+        linear-gradient(135deg, var(--c-e8f3df,#E8F3DF) 0%, var(--c-f6fbf2,#f6fbf2) 52%, var(--c-e6f4ea,#e6f4ea) 100%);
+}
+
+.tc-hero-highlight {
+    color: var(--c-276749,#276749);
+    position: relative;
+    display: inline-block;
+}
+
+.tc-hero-highlight::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 2px;
+    height: 7px;
+    border-radius: 999px;
+    background: rgba(var(--rgb-139-191-101,139,191,101), 0.42);
+    z-index: -1;
+}
+
+@keyframes tcPulseGlow {
+    0%, 100% {
+        box-shadow: 0 10px 24px -6px rgba(var(--rgb-39-103-73,39,103,73), 0.42), 0 0 0 0 rgba(var(--rgb-139-191-101,139,191,101), 0.55);
+    }
+    50% {
+        box-shadow: 0 14px 28px -6px rgba(var(--rgb-39-103-73,39,103,73), 0.52), 0 0 0 8px rgba(var(--rgb-139-191-101,139,191,101), 0);
+    }
+}
+
+@keyframes tcShineSweep {
+    0% {
+        transform: translateX(-140%) skewX(-22deg);
+    }
+    55%, 100% {
+        transform: translateX(260%) skewX(-22deg);
+    }
+}
+
+@keyframes tcSpinSlow {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+
+.tc-btn-enregistrer {
+    position: relative;
+    overflow: hidden;
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    background: linear-gradient(135deg, var(--c-276749,#276749) 0%, var(--c-1e523a,#1e523a) 100%);
+    color: #ffffff;
+    font-weight: 700;
+    font-size: 0.925rem;
+    padding: 0.85rem 1.5rem;
+    border-radius: 0.9rem;
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    animation: tcPulseGlow 2.6s ease-in-out infinite;
+    transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), background 0.25s ease;
+}
+
+.tc-btn-enregistrer:hover {
+    transform: translateY(-3px) scale(1.02);
+    background: linear-gradient(135deg, var(--c-2e7a56,#2e7a56) 0%, var(--c-276749,#276749) 100%);
+}
+
+.tc-btn-enregistrer:active {
+    transform: translateY(0) scale(0.98);
+}
+
+.tc-btn-shine {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 45%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.35), transparent);
+    animation: tcShineSweep 3.4s ease-in-out infinite;
+    pointer-events: none;
+}
+
+.tc-btn-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    transition: transform 0.35s ease;
+}
+
+.tc-btn-enregistrer:hover .tc-btn-icon {
+    animation: tcSpinSlow 1.4s linear infinite;
+}
+
+.tc-btn-arrow {
+    font-size: 0.8rem;
+    transition: transform 0.25s ease;
+}
+
+.tc-btn-enregistrer:hover .tc-btn-arrow {
+    transform: translateX(4px);
+}
+
+.tc-mini-kpi {
+    background: rgba(255, 255, 255, 0.86);
+    border: 1px solid var(--c-d5e4cf,#d5e4cf);
+    border-radius: 0.85rem;
+    padding: 0.65rem 0.8rem;
+    display: flex;
+    flex-direction: column;
+    transition: transform 0.2s ease, border-color 0.2s ease;
+}
+
+.tc-mini-kpi:hover {
+    transform: translateY(-2px);
+    border-color: var(--c-8bbf65,#8BBF65);
+}
+
+.tc-mini-kpi-val {
+    font-size: 1rem;
+    font-weight: 800;
+    color: var(--c-276749,#276749);
+    line-height: 1.2;
+}
+
+.tc-mini-kpi-lbl {
+    font-size: 0.7rem;
+    font-weight: 600;
+    color: var(--c-607568,#607568);
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    margin-top: 2px;
+}
+
+.tc-filiere-card {
+    background: rgba(255, 255, 255, 0.92);
+    backdrop-filter: blur(8px);
+    border: 1px solid var(--c-cbd9c8,#cbd9c8);
+    box-shadow: 0 14px 30px -12px rgba(var(--rgb-39-103-73,39,103,73), 0.15);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.tc-filiere-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 20px 36px -14px rgba(var(--rgb-39-103-73,39,103,73), 0.22);
+}
+
+.tc-bar-anim {
+    transition: width 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* ==========================================
+   Animation Globale Feuilles & Carte Cycle
+   ========================================== */
+.tc-leaves-layer {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    overflow: hidden;
+    z-index: 5;
+}
+
+@keyframes tcLeafFly {
+    0% {
+        transform: translate3d(0, -40px, 0) rotate(0deg);
+        opacity: 0;
+    }
+    12% {
+        opacity: 0.75;
+    }
+    50% {
+        transform: translate3d(var(--tc-drift, 45px), 48vh, 0) rotate(155deg);
+        opacity: 0.7;
+    }
+    88% {
+        opacity: 0.6;
+    }
+    100% {
+        transform: translate3d(calc(var(--tc-drift, 45px) * -0.45), 105vh, 0) rotate(320deg);
+        opacity: 0;
+    }
+}
+
+.tc-leaf {
+    position: absolute;
+    top: -40px;
+    width: 24px;
+    height: 24px;
+    will-change: transform, opacity;
+    animation-name: tcLeafFly;
+    animation-timing-function: ease-in-out;
+    animation-iteration-count: infinite;
+    filter: drop-shadow(0 2px 4px rgba(var(--rgb-39-103-73,39,103,73), 0.12));
+}
+
+.tc-leaf svg {
+    width: 24px;
+    height: 24px;
+    max-width: 100%;
+    max-height: 100%;
+    display: block;
+}
+
+.tc-cycle-showcase {
+    background: rgba(255, 255, 255, 0.94);
+    border: 1px solid var(--c-cbd9c8,#cbd9c8);
+    box-shadow: 0 14px 30px -12px rgba(var(--rgb-39-103-73,39,103,73), 0.16);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.tc-cycle-showcase:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 20px 36px -14px rgba(var(--rgb-39-103-73,39,103,73), 0.24);
+}
+
+.tc-cycle-stage {
+    border-radius: 1rem;
+    overflow: hidden;
+    border: 1px solid var(--c-d5e5ce,#d5e5ce);
+}
+
+.tc-cycle-svg {
+    width: 100%;
+    height: auto;
+    display: block;
+}
+
+@keyframes tcOrbitSpin {
+    0% { transform: translate(180px, 105px) rotate(0deg); }
+    100% { transform: translate(180px, 105px) rotate(360deg); }
+}
+
+@keyframes tcSproutBreathe {
+    0%, 100% { transform: translate(180px, 164px) scale(1) rotate(0deg); }
+    50% { transform: translate(180px, 164px) scale(1.04) rotate(2deg); }
+}
+
+@keyframes tcSunPulse {
+    0%, 100% { transform: scale(1); opacity: 0.28; }
+    50% { transform: scale(1.16); opacity: 0.45; }
+}
+
+.tc-orbit-ring {
+    transform-origin: 0 0;
+    animation: tcOrbitSpin 18s linear infinite;
+}
+
+.tc-sprout-main {
+    transform-origin: 0 0;
+    animation: tcSproutBreathe 3.8s ease-in-out infinite;
+}
+
+.tc-sun-halo {
+    transform-origin: 304px 48px;
+    animation: tcSunPulse 3.2s ease-in-out infinite;
+}
+
+.tc-cycle-pill {
+    background: var(--c-f4faf0,#f4faf0);
+    border: 1px solid var(--c-d7e7cf,#d7e7cf);
+    border-radius: 0.75rem;
+    padding: 0.5rem 0.4rem;
+    font-size: 0.72rem;
+    font-weight: 700;
+    color: var(--c-254333,#254333);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.25rem;
+}
+
+/* ==========================================
+   Animations Globales Boutons & Formulaires
+   ========================================== */
+@keyframes tcBtnRippleHover {
+    0% {
+        transform: translateX(-130%) skewX(-20deg);
+    }
+    100% {
+        transform: translateX(240%) skewX(-20deg);
+    }
+}
+
+@keyframes tcFormEntrance {
+    0% {
+        opacity: 0;
+        transform: translateY(18px) scale(0.985);
+    }
+    100% {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+@keyframes tcFieldPop {
+    0% {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+    100% {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Animation sur tous les boutons et liens d'action */
+button,
+.btn,
+a[class*="bg-[var(--c-276749,#276749)]"],
+a[class*="bg-slate-900"],
+a[class*="bg-slate-100"],
+a[class*="bg-rose-50"],
+a[class*="bg-[var(--c-e8f3df,#E8F3DF)]"] {
+    position: relative;
+    overflow: hidden;
+    transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1),
+                box-shadow 0.25s ease,
+                background-color 0.22s ease,
+                border-color 0.22s ease,
+                color 0.22s ease;
+    will-change: transform;
+}
+
+button::after,
+.btn::after,
+a[class*="bg-[var(--c-276749,#276749)]"]::after,
+a[class*="bg-slate-900"]::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 42%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.28), transparent);
+    transform: translateX(-140%) skewX(-20deg);
+    pointer-events: none;
+}
+
+button:hover::after,
+.btn:hover::after,
+a[class*="bg-[var(--c-276749,#276749)]"]:hover::after,
+a[class*="bg-slate-900"]:hover::after {
+    animation: tcBtnRippleHover 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+button:hover,
+.btn:hover,
+a[class*="bg-[var(--c-276749,#276749)]"]:hover,
+a[class*="bg-slate-900"]:hover,
+a[class*="bg-slate-100"]:hover,
+a[class*="bg-rose-50"]:hover,
+a[class*="bg-[var(--c-e8f3df,#E8F3DF)]"]:hover {
+    transform: translateY(-2px) scale(1.015);
+    box-shadow: 0 8px 18px -6px rgba(var(--rgb-39-103-73,39,103,73), 0.28);
+}
+
+button:active,
+.btn:active,
+a[class*="bg-[var(--c-276749,#276749)]"]:active,
+a[class*="bg-slate-900"]:active,
+a[class*="bg-slate-100"]:active,
+a[class*="bg-rose-50"]:active,
+a[class*="bg-[var(--c-e8f3df,#E8F3DF)]"]:active {
+    transform: translateY(0) scale(0.975);
+}
+
+/* Animation d'apparition et d'interaction des formulaires */
+form {
+    animation: tcFormEntrance 0.5s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+form .form-group,
+form > div {
+    animation: tcFieldPop 0.42s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+form .form-group:nth-child(1), form > div:nth-child(1) { animation-delay: 0.05s; }
+form .form-group:nth-child(2), form > div:nth-child(2) { animation-delay: 0.10s; }
+form .form-group:nth-child(3), form > div:nth-child(3) { animation-delay: 0.15s; }
+form .form-group:nth-child(4), form > div:nth-child(4) { animation-delay: 0.20s; }
+form .form-group:nth-child(5), form > div:nth-child(5) { animation-delay: 0.25s; }
+form .form-group:nth-child(6), form > div:nth-child(6) { animation-delay: 0.30s; }
+
+input,
+select,
+textarea,
+.terra-input {
+    transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1),
+                border-color 0.22s ease,
+                box-shadow 0.25s ease,
+                background-color 0.22s ease;
+}
+
+input:hover,
+select:hover,
+textarea:hover,
+.terra-input:hover {
+    border-color: var(--c-8bbf65,#8BBF65);
+}
+
+input:focus,
+select:focus,
+textarea:focus,
+.terra-input:focus {
+    outline: none;
+    transform: translateY(-1px);
+    border-color: var(--c-276749,#276749);
+    box-shadow: 0 0 0 4px rgba(var(--rgb-139-191-101,139,191,101), 0.25), 0 6px 14px -6px rgba(var(--rgb-39-103-73,39,103,73), 0.2);
+}
+
+/* ==========================================================================
+   Animations Avancées Tout le Site & Spécialement Formulaires (v10)
+   ========================================================================== */
+
+@keyframes tcFormAppear {
+    0% {
+        opacity: 0;
+        transform: translateY(24px) scale(0.975);
+        filter: blur(2px);
+    }
+    70% {
+        opacity: 1;
+        filter: blur(0);
+    }
+    100% {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+        filter: blur(0);
+    }
+}
+
+@keyframes tcFormBorderFlow {
+    0% {
+        background-position: 0% 50%;
+    }
+    50% {
+        background-position: 100% 50%;
+    }
+    100% {
+        background-position: 0% 50%;
+    }
+}
+
+@keyframes tcFieldCascade {
+    0% {
+        opacity: 0;
+        transform: translateX(-12px) translateY(8px);
+    }
+    100% {
+        opacity: 1;
+        transform: translateX(0) translateY(0);
+    }
+}
+
+@keyframes tcInputActivePulse {
+    0%, 100% {
+        box-shadow: 0 0 0 3px rgba(var(--rgb-139-191-101,139,191,101), 0.28), 0 8px 20px -8px rgba(var(--rgb-39-103-73,39,103,73), 0.25);
+    }
+    50% {
+        box-shadow: 0 0 0 5px rgba(var(--rgb-139-191-101,139,191,101), 0.16), 0 10px 24px -8px rgba(var(--rgb-39-103-73,39,103,73), 0.32);
+    }
+}
+
+@keyframes tcLabelFloat {
+    0% { transform: translateY(0); }
+    50% { transform: translateY(-2px); color: var(--c-276749,#276749); }
+    100% { transform: translateY(0); }
+}
+
+@keyframes tcCardHoverFloat {
+    0%, 100% { transform: translateY(-4px); }
+    50% { transform: translateY(-7px); }
+}
+
+@keyframes tcBadgeBreathe {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.05); }
+}
+
+@keyframes tcRowSlideIn {
+    0% {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+    100% {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes tcSubmitLaunch {
+    0% { transform: scale(1); }
+    40% { transform: scale(0.96); }
+    75% { transform: scale(1.03); }
+    100% { transform: scale(1); }
+}
+
+/* --- Formulaires : mise en valeur et animation riche --- */
+form {
+    position: relative;
+    animation: tcFormAppear 0.6s cubic-bezier(0.22, 1, 0.36, 1) both;
+    border-radius: 1rem;
+    transition: box-shadow 0.35s ease, transform 0.35s ease;
+}
+
+form::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 6%;
+    right: 6%;
+    height: 3px;
+    border-radius: 999px;
+    background: linear-gradient(90deg, var(--c-276749,#276749), var(--c-8bbf65,#8BBF65), var(--c-34d399,#34D399), var(--c-8bbf65,#8BBF65), var(--c-276749,#276749));
+    background-size: 240% 100%;
+    animation: tcFormBorderFlow 5s ease infinite;
+    opacity: 0.85;
+    pointer-events: none;
+}
+
+form:focus-within {
+    box-shadow: 0 20px 42px -18px rgba(var(--rgb-39-103-73,39,103,73), 0.26);
+}
+
+form .form-group,
+form > div,
+form fieldset {
+    animation: tcFieldCascade 0.48s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+form > div:nth-child(1) { animation-delay: 0.06s; }
+form > div:nth-child(2) { animation-delay: 0.12s; }
+form > div:nth-child(3) { animation-delay: 0.18s; }
+form > div:nth-child(4) { animation-delay: 0.24s; }
+form > div:nth-child(5) { animation-delay: 0.30s; }
+form > div:nth-child(6) { animation-delay: 0.36s; }
+form > div:nth-child(7) { animation-delay: 0.42s; }
+form > div:nth-child(8) { animation-delay: 0.48s; }
+
+form label {
+    transition: color 0.25s ease, transform 0.25s ease;
+    display: inline-block;
+}
+
+form > div:focus-within > label,
+.form-group:focus-within > label {
+    color: var(--c-276749,#276749);
+    transform: translateX(3px);
+}
+
+input:not([type="checkbox"]):not([type="radio"]):not([type="hidden"]),
+select,
+textarea,
+.terra-input {
+    transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1),
+                border-color 0.24s ease,
+                box-shadow 0.28s ease,
+                background-color 0.24s ease !important;
+}
+
+input:not([type="checkbox"]):not([type="radio"]):not([type="hidden"]):hover,
+select:hover,
+textarea:hover,
+.terra-input:hover {
+    border-color: var(--c-8bbf65,#8BBF65) !important;
+    transform: translateY(-1px);
+    background-color: #fcfffb;
+}
+
+input:not([type="checkbox"]):not([type="radio"]):not([type="hidden"]):focus,
+select:focus,
+textarea:focus,
+.terra-input:focus {
+    outline: none !important;
+    border-color: var(--c-276749,#276749) !important;
+    background-color: #ffffff !important;
+    transform: translateY(-2px) scale(1.008);
+    animation: tcInputActivePulse 2.4s ease-in-out infinite;
+}
+
+input[type="checkbox"],
+input[type="radio"] {
+    transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), accent-color 0.2s ease;
+    cursor: pointer;
+}
+
+input[type="checkbox"]:hover,
+input[type="radio"]:hover {
+    transform: scale(1.18);
+}
+
+input[type="checkbox"]:checked,
+input[type="radio"]:checked {
+    animation: tcSubmitLaunch 0.32s ease;
+}
+
+form button[type="submit"],
+form input[type="submit"] {
+    animation: tcBadgeBreathe 3.6s ease-in-out infinite;
+}
+
+form button[type="submit"]:hover,
+form input[type="submit"]:hover {
+    animation: tcSubmitLaunch 0.45s ease;
+}
+
+/* --- Animations sur l'ensemble du site (cartes, liens, tableaux, badges) --- */
+section,
+article,
+.card,
+[class*="rounded-2xl"],
+[class*="rounded-3xl"] {
+    transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.3s ease;
+}
+
+header a,
+nav a {
+    position: relative;
+    transition: color 0.22s ease, transform 0.22s ease;
+}
+
+header a:hover,
+nav a:hover {
+    transform: translateY(-1px);
+}
+
+table tbody tr {
+    animation: tcRowSlideIn 0.4s cubic-bezier(0.22, 1, 0.36, 1) both;
+    transition: background-color 0.2s ease, transform 0.2s ease;
+}
+
+table tbody tr:hover {
+    transform: translateX(3px);
+}
+
+span[class*="rounded-full"] {
+    transition: transform 0.25s ease;
+}
+
+span[class*="rounded-full"]:hover {
+    transform: scale(1.06);
+}
+
+/* Animation des feuilles désactivée */
+.tc-leaves-layer,.tc-leaf{display:none !important}
+
+
+/* ===== Couleurs d'accent : classes Tailwind à couleur fixe, rattachées au thème (Paramètres) ===== */
+html body [class~="text-[#276749]"] { color: var(--c-276749,#276749); }
+html body [class~="bg-[#E8F3DF]"] { background-color: var(--c-e8f3df,#e8f3df); }
+html body [class~="border-[#cbd9c8]"] { border-color: var(--c-cbd9c8,#cbd9c8); }
+html body [class~="bg-[#276749]"] { background-color: var(--c-276749,#276749); }
+html body [class~="text-[#254333]"] { color: var(--c-254333,#254333); }
+html body [class~="text-[#8BBF65]"] { color: var(--c-8bbf65,#8bbf65); }
+html body [class~="border-[#276749]"] { border-color: var(--c-276749,#276749); }
+html body [class~="border-[#8BBF65]/60"] { border-color: rgba(var(--rgb-139-191-101,139,191,101),0.6); }
+html body [class~="bg-[#E8F3DF]/60"] { background-color: rgba(var(--rgb-232-243-223,232,243,223),0.6); }
+html body [class~="bg-[#E8F3DF]/50"] { background-color: rgba(var(--rgb-232-243-223,232,243,223),0.5); }
+html body [class~="text-[#3d5a4a]"] { color: var(--c-3d5a4a,#3d5a4a); }
+html body [class~="text-[#1b3829]"] { color: var(--c-1b3829,#1b3829); }
+html body [class~="hover:text-[#276749]"]:hover { color: var(--c-276749,#276749); }
+html body [class~="hover:bg-[#1e523a]"]:hover { background-color: var(--c-1e523a,#1e523a); }

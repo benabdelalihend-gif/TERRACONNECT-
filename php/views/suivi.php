@@ -20,7 +20,20 @@ foreach ($declarations as $d) {
     elseif ($d['maladie_id'] !== null) { $nbSuivies++; }
     if ($hs && end($hs)['etat'] === 'aggrave' && $d['statut'] !== 'guerie') { $nbAlertes++; }
 }
-$premier = $declarations ? (int) $declarations[0]['id'] : 0;
+// Filtre choisi en cliquant sur un des 4 chiffres : en_suivi | gueries | aggravent | enregistres ('' = toutes les plantes)
+$filtre = (string) ($_GET['filtre'] ?? '');
+if (!in_array($filtre, ['en_suivi', 'gueries', 'aggravent', 'enregistres'], true)) { $filtre = ''; }
+$liste = array_values(array_filter($declarations, function (array $d) use ($filtre, $historiques): bool {
+    $hs = $historiques[(int) $d['id']] ?? [];
+    return match ($filtre) {
+        'en_suivi' => $d['statut'] !== 'guerie' && $d['maladie_id'] !== null,
+        'gueries' => $d['statut'] === 'guerie',
+        'aggravent' => $d['statut'] !== 'guerie' && $hs && end($hs)['etat'] === 'aggrave',
+        default => true,
+    };
+}));
+$titresFiltre = ['en_suivi' => 'Plantes en suivi', 'gueries' => 'Plantes guéries', 'aggravent' => "Plantes qui s'aggravent", 'enregistres' => 'Tous les suivis enregistrés'];
+$premier = $liste ? (int) $liste[0]['id'] : 0;
 $actif = $selection > 0 ? $selection : $premier;
 ?>
 <div class="sante">
@@ -50,21 +63,54 @@ $actif = $selection > 0 ? $selection : $premier;
 <?php else: ?>
 
 <div class="s-kpis">
-    <div class="s-kpi orange"><div class="ic"><i class="fa-solid fa-prescription-bottle-medical"></i></div><div><b><?= $nbSuivies ?></b><small>Plantes en suivi</small></div></div>
-    <div class="s-kpi vert"><div class="ic"><i class="fa-solid fa-heart-pulse"></i></div><div><b><?= $nbGueries ?></b><small>Guéries</small></div></div>
-    <div class="s-kpi rouge"><div class="ic"><i class="fa-solid fa-triangle-exclamation"></i></div><div><b><?= $nbAlertes ?></b><small>S'aggravent</small></div></div>
-    <div class="s-kpi"><div class="ic"><i class="fa-solid fa-clipboard-list"></i></div><div><b><?= $nbEnregistres ?></b><small>Suivis enregistrés</small></div></div>
+    <a class="s-kpi orange<?= $filtre === 'en_suivi' ? ' on' : '' ?>" href="index.php?action=suivi<?= $filtre === 'en_suivi' ? '' : '&amp;filtre=en_suivi' ?>"><div class="ic"><i class="fa-solid fa-prescription-bottle-medical"></i></div><div><b><?= $nbSuivies ?></b><small>Plantes en suivi</small></div></a>
+    <a class="s-kpi vert<?= $filtre === 'gueries' ? ' on' : '' ?>" href="index.php?action=suivi<?= $filtre === 'gueries' ? '' : '&amp;filtre=gueries' ?>"><div class="ic"><i class="fa-solid fa-heart-pulse"></i></div><div><b><?= $nbGueries ?></b><small>Guéries</small></div></a>
+    <a class="s-kpi rouge<?= $filtre === 'aggravent' ? ' on' : '' ?>" href="index.php?action=suivi<?= $filtre === 'aggravent' ? '' : '&amp;filtre=aggravent' ?>"><div class="ic"><i class="fa-solid fa-triangle-exclamation"></i></div><div><b><?= $nbAlertes ?></b><small>S'aggravent</small></div></a>
+    <a class="s-kpi<?= $filtre === 'enregistres' ? ' on' : '' ?>" href="index.php?action=suivi<?= $filtre === 'enregistres' ? '' : '&amp;filtre=enregistres' ?>"><div class="ic"><i class="fa-solid fa-clipboard-list"></i></div><div><b><?= $nbEnregistres ?></b><small>Suivis enregistrés</small></div></a>
 </div>
 
-<?php if (count($declarations) > 1): ?>
+<?php if ($filtre !== ''): ?>
+<p class="filtre-actif"><i class="fa-solid fa-filter"></i> <?= $h($titresFiltre[$filtre]) ?> · <a href="index.php?action=suivi">Voir toutes les plantes</a></p>
+<?php endif; ?>
+
+
+<?php if (count($liste) > 1 && $filtre !== 'enregistres'): ?>
 <nav class="onglets-plantes" aria-label="Mes plantes">
-    <?php foreach ($declarations as $d): ?>
+    <?php foreach ($liste as $d): ?>
         <a href="#plante-<?= (int) $d['id'] ?>"<?= (int) $d['id'] === $actif ? ' class="on"' : '' ?>><em><?= $h($emojis[(string) $d['plante_slug']] ?? '🌱') ?></em> <?= $h((string) $d['plante']) ?></a>
     <?php endforeach; ?>
 </nav>
 <?php endif; ?>
 
-<?php foreach ($declarations as $d): ?>
+<?php if ($filtre === 'enregistres'): ?>
+    <section class="carte suivi-carte"><div class="sv-corps">
+        <h3 style="margin-bottom:10px"><i class="fa-solid fa-clipboard-list"></i> Tous les suivis enregistrés</h3>
+        <?php $lignes = []; foreach ($declarations as $d) { foreach (($historiques[(int) $d['id']] ?? []) as $s) { $s['plante'] = $d['plante']; $s['did'] = $d['id']; $lignes[] = $s; } }
+              usort($lignes, fn($a, $b) => [$b['date_suivi'], $b['id']] <=> [$a['date_suivi'], $a['id']]); ?>
+        <?php if (!$lignes): ?>
+            <div class="msg msg-info">Aucun suivi enregistré pour le moment.</div>
+        <?php else: ?>
+        <div style="overflow-x:auto"><table class="histo-table" style="width:100%;border-collapse:collapse">
+            <thead><tr><th>Date</th><th>Plante</th><th>Jour</th><th>État</th><th>Traitement</th><th>Note</th></tr></thead>
+            <tbody>
+            <?php foreach ($lignes as $s): ?>
+                <tr>
+                    <td><?= $h(date('d/m/Y', strtotime((string) $s['date_suivi']))) ?></td>
+                    <td><a href="index.php?action=suivi&amp;id=<?= (int) $s['did'] ?>#plante-<?= (int) $s['did'] ?>"><?= $h((string) $s['plante']) ?></a></td>
+                    <td>Jour <?= (int) $s['jour'] ?></td>
+                    <td><span class="<?= $h($badgeEtat[$s['etat']] ?? 'badge') ?>"><?= $h(ReglesMetier::ETATS[$s['etat']]) ?></span></td>
+                    <td><?= (int) $s['traite'] === 1 ? 'Fait' : 'Non fait' ?></td>
+                    <td><?= $h((string) $s['note']) ?></td>
+                </tr>
+            <?php endforeach; ?>
+            </tbody></table></div>
+        <?php endif; ?>
+    </div></section>
+<?php elseif (!$liste): ?>
+    <div class="carte"><div class="vide"><i class="fa-solid fa-filter"></i><b>Aucune plante dans cette catégorie</b><a href="index.php?action=suivi">Voir toutes les plantes</a></div></div>
+<?php endif; ?>
+
+<?php if ($filtre !== 'enregistres'): foreach ($liste as $d): ?>
     <?php
     $did = (int) $d['id'];
     $emoji = $emojis[(string) $d['plante_slug']] ?? '🌱';
@@ -74,6 +120,8 @@ $actif = $selection > 0 ? $selection : $premier;
     $pct = $duree > 0 ? min(100, (int) round($nb * 100 / $duree)) : 0;
     $dernier = $nb ? end($histo) : null;
     $peutSaisir = $d['maladie_id'] !== null && $d['statut'] !== 'guerie' && $nb < $duree;
+    $dejaAujourdhui = false;                       // un seul suivi par jour
+    foreach ($histo as $s) { if ((string) $s['date_suivi'] === date('Y-m-d')) { $dejaAujourdhui = true; } }
     $parJour = [];
     foreach ($histo as $s) { $parJour[(int) $s['jour']] = (string) $s['etat']; }
     $couleurAnneau = $dernier && $dernier['etat'] === 'aggrave' ? 'var(--s-bad)' : 'var(--s-main)';
@@ -115,18 +163,22 @@ $actif = $selection > 0 ? $selection : $premier;
                 <?php endif; ?>
             <?php endif; ?>
 
+            <p style="margin:0 0 10px;font-size:13px"><a data-confirm="Changer de maladie ? Le suivi actuel sera effacé et recommencera au jour 1, comme une nouvelle déclaration." href="index.php?action=diagnostic&amp;id=<?= $did ?>"><i class="fa-solid fa-arrows-rotate"></i> Changer de maladie</a></p>
+
             <h3 style="margin-bottom:6px">Calendrier du traitement</h3>
             <div class="calendrier" aria-label="Calendrier des <?= $duree ?> jours de suivi">
                 <?php for ($j = 1; $j <= $duree; $j++): ?>
-                    <?php $c = $parJour[$j] ?? ($peutSaisir && $j === $nb + 1 ? 'prochain' : ''); ?>
+                    <?php $c = $parJour[$j] ?? ($peutSaisir && !$dejaAujourdhui && $j === $nb + 1 ? 'prochain' : ''); ?>
                     <span class="j <?= $h($c) ?>" title="Jour <?= $j ?><?= isset($parJour[$j]) ? ' : ' . $h(ReglesMetier::ETATS[$parJour[$j]]) : '' ?>"><?= $j ?></span>
                 <?php endfor; ?>
             </div>
             <div class="legende">
-                <span style="--c:var(--s-bad)">S'aggrave</span><span style="--c:#c9961a">Stable</span><span style="--c:#5fa043">S'améliore</span><span style="--c:var(--s-good)">Guérie</span>
+                <span style="--c:var(--s-bad)">S'aggrave</span><span style="--c:#c9961a">Stable</span><span style="--c:var(--c-5fa043,#5fa043)">S'améliore</span><span style="--c:var(--s-good)">Guérie</span>
             </div>
 
-            <?php if ($peutSaisir): ?>
+            <?php if ($peutSaisir && $dejaAujourdhui): ?>
+                <div class="msg msg-ok"><i class="fa-solid fa-circle-check"></i> Le suivi d'aujourd'hui est enregistré. Reviens demain pour le <b>jour <?= $nb + 1 ?></b> : un seul suivi par jour.</div>
+            <?php elseif ($peutSaisir): ?>
             <form class="sv-form" action="index.php?action=suivi" method="post">
                 <input type="hidden" name="csrf_token" value="<?= $h($csrfToken) ?>">
                 <input type="hidden" name="id" value="<?= $did ?>">
@@ -139,7 +191,7 @@ $actif = $selection > 0 ? $selection : $premier;
                         <label><input type="radio" name="etat" value="guerie"><span><i class="fa-solid <?= $iconesEtat['guerie'] ?>"></i>Guérie</span></label>
                     </div></div>
                 <div class="form-group"><label for="dt-<?= $did ?>">Date</label>
-                    <input id="dt-<?= $did ?>" type="date" name="date_suivi" value="<?= date('Y-m-d') ?>" min="<?= $h((string) $d['date_declaration']) ?>" max="<?= date('Y-m-d') ?>" required></div>
+                    <input id="dt-<?= $did ?>" type="text" value="<?= date('d/m/Y') ?> (aujourd'hui)" readonly></div>
                 <div class="form-group"><label>Traitement</label>
                     <label class="interrupteur"><input type="checkbox" name="traite" value="1" checked><span class="sw"></span> Effectué aujourd'hui</label></div>
                 <div class="form-group full"><label for="nt-<?= $did ?>">Note (facultatif)</label>
@@ -147,7 +199,18 @@ $actif = $selection > 0 ? $selection : $premier;
                 <div class="form-group full"><button type="submit"><i class="fa-solid fa-floppy-disk"></i> Enregistrer le suivi</button></div>
             </form>
             <?php elseif ($d['statut'] === 'guerie'): ?>
-                <div class="msg msg-ok"><i class="fa-solid fa-circle-check"></i> Plante guérie : bravo, le suivi est terminé.</div>
+                <div class="msg msg-ok"><i class="fa-solid fa-circle-check"></i> Plante marquée guérie : le suivi est terminé.</div>
+                <?php if (!$dernier || $dernier['etat'] !== 'guerie'): ?>
+                <form action="index.php?action=plantes" method="post" style="margin-top:12px">
+                    <input type="hidden" name="csrf_token" value="<?= $h($csrfToken) ?>">
+                    <input type="hidden" name="form" value="statut">
+                    <input type="hidden" name="retour" value="suivi">
+                    <input type="hidden" name="id" value="<?= $did ?>">
+                    <input type="hidden" name="statut" value="en_traitement">
+                    <p style="margin-bottom:8px">Ta plante n'est pas encore guérie ? Reprends le suivi pour enregistrer son état chaque jour.</p>
+                    <button type="submit"><i class="fa-solid fa-rotate-right"></i> Reprendre le suivi</button>
+                </form>
+                <?php endif; ?>
             <?php else: ?>
                 <div class="msg msg-info">Les <?= $duree ?> jours de suivi sont terminés.</div>
             <?php endif; ?>
@@ -171,7 +234,7 @@ $actif = $selection > 0 ? $selection : $premier;
         <?php endif; ?>
         </div>
     </section>
-<?php endforeach; ?>
+<?php endforeach; endif; ?>
 <?php endif; ?>
 
 </div>

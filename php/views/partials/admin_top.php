@@ -24,6 +24,9 @@ $lien = fn(string $cle, string $href, string $icone, string $texte): string =>
         <?= $lien('declarations', 'index.php?action=admin_declarations', 'fa-virus', 'Déclarations') ?>
         <?= $lien('suivi', 'index.php?action=admin_suivi', 'fa-calendar-check', 'Suivi du traitement') ?>
         <?= $lien('maladies', 'index.php?action=admin_maladies', 'fa-pills', 'Catalogue des maladies') ?>
+        <?= $lien('dechets', '../backoffice/dechets/index.php', 'fa-recycle', 'Déchets & traitements') ?>
+        <?= $lien('meteo', 'meteo_admin.php', 'fa-cloud-sun', 'Météo agricole') ?>
+        <?= $lien('messages', 'index.php?action=admin_messages', 'fa-envelope', 'Messagerie') ?>
         <?= $lien('users', 'index.php?action=admin', 'fa-users', 'Utilisateurs') ?>
         <a class="lien" href="index.php?action=plantes"><i class="fa-solid fa-arrow-up-right-from-square"></i> Voir le site</a>
     </nav>
